@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Deutschheft A1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: quiet study corner — fixed sidebar (brand, nav, motto) + main column with hero, topic cards and the open topic below */
+:root {
+  --paper: #f4f5ef;
+  --side: #eef0e8;
+  --sheet: #fcfcf7;
+  --ink: #1f3a30;
+  --muted: #6b7a70;
+  --line: #e2e5da;
+  --accent: #2f5e4b;
+  --accent-soft: #e4ebdf;
+  --warm: #d98a3a;
+  --ghost: #d5dccb;
+  --der: #2f5f9e;   /* maskulin */
+  --die: #c0533f;   /* feminin */
+  --das: #3d8a4f;   /* neutral */
+  --pl: #8a5c9e;    /* Plural */
+  --ok: #3d8a4f;
+  --bad: #c0533f;
+  --ok-soft: #e6f0e2;
+  --bad-soft: #f7e4df;
+  --on-accent: #fcfcf7;
+  --font: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #141a17; --side: #18201c; --sheet: #1d2621; --ink: #e6ece6; --muted: #9aa89f; --line: #2b3631;
+  --accent: #8fc2a6; --accent-soft: #22332b; --warm: #e9a35a; --ghost: #2a372f; --der: #86aee6; --die: #ec8a77; --das: #7fcf92; --pl: #c49ad8;
+  --ok: #7fcf92; --bad: #ec8a77; --ok-soft: #1c3324; --bad-soft: #3a221d; --on-accent: #141a17; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #141a17; --side: #18201c; --sheet: #1d2621; --ink: #e6ece6; --muted: #9aa89f; --line: #2b3631;
+  --accent: #8fc2a6; --accent-soft: #22332b; --warm: #e9a35a; --ghost: #2a372f; --der: #86aee6; --die: #ec8a77; --das: #7fcf92; --pl: #c49ad8;
+  --ok: #7fcf92; --bad: #ec8a77; --ok-soft: #1c3324; --bad-soft: #3a221d; --on-accent: #141a17; color-scheme: dark }
+
+* { box-sizing: border-box }
+html, body { height: 100% }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.55; border-top: 3px solid var(--ink) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper) }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.15; letter-spacing: -0.02em }
+button { font: inherit; cursor: pointer; color: inherit }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.eyebrow { font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted) }
+.muted { color: var(--muted) }
+
+/* ---------- Shell ---------- */
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100% }
+.side { background: var(--side); border-right: 1px solid var(--line); position: sticky; top: env(safe-area-inset-top, 0px); height: calc(100dvh - 3px);
+  display: flex; flex-direction: column; gap: 28px; padding-block: 48px 28px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: 32px; overflow-y: auto }
+.logo { font-size: 4rem; font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: var(--ink) }
+.logo span { color: var(--warm) }
+.side .eyebrow { margin-top: 14px; display: block; font-size: .7rem; letter-spacing: .14em }
+.nav { display: flex; flex-direction: column; gap: 6px; margin-top: 12px }
+.nav button { display: flex; align-items: center; gap: 12px; border: 0; background: transparent; color: var(--ink); padding: 14px 20px; border-radius: 10px; font-weight: 600; font-size: 1.05rem; text-align: left; opacity: .82 }
+.nav button:hover { background: var(--accent-soft); opacity: 1 }
+.nav button[aria-current="page"] { background: var(--accent); color: var(--on-accent); opacity: 1 }
+.nav svg { width: 18px; height: 18px; flex: none }
+.motto { margin-top: auto; display: grid; gap: 14px }
+.motto .de { font-size: 1.85rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em }
+.motto .vi { color: var(--muted); font-size: 1.05rem; line-height: 1.75 }
+.flag { display: flex; width: 54px; height: 6px }
+.flag i { flex: 1 } .flag i:nth-child(1) { background: var(--ink) } .flag i:nth-child(2) { background: var(--die) } .flag i:nth-child(3) { background: var(--warm) }
+.side-foot { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted) }
+
+.main { min-width: 0; padding-block: 56px 80px; padding-left: clamp(24px, 6vw, 112px); padding-right: max(clamp(24px, 6vw, 112px), env(safe-area-inset-right, 0px)) }
+.main-inner { max-width: 1290px }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 48px; border-bottom: 1px solid var(--line); flex-wrap: wrap }
+.pill { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line); padding: 10px 20px; border-radius: 99px; font-size: .88rem; font-weight: 500 }
+.pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding-block: 56px 48px }
+.hero .eyebrow { color: var(--accent) }
+.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.9rem); font-weight: 600; letter-spacing: -0.045em; margin: 22px 0 22px; max-width: 18ch }
+.hero p { color: var(--muted); font-size: 1.1rem; margin: 0; max-width: 60ch }
+.hero-mark { position: absolute; right: 0; top: 40px; font-size: 7.5rem; font-weight: 700; color: var(--ghost); letter-spacing: -0.04em; line-height: 1; pointer-events: none; transform: rotate(-8deg); user-select: none }
+.hero-mark sup { font-size: .8em; vertical-align: .35em; margin-left: .1em }
+.statline { display: flex; flex-wrap: wrap; gap: 14px 44px; align-items: baseline; margin-bottom: 18px }
+.statline b { font-size: 1.85rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 10px; letter-spacing: -0.02em }
+.statline span { color: var(--muted); font-size: 1.02rem }
+
+/* ---------- Topic cards ---------- */
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px }
+.topic { text-align: left; background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 34px 34px 32px; display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, transform .15s }
+.topic:hover { border-color: var(--accent); transform: translateY(-2px) }
+.topic[aria-pressed="true"] { border: 2px solid var(--accent); padding: 33px 33px 31px }
+.topic .ico { font-size: 2.6rem; line-height: 1; margin-bottom: 38px }
+.topic h3 { font-size: 1.4rem; font-weight: 700 }
+.topic .sub { color: var(--muted); font-size: 1.02rem }
+.topic .count { margin-top: 36px; font-size: .82rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted) }
+
+/* ---------- Open topic ---------- */
+.detail { margin-top: 56px }
+.detail-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px }
+.detail-head h2 { font-size: clamp(1.5rem, 2.6vw, 2.05rem); font-weight: 700; display: flex; align-items: center; gap: 14px; flex-wrap: wrap }
+.detail-head h2 .de-t { color: var(--muted); font-weight: 500 }
+.search { width: min(100%, 345px); font: inherit; font-size: 1.05rem; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink) }
+.panel { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 28px 32px; margin-bottom: 22px }
+.panel > h3 { font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px }
+.theory { max-width: 70ch } .theory p { margin: 0 0 10px }
+.tbl-wrap { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 1rem }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+tr:last-child td { border-bottom: 0 }
+th { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted) }
+.de { font-weight: 700 }
+.g-der { color: var(--der) } .g-die { color: var(--die) } .g-das { color: var(--das) } .g-pl { color: var(--pl) }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin-bottom: 10px }
+.speak { border: 1px solid var(--line); background: var(--paper); color: var(--muted); border-radius: 6px; padding: 0 7px; font-size: .78rem; margin-left: 8px; line-height: 1.7 }
+.speak:hover { color: var(--accent); border-color: var(--accent) }
+.ex { display: grid; gap: 14px }
+.ex .vi { color: var(--muted); font-size: .95rem }
+.actions { display: flex; flex-wrap: wrap; gap: 10px }
+.noresult { color: var(--muted); padding: 10px 0 0 }
+
+.btn { border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: 11px 20px; border-radius: 10px; font-weight: 600 }
+.btn:hover { border-color: var(--accent); color: var(--accent) }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
+.btn.primary:hover { filter: brightness(1.1); color: var(--on-accent) }
+.btn.ok { border-color: var(--ok); color: var(--ok) }
+.btn.bad { border-color: var(--bad); color: var(--bad) }
+
+/* ---------- Page heads for other views ---------- */
+.page-head { padding-block: 56px 32px }
+.page-head h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; letter-spacing: -0.04em; margin-top: 18px }
+.page-head p { color: var(--muted); margin: 14px 0 0; font-size: 1.05rem }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 22px }
+select { font: inherit; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); max-width: 100% }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex-wrap: wrap; background: var(--sheet) }
+.seg button { border: 0; background: transparent; color: var(--muted); padding: 11px 16px; font-weight: 600 }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent) }
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 32px }
+
+/* Practice */
+.progress { display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; color: var(--muted); margin-bottom: 10px; font-variant-numeric: tabular-nums }
+.bar { height: 5px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 26px }
+.bar i { display: block; height: 100%; background: var(--accent); transition: width .3s }
+.prompt-label { font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); margin-bottom: 8px }
+.prompt { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 20px }
+.answer-input { width: 100%; font: inherit; font-size: 1.1rem; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--line); background: var(--paper); color: var(--ink) }
+.answer-input.right { border-color: var(--ok); background: var(--ok-soft) }
+.answer-input.wrong { border-color: var(--bad); background: var(--bad-soft) }
+.umlauts { display: flex; gap: 6px; margin: 10px 0 16px; flex-wrap: wrap }
+.umlauts button { border: 1px solid var(--line); background: var(--sheet); border-radius: 8px; width: 40px; height: 38px; font-weight: 700 }
+.feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px }
+.feedback.right { background: var(--ok-soft); border-left: 4px solid var(--ok) }
+.feedback.wrong { background: var(--bad-soft); border-left: 4px solid var(--bad) }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px }
+.build { min-height: 60px; border: 2px dashed var(--line); border-radius: 12px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px }
+.build.right { border-color: var(--ok); border-style: solid; background: var(--ok-soft) }
+.build.wrong { border-color: var(--bad); border-style: solid; background: var(--bad-soft) }
+.pool { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { border: 1px solid var(--line); background: var(--paper); padding: 8px 14px; border-radius: 9px; font-weight: 600 }
+.chip:hover { border-color: var(--accent) }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px }
+.choices button { text-align: left; border: 2px solid var(--line); background: var(--sheet); padding: 14px 16px; border-radius: 12px; font-weight: 600 }
+.choices button:hover:not(:disabled) { border-color: var(--accent) }
+.choices button.right { border-color: var(--ok); background: var(--ok-soft) }
+.choices button.wrong { border-color: var(--bad); background: var(--bad-soft) }
+.done { text-align: center; padding: 20px 0 }
+.done .big { font-size: 3.4rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: -0.04em }
+
+/* Flashcards */
+.card-stage { perspective: 1200px; max-width: 560px; margin: 0 auto }
+.card { position: relative; width: 100%; aspect-ratio: 3 / 2; max-width: 100%; transform-style: preserve-3d; transition: transform .45s; border: 0; padding: 0; background: transparent; display: block }
+.card.flipped { transform: rotateY(180deg) }
+.face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; border: 1px solid var(--line); background: var(--sheet);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; gap: 10px }
+.face.back { transform: rotateY(180deg); background: var(--accent-soft) }
+.face .word { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em }
+.face .sub { color: var(--muted) }
+.face .hint { position: absolute; bottom: 16px; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+.gstripe { position: absolute; top: 22px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px }
+.card-nav { display: flex; justify-content: center; gap: 10px; margin-top: 20px; flex-wrap: wrap }
+.stats { display: flex; justify-content: center; gap: 22px; margin-top: 16px; font-size: .92rem; color: var(--muted); font-variant-numeric: tabular-nums; flex-wrap: wrap }
+.stats b { color: var(--ink) }
+.empty { text-align: center; color: var(--muted); padding: 30px 0 }
+code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px }
+
+@media (prefers-reduced-motion: reduce) { .card, .bar i, .topic { transition: none } }
+
+/* ---------- Narrow screens: sidebar becomes a top bar ---------- */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr }
+  .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-block: 20px 14px; border-right: 0; border-bottom: 1px solid var(--line);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+  .logo { font-size: 2.4rem } .side .eyebrow { margin-top: 4px }
+  .nav { flex-direction: row; margin: 0; width: 100%; overflow-x: auto; gap: 4px }
+  .nav button { padding: 10px 14px; font-size: .95rem; white-space: nowrap }
+  .motto, .side-foot { display: none }
+  .main { padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+  .topbar { padding-bottom: 24px }
+  .hero { padding-block: 32px 32px } .hero-mark { display: none }
+  .topics { gap: 14px } .topic { padding: 24px } .topic[aria-pressed="true"] { padding: 23px } .topic .ico { margin-bottom: 20px } .topic .count { margin-top: 20px }
+  .panel, .sheet { padding: 20px }
+  .page-head { padding-block: 32px 22px }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div>
+      <div class="logo">hallo<span>!</span></div>
+      <span class="eyebrow">Một chút tiếng Đức mỗi ngày</span>
+    </div>
+    <nav class="nav" aria-label="Mục chính">
+      <button data-view="lektionen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Bài học</button>
+      <button data-view="ueben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg>Luyện câu</button>
+      <button data-view="karten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="15" height="11" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/></svg>Luyện flashcard</button>
+    </nav>
+    <div class="motto">
+      <span class="eyebrow" style="margin:0">Đều đặn, từng chút một</span>
+      <div class="de" lang="de">Übung macht den Meister.</div>
+      <div class="vi">Có công mài sắt,<br>có ngày nên kim.</div>
+      <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="side-foot">Góc học tập của bạn · A1</div>
+  </aside>
+
+  <main class="main">
+    <div class="main-inner">
+      <div class="topbar"><span class="eyebrow">Deutsch lernen</span><span class="pill">Trình độ A1</span></div>
+
+      <!-- Bài học -->
+      <section id="v-lektionen" hidden>
+        <div class="hero">
+          <span class="eyebrow" lang="de">Kleine Schritte, große Fortschritte</span>
+          <h1>Hallo, hôm nay mình học gì?</h1>
+          <p>Bắt đầu từ những điều gần gũi. Ghi nhớ từng từ, tự tin thêm mỗi ngày.</p>
+          <div class="hero-mark" aria-hidden="true">Aa<sup>✳</sup></div>
+        </div>
+        <div class="statline" id="statline"></div>
+        <div class="topics" id="topics"></div>
+        <div class="detail" id="detail"></div>
+      </section>
+
+      <!-- Luyện câu -->
+      <section id="v-ueben" hidden>
+        <div class="page-head">
+          <span class="eyebrow" lang="de">Sätze üben</span>
+          <h1>Luyện câu</h1>
+          <p>Dịch câu, sắp xếp từ thành câu đúng, hoặc chọn nghĩa của từ.</p>
+        </div>
+        <div class="controls">
+          <select id="pLesson" aria-label="Chọn chủ đề"></select>
+          <div class="seg" id="pMode" role="group" aria-label="Kiểu luyện tập">
+            <button data-mode="type" aria-pressed="true">Dịch câu</button>
+            <button data-mode="order">Sắp xếp từ</button>
+            <button data-mode="choice">Trắc nghiệm từ</button>
+          </div>
+        </div>
+        <div class="sheet" id="practice"></div>
+      </section>
+
+      <!-- Flashcard -->
+      <section id="v-karten" hidden>
+        <div class="page-head">
+          <span class="eyebrow" lang="de">Wortschatz</span>
+          <h1>Luyện flashcard</h1>
+          <p>Bấm vào thẻ hoặc nhấn Space để lật. Phím ← → để chuyển thẻ.</p>
+        </div>
+        <div class="controls">
+          <select id="fLesson" aria-label="Chọn chủ đề"></select>
+          <div class="seg" id="fDir" role="group" aria-label="Mặt trước của thẻ">
+            <button data-dir="de" aria-pressed="true">Đức → Việt</button>
+            <button data-dir="vi">Việt → Đức</button>
+          </div>
+          <div class="seg" id="fFilter" role="group" aria-label="Lọc thẻ">
+            <button data-f="all" aria-pressed="true">Tất cả</button>
+            <button data-f="learning">Chưa thuộc</button>
+          </div>
+          <button class="btn" id="fShuffle">Xáo thẻ</button>
+        </div>
+        <div id="flash"></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   NỘI DUNG BÀI HỌC — thay / thêm chủ đề ở đây
+   vocab: { de, vi, g: "der"|"die"|"das"|"pl"|"" , pl: "số nhiều" }
+   sentences: { vi, de }  — nhiều đáp án đúng: ngăn cách bằng " | "
+   ============================================================ */
+const LESSONS = [
+  {
+    id: "begruessung", icon: "👋",
+    title: "Begrüßung & Vorstellung",
+    vi: "Chào hỏi & giới thiệu",
+    theory: `
+      <p><b>Một cuộc hội thoại làm quen gồm:</b> Begrüßung (chào) → Name (tên) → Befinden (khoẻ không) → Herkunft (đến từ đâu) → Wohnort (sống ở đâu) → Abschied (tạm biệt).</p>
+      <p><b>du / Sie:</b> <i>Wie heißt du?</i> là thân mật (informell), <i>Wie heißen Sie?</i> là lịch sự (formell). Khi gọi lịch sự dùng <i>Frau</i> / <i>Herr</i> + <b>họ</b>: <i>Frau Pham</i>, <i>Herr Müller</i>.</p>
+      <p><b>Vorname</b> là tên, <b>Nachname</b> (= Familienname) là họ. Ví dụ: Vorname <i>Nghia</i>, Nachname <i>Pham</i>.</p>
+      <p><b>Khi không nghe rõ:</b> <i>Wie bitte?</i> (hả, gì cơ?) · <i>Noch einmal, bitte.</i> (làm ơn nói lại) · <i>Entschuldigung! Buchstabieren Sie, bitte.</i> (xin lỗi, đánh vần giúp tôi) → <i>N‑G‑H‑I‑A</i>.</p>
+      <p><b>Phát âm "ch":</b> sau <b>a, o, u, au</b> đọc như "kh" [x]: <i>nach, auch, Buch</i>. Các trường hợp khác (sau e, i, ä, ö, ü, ei…) đọc nhẹ, gần như "x" bật hơi: <i>ich, mich, sprechen</i>.</p>`,
+    vocab: [
+      { de: "Hallo", vi: "xin chào (thân mật)", g: "" },
+      { de: "Guten Morgen", vi: "chào buổi sáng", g: "" },
+      { de: "Guten Tag", vi: "xin chào (ban ngày)", g: "" },
+      { de: "Guten Abend", vi: "chào buổi tối", g: "" },
+      { de: "Tschüss", vi: "tạm biệt (thân mật)", g: "" },
+      { de: "Auf Wiedersehen", vi: "tạm biệt (lịch sự)", g: "" },
+      { de: "Freut mich", vi: "rất vui được gặp", g: "" },
+      { de: "Wie bitte?", vi: "gì cơ? (khi nghe không rõ)", g: "" },
+      { de: "Noch einmal, bitte", vi: "làm ơn nói lại lần nữa", g: "" },
+      { de: "Entschuldigung", vi: "xin lỗi", g: "" },
+      { de: "buchstabieren", vi: "đánh vần", g: "" },
+      { de: "Name", vi: "tên", g: "der", pl: "Namen" },
+      { de: "Vorname", vi: "tên (gọi)", g: "der", pl: "Vornamen" },
+      { de: "Nachname", vi: "họ (= Familienname)", g: "der", pl: "Nachnamen" },
+      { de: "Frau", vi: "bà / cô (gọi lịch sự); phụ nữ, vợ", g: "die", pl: "Frauen" },
+      { de: "Herr", vi: "ông / anh (gọi lịch sự)", g: "der", pl: "Herren" },
+      { de: "Begrüßung", vi: "lời chào", g: "die", pl: "Begrüßungen" },
+      { de: "Abschied", vi: "lời tạm biệt", g: "der", pl: "Abschiede" },
+      { de: "Herkunft", vi: "nguồn gốc, quê quán", g: "die" },
+      { de: "Wohnort", vi: "nơi ở", g: "der", pl: "Wohnorte" },
+      { de: "Gespräch", vi: "cuộc hội thoại", g: "das", pl: "Gespräche" },
+      { de: "ankreuzen", vi: "đánh dấu ✗ (vào ô)", g: "" },
+      { de: "danke", vi: "cảm ơn", g: "" },
+      { de: "bitte", vi: "làm ơn / không có gì", g: "" }
+    ],
+    sentences: [
+      { vi: "Xin chào, bạn tên là gì?", de: "Hallo, wie heißt du?" },
+      { vi: "Ông/bà tên là gì? (lịch sự)", de: "Wie heißen Sie?" },
+      { vi: "Tôi tên là Nghia.", de: "Ich heiße Nghia. | Ich bin Nghia. | Mein Name ist Nghia." },
+      { vi: "Còn bạn?", de: "Und du?" },
+      { vi: "Bạn là ai?", de: "Wer bist du?" },
+      { vi: "Rất vui được gặp bạn.", de: "Freut mich." },
+      { vi: "Bạn đến từ đâu?", de: "Woher kommst du?" },
+      { vi: "Tôi đến từ Việt Nam.", de: "Ich komme aus Vietnam." },
+      { vi: "Bạn sống ở đâu?", de: "Wo wohnst du?" },
+      { vi: "Tôi sống ở Thành phố Hồ Chí Minh.", de: "Ich wohne in Ho-Chi-Minh-Stadt. | Ich wohne in HCM-Stadt." },
+      { vi: "Xin lỗi! Làm ơn đánh vần giúp tôi. (lịch sự)", de: "Entschuldigung! Buchstabieren Sie, bitte. | Entschuldigung! Buchstabieren Sie bitte." },
+      { vi: "Làm ơn nói lại lần nữa.", de: "Noch einmal, bitte. | Noch einmal bitte." },
+      { vi: "Tên của tôi là Nghia, họ của tôi là Pham.", de: "Mein Vorname ist Nghia, mein Nachname ist Pham." },
+      { vi: "Tạm biệt! (lịch sự)", de: "Auf Wiedersehen!" }
+    ]
+  },
+  {
+    id: "laender", icon: "🌍",
+    title: "Länder & Städte",
+    vi: "Quốc gia & thành phố",
+    theory: `
+      <p><b>Hầu hết tên nước không có mạo từ:</b> <i>Ich komme aus Vietnam / aus Deutschland / aus Japan.</i></p>
+      <p><b>Một số nước có mạo từ</b>, và sau <i>aus</i> mạo từ đổi dạng:</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Mạo từ</th><th>Ví dụ</th><th>aus + …</th></tr></thead>
+        <tbody>
+          <tr><td class="g-die"><b>die</b></td><td>die Schweiz, die Türkei</td><td>aus <b>der</b> Schweiz, aus <b>der</b> Türkei</td></tr>
+          <tr><td class="g-der"><b>der</b></td><td>der Irak, der Iran</td><td>aus <b>dem</b> Irak, aus <b>dem</b> Iran</td></tr>
+          <tr><td class="g-pl"><b>die (Pl.)</b></td><td>die USA, die Niederlande</td><td>aus <b>den</b> USA, aus <b>den</b> Niederlande<b>n</b></td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>die USA</b> = die Vereinigten Staaten von Amerika (Hoa Kỳ).</p>
+      <p><b>Thủ đô (die Hauptstadt):</b> <i>Die Hauptstadt von Deutschland ist Berlin. Die Hauptstadt von Österreich ist Wien.</i> Thủ đô Thụy Sĩ là Bern.</p>
+      <p><b>Thành phố:</b> Đức: Berlin, Hamburg, Hannover, München. Áo: Wien. Thụy Sĩ: Bern, Genf, Lugano. Người sống ở Hamburg gọi là <i>Hamburger</i>, ở Berlin là <i>Berliner</i>.</p>`,
+    vocab: [
+      { de: "Vietnam", vi: "Việt Nam", g: "" },
+      { de: "Deutschland", vi: "Đức", g: "" },
+      { de: "Österreich", vi: "Áo", g: "" },
+      { de: "Schweiz", vi: "Thụy Sĩ", g: "die" },
+      { de: "Frankreich", vi: "Pháp", g: "" },
+      { de: "Spanien", vi: "Tây Ban Nha", g: "" },
+      { de: "Italien", vi: "Ý", g: "" },
+      { de: "Portugal", vi: "Bồ Đào Nha", g: "" },
+      { de: "England", vi: "Anh", g: "" },
+      { de: "Großbritannien", vi: "Vương quốc Anh", g: "" },
+      { de: "Niederlande", vi: "Hà Lan", g: "pl" },
+      { de: "Russland", vi: "Nga", g: "" },
+      { de: "Polen", vi: "Ba Lan", g: "" },
+      { de: "Tschechien", vi: "Cộng hoà Séc", g: "" },
+      { de: "Ungarn", vi: "Hungary", g: "" },
+      { de: "Schweden", vi: "Thụy Điển", g: "" },
+      { de: "Finnland", vi: "Phần Lan", g: "" },
+      { de: "Griechenland", vi: "Hy Lạp", g: "" },
+      { de: "Türkei", vi: "Thổ Nhĩ Kỳ", g: "die" },
+      { de: "USA", vi: "Mỹ (Hoa Kỳ)", g: "pl" },
+      { de: "Mexiko", vi: "Mexico", g: "" },
+      { de: "Brasilien", vi: "Brazil", g: "" },
+      { de: "Argentinien", vi: "Argentina", g: "" },
+      { de: "China", vi: "Trung Quốc", g: "" },
+      { de: "Japan", vi: "Nhật Bản", g: "" },
+      { de: "Korea", vi: "Hàn Quốc", g: "" },
+      { de: "Thailand", vi: "Thái Lan", g: "" },
+      { de: "Indien", vi: "Ấn Độ", g: "" },
+      { de: "Ägypten", vi: "Ai Cập", g: "" },
+      { de: "Saudi-Arabien", vi: "Ả Rập Xê Út", g: "" },
+      { de: "Irak", vi: "Iraq", g: "der" },
+      { de: "Iran", vi: "Iran", g: "der" },
+      { de: "Land", vi: "đất nước", g: "das", pl: "Länder" },
+      { de: "Stadt", vi: "thành phố", g: "die", pl: "Städte" },
+      { de: "Hauptstadt", vi: "thủ đô", g: "die", pl: "Hauptstädte" },
+      { de: "München", vi: "Munich (thành phố ở Đức)", g: "" },
+      { de: "Wien", vi: "Vienna (thủ đô Áo)", g: "" },
+      { de: "Genf", vi: "Geneva (Thụy Sĩ)", g: "" }
+    ],
+    sentences: [
+      { vi: "Tôi đến từ Việt Nam.", de: "Ich komme aus Vietnam." },
+      { vi: "Ông/bà đến từ đâu? (lịch sự)", de: "Woher kommen Sie?" },
+      { vi: "Anh ấy đến từ Thụy Sĩ.", de: "Er kommt aus der Schweiz." },
+      { vi: "Cô ấy đến từ Thổ Nhĩ Kỳ.", de: "Sie kommt aus der Türkei." },
+      { vi: "Chúng tôi đến từ Mỹ.", de: "Wir kommen aus den USA." },
+      { vi: "Bạn đến từ Hà Lan à?", de: "Kommst du aus den Niederlanden?" },
+      { vi: "Anh ấy đến từ Iran.", de: "Er kommt aus dem Iran." },
+      { vi: "Tôi sống ở Hamburg.", de: "Ich wohne in Hamburg." },
+      { vi: "Thủ đô của Đức là Berlin.", de: "Die Hauptstadt von Deutschland ist Berlin." },
+      { vi: "Thủ đô của Áo là Viên.", de: "Die Hauptstadt von Österreich ist Wien." },
+      { vi: "Thủ đô của Việt Nam là Hà Nội.", de: "Die Hauptstadt von Vietnam ist Hanoi." }
+    ]
+  },
+  {
+    id: "sprachen", icon: "🗣️",
+    title: "Sprachen",
+    vi: "Ngôn ngữ",
+    theory: `
+      <p><b>Tên ngôn ngữ</b> phần lớn kết thúc bằng <b>-isch</b> và viết hoa: Vietnam → <i>Vietnamesisch</i>, Japan → <i>Japanisch</i>. Ngoại lệ: <i>Deutsch</i>, <i>Thai</i>.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Land</th><th>Sprache(n)</th></tr></thead>
+        <tbody>
+          <tr><td>Deutschland, Österreich</td><td>Deutsch</td></tr>
+          <tr><td>die Schweiz</td><td>Deutsch, Französisch, Italienisch, Rätoromanisch</td></tr>
+          <tr><td>England, die USA</td><td>Englisch</td></tr>
+          <tr><td>Frankreich</td><td>Französisch</td></tr>
+          <tr><td>Spanien, Mexiko, Argentinien</td><td>Spanisch</td></tr>
+          <tr><td>Brasilien, Portugal</td><td>Portugiesisch</td></tr>
+          <tr><td>Ägypten, Saudi-Arabien</td><td>Arabisch</td></tr>
+          <tr><td>die Niederlande</td><td>Niederländisch</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Động từ <i>sprechen</i> (nói) là bất quy tắc e → i</b> ở <i>du</i> và <i>er/sie/es</i>: ich spreche · du <b>sprichst</b> · er/sie/es <b>spricht</b> · wir sprechen · ihr sprecht · sie/Sie sprechen.</p>
+      <p><b>Mức độ:</b> <i>sehr gut</i> (rất tốt) · <i>gut</i> (tốt) · <i>ein bisschen</i> (một chút) · <i>nicht so gut</i> (không giỏi lắm).</p>`,
+    vocab: [
+      { de: "Deutsch", vi: "tiếng Đức", g: "" },
+      { de: "Englisch", vi: "tiếng Anh", g: "" },
+      { de: "Vietnamesisch", vi: "tiếng Việt", g: "" },
+      { de: "Französisch", vi: "tiếng Pháp", g: "" },
+      { de: "Italienisch", vi: "tiếng Ý", g: "" },
+      { de: "Spanisch", vi: "tiếng Tây Ban Nha", g: "" },
+      { de: "Portugiesisch", vi: "tiếng Bồ Đào Nha", g: "" },
+      { de: "Russisch", vi: "tiếng Nga", g: "" },
+      { de: "Polnisch", vi: "tiếng Ba Lan", g: "" },
+      { de: "Tschechisch", vi: "tiếng Séc", g: "" },
+      { de: "Ungarisch", vi: "tiếng Hungary", g: "" },
+      { de: "Schwedisch", vi: "tiếng Thụy Điển", g: "" },
+      { de: "Finnisch", vi: "tiếng Phần Lan", g: "" },
+      { de: "Griechisch", vi: "tiếng Hy Lạp", g: "" },
+      { de: "Niederländisch", vi: "tiếng Hà Lan", g: "" },
+      { de: "Türkisch", vi: "tiếng Thổ Nhĩ Kỳ", g: "" },
+      { de: "Chinesisch", vi: "tiếng Trung", g: "" },
+      { de: "Japanisch", vi: "tiếng Nhật", g: "" },
+      { de: "Koreanisch", vi: "tiếng Hàn", g: "" },
+      { de: "Thai", vi: "tiếng Thái", g: "" },
+      { de: "Arabisch", vi: "tiếng Ả Rập", g: "" },
+      { de: "Rätoromanisch", vi: "tiếng Romansh (Thụy Sĩ)", g: "" },
+      { de: "Sprache", vi: "ngôn ngữ", g: "die", pl: "Sprachen" },
+      { de: "sprechen", vi: "nói (e → i)", g: "" },
+      { de: "ein bisschen", vi: "một chút", g: "" },
+      { de: "Welche?", vi: "cái nào? những … nào?", g: "" },
+      { de: "Wie viele?", vi: "bao nhiêu (đếm được)?", g: "" }
+    ],
+    sentences: [
+      { vi: "Ông/bà nói những ngôn ngữ nào?", de: "Welche Sprachen sprechen Sie?" },
+      { vi: "Bạn nói những ngôn ngữ nào?", de: "Welche Sprachen sprichst du?" },
+      { vi: "Tôi nói tiếng Đức rất tốt.", de: "Ich spreche sehr gut Deutsch." },
+      { vi: "Tôi nói một chút tiếng Đức.", de: "Ich spreche ein bisschen Deutsch." },
+      { vi: "Bạn nói được bao nhiêu ngôn ngữ?", de: "Wie viele Sprachen sprichst du?" },
+      { vi: "Tôi nói ba ngôn ngữ.", de: "Ich spreche drei Sprachen." },
+      { vi: "Đó là tiếng Việt, tiếng Anh và tiếng Đức.", de: "Sie sind Vietnamesisch, Englisch und Deutsch. | Das sind Vietnamesisch, Englisch und Deutsch." },
+      { vi: "Bạn có nói tiếng Đức không?", de: "Sprichst du Deutsch?" },
+      { vi: "Có, tôi nói tiếng Đức.", de: "Ja, ich spreche Deutsch." },
+      { vi: "Không, tôi nói tiếng Anh.", de: "Nein, ich spreche Englisch." },
+      { vi: "Cô ấy có nói tiếng Đức không?", de: "Spricht sie Deutsch?" },
+      { vi: "Không, cô ấy nói tiếng Trung.", de: "Nein, sie spricht Chinesisch." }
+    ]
+  },
+  {
+    id: "zahlen", icon: "🔢",
+    title: "Die Zahlen 0–100",
+    vi: "Số đếm, tuổi & điện thoại",
+    theory: `
+      <p><b>0–12</b> học thuộc: null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf.</p>
+      <p><b>13–19</b> = số + zehn: dreizehn, vierzehn, fünfzehn… Chú ý: <i>sechzehn</i> (bỏ s), <i>siebzehn</i> (bỏ en).</p>
+      <p><b>Hàng chục:</b> zwanzig, <i>dreißig</i> (viết ß!), vierzig, fünfzig, <i>sechzig</i>, <i>siebzig</i>, achtzig, neunzig, (ein)hundert.</p>
+      <p><b>21–99: đơn vị + und + chục</b>, viết liền: 24 = <i>vier·und·zwanzig</i>, 56 = <i>sechsundfünfzig</i>. Với 1 thì dùng <i>ein</i>: 31 = <i>einunddreißig</i>.</p>
+      <p><b>Phép tính:</b> + <i>plus</i> · − <i>minus</i> · × <i>mal</i> · : <i>geteilt durch</i> · = <i>ist / gleich</i>. Ví dụ: <i>drei mal vier ist zwölf</i>.</p>
+      <p><b>Số điện thoại:</b> <i>Wie ist Ihre (deine) Telefonnummer?</i> → <i>Meine Telefonnummer ist / lautet …</i> (Telefonnummer là giống cái <b class="g-die">die</b> nên dùng <i>Ihre, meine</i>).</p>
+      <p><b>Tuổi:</b> <i>Wie alt sind Sie? / Wie alt bist du?</i> → <i>Ich bin … Jahre alt.</i></p>`,
+    vocab: [
+      { de: "null", vi: "0", g: "" }, { de: "eins", vi: "1", g: "" }, { de: "zwei", vi: "2", g: "" },
+      { de: "drei", vi: "3", g: "" }, { de: "vier", vi: "4", g: "" }, { de: "fünf", vi: "5", g: "" },
+      { de: "sechs", vi: "6", g: "" }, { de: "sieben", vi: "7", g: "" }, { de: "acht", vi: "8", g: "" },
+      { de: "neun", vi: "9", g: "" }, { de: "zehn", vi: "10", g: "" }, { de: "elf", vi: "11", g: "" },
+      { de: "zwölf", vi: "12", g: "" }, { de: "dreizehn", vi: "13", g: "" }, { de: "fünfzehn", vi: "15", g: "" },
+      { de: "sechzehn", vi: "16", g: "" }, { de: "siebzehn", vi: "17", g: "" }, { de: "neunzehn", vi: "19", g: "" },
+      { de: "zwanzig", vi: "20", g: "" }, { de: "einundzwanzig", vi: "21", g: "" }, { de: "dreißig", vi: "30", g: "" },
+      { de: "einunddreißig", vi: "31", g: "" }, { de: "vierzig", vi: "40", g: "" }, { de: "fünfzig", vi: "50", g: "" },
+      { de: "sechzig", vi: "60", g: "" }, { de: "siebzig", vi: "70", g: "" }, { de: "achtzig", vi: "80", g: "" },
+      { de: "neunzig", vi: "90", g: "" }, { de: "achtundneunzig", vi: "98", g: "" }, { de: "einhundert", vi: "100", g: "" },
+      { de: "plus", vi: "cộng (+)", g: "" }, { de: "minus", vi: "trừ (−)", g: "" }, { de: "mal", vi: "nhân (×)", g: "" },
+      { de: "geteilt durch", vi: "chia (:)", g: "" }, { de: "ist / gleich", vi: "bằng (=)", g: "" },
+      { de: "Zahl", vi: "con số", g: "die", pl: "Zahlen" },
+      { de: "Telefonnummer", vi: "số điện thoại", g: "die", pl: "Telefonnummern" },
+      { de: "Leerzeichen", vi: "dấu cách (space)", g: "das", pl: "Leerzeichen" },
+      { de: "Jahr", vi: "năm", g: "das", pl: "Jahre" },
+      { de: "alt", vi: "già; (bao nhiêu) tuổi", g: "" },
+      { de: "lauten", vi: "là (dùng cho số, tên: … lautet …)", g: "" }
+    ],
+    sentences: [
+      { vi: "Viết bằng chữ: 7", de: "sieben" },
+      { vi: "Viết bằng chữ: 11", de: "elf" },
+      { vi: "Viết bằng chữ: 12", de: "zwölf" },
+      { vi: "Viết bằng chữ: 19", de: "neunzehn" },
+      { vi: "Viết bằng chữ: 24", de: "vierundzwanzig" },
+      { vi: "Viết bằng chữ: 31", de: "einunddreißig" },
+      { vi: "Viết bằng chữ: 48", de: "achtundvierzig" },
+      { vi: "Viết bằng chữ: 56", de: "sechsundfünfzig" },
+      { vi: "Viết bằng chữ: 67", de: "siebenundsechzig" },
+      { vi: "Viết bằng chữ: 69", de: "neunundsechzig" },
+      { vi: "Viết bằng chữ: 76", de: "sechsundsiebzig" },
+      { vi: "Viết bằng chữ: 87", de: "siebenundachtzig" },
+      { vi: "Viết bằng chữ: 90", de: "neunzig" },
+      { vi: "Viết bằng chữ: 100", de: "einhundert | hundert" },
+      { vi: "Đọc phép tính: 2 + 3 = 5", de: "zwei plus drei ist fünf | zwei plus drei gleich fünf | zwei plus drei ist gleich fünf" },
+      { vi: "Đọc phép tính: 10 − 4 = 6", de: "zehn minus vier ist sechs | zehn minus vier gleich sechs | zehn minus vier ist gleich sechs" },
+      { vi: "Đọc phép tính: 3 × 4 = 12", de: "drei mal vier ist zwölf | drei mal vier gleich zwölf | drei mal vier ist gleich zwölf" },
+      { vi: "Đọc phép tính: 20 : 5 = 4", de: "zwanzig geteilt durch fünf ist vier | zwanzig geteilt durch fünf gleich vier | zwanzig geteilt durch fünf ist gleich vier" },
+      { vi: "Số điện thoại của ông/bà là gì? (lịch sự)", de: "Wie ist Ihre Telefonnummer?" },
+      { vi: "Số điện thoại của bạn là gì?", de: "Wie ist deine Telefonnummer?" },
+      { vi: "Số điện thoại của tôi là 0176 123 45.", de: "Meine Telefonnummer ist 0176 123 45. | Meine Telefonnummer lautet 0176 123 45." },
+      { vi: "Ông/bà bao nhiêu tuổi? (lịch sự)", de: "Wie alt sind Sie?" },
+      { vi: "Bạn bao nhiêu tuổi?", de: "Wie alt bist du?" },
+      { vi: "Tôi 30 tuổi.", de: "Ich bin 30 Jahre alt. | Ich bin dreißig Jahre alt." }
+    ]
+  },
+  {
+    id: "verben", icon: "✏️",
+    title: "Pronomen & Verbkonjugation",
+    vi: "Đại từ & chia động từ",
+    theory: `
+      <p><b>Đại từ nhân xưng (Personalpronomen):</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Số ít</th><th></th><th>Số nhiều</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><b>ich</b></td><td>tôi</td><td><b>wir</b></td><td>chúng tôi</td></tr>
+          <tr><td><b>du</b></td><td>bạn (thân mật)</td><td><b>ihr</b></td><td>các bạn (thân mật)</td></tr>
+          <tr><td><b>er / sie / es</b></td><td>anh ấy / cô ấy / nó</td><td><b>sie</b></td><td>họ</td></tr>
+          <tr><td colspan="2"><b>Sie</b> (viết hoa) – ông/bà, quý vị: lịch sự, dùng cho cả số ít và số nhiều</td><td colspan="2"></td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Infinitiv</b> = động từ nguyên mẫu (kommen). <b>konjugieren</b> = chia động từ. <b>Endung</b> = đuôi.</p>
+      <p><b>Động từ có quy tắc:</b> bỏ <i>-en</i>, thêm đuôi: ich <b>-e</b> · du <b>-st</b> · er/sie/es <b>-t</b> · wir <b>-en</b> · ihr <b>-t</b> · sie/Sie <b>-en</b>. (wir, sie, Sie giống nguyên mẫu.)</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th></th><th>kommen<br><span class="muted">đến</span></th><th>wohnen<br><span class="muted">sống, ở</span></th><th>leben<br><span class="muted">sống</span></th><th>kochen<br><span class="muted">nấu</span></th><th>heißen<br><span class="muted">tên là</span></th><th>haben<br><span class="muted">có</span></th><th>sein<br><span class="muted">là</span></th></tr></thead>
+        <tbody>
+          <tr><td><b>ich</b></td><td>komme</td><td>wohne</td><td>lebe</td><td>koche</td><td>heiße</td><td>habe</td><td>bin</td></tr>
+          <tr><td><b>du</b></td><td>kommst</td><td>wohnst</td><td>lebst</td><td>kochst</td><td>heiß<b>t</b></td><td><b>hast</b></td><td><b>bist</b></td></tr>
+          <tr><td><b>er/sie/es</b></td><td>kommt</td><td>wohnt</td><td>lebt</td><td>kocht</td><td>heißt</td><td><b>hat</b></td><td><b>ist</b></td></tr>
+          <tr><td><b>wir</b></td><td>kommen</td><td>wohnen</td><td>leben</td><td>kochen</td><td>heißen</td><td>haben</td><td><b>sind</b></td></tr>
+          <tr><td><b>ihr</b></td><td>kommt</td><td>wohnt</td><td>lebt</td><td>kocht</td><td>heißt</td><td>habt</td><td><b>seid</b></td></tr>
+          <tr><td><b>sie/Sie</b></td><td>kommen</td><td>wohnen</td><td>leben</td><td>kochen</td><td>heißen</td><td>haben</td><td><b>sind</b></td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Lưu ý:</b> <i>heißen</i> có gốc kết thúc bằng ß nên <i>du heißt</i> (không thêm s). <i>haben</i> hơi bất quy tắc (du hast, er hat). <i>sein</i> bất quy tắc hoàn toàn. <i>sprechen</i> đổi e → i (du sprichst, er spricht). Động từ gốc kết thúc -t như <i>arbeiten</i> thêm e: du arbeit<b>e</b>st, er arbeit<b>e</b>t.</p>`,
+    vocab: [
+      { de: "ich", vi: "tôi", g: "" },
+      { de: "du", vi: "bạn (thân mật)", g: "" },
+      { de: "er", vi: "anh ấy, ông ấy", g: "" },
+      { de: "sie (Sg.)", vi: "cô ấy, bà ấy", g: "" },
+      { de: "es", vi: "nó", g: "" },
+      { de: "wir", vi: "chúng tôi, chúng ta", g: "" },
+      { de: "ihr", vi: "các bạn (thân mật)", g: "" },
+      { de: "sie (Pl.)", vi: "họ", g: "" },
+      { de: "Sie", vi: "ông/bà, quý vị (lịch sự)", g: "" },
+      { de: "kommen", vi: "đến", g: "" },
+      { de: "wohnen", vi: "sống, cư trú (ở đâu)", g: "" },
+      { de: "leben", vi: "sống", g: "" },
+      { de: "heißen", vi: "tên là", g: "" },
+      { de: "kochen", vi: "nấu ăn", g: "" },
+      { de: "haben", vi: "có", g: "" },
+      { de: "sein", vi: "là, thì", g: "" },
+      { de: "arbeiten", vi: "làm việc", g: "" },
+      { de: "machen", vi: "làm", g: "" },
+      { de: "Infinitiv", vi: "động từ nguyên mẫu", g: "der", pl: "Infinitive" },
+      { de: "konjugieren", vi: "chia động từ", g: "" },
+      { de: "Endung", vi: "đuôi (của từ)", g: "die", pl: "Endungen" },
+      { de: "Artikel", vi: "mạo từ (der, die, das)", g: "der", pl: "Artikel" }
+    ],
+    sentences: [
+      { vi: "Chia: ich + kommen", de: "ich komme" },
+      { vi: "Chia: du + wohnen", de: "du wohnst" },
+      { vi: "Chia: du + heißen", de: "du heißt" },
+      { vi: "Chia: er + leben", de: "er lebt" },
+      { vi: "Chia: sie (cô ấy) + kochen", de: "sie kocht" },
+      { vi: "Chia: du + haben", de: "du hast" },
+      { vi: "Chia: er + haben", de: "er hat" },
+      { vi: "Chia: ihr + haben", de: "ihr habt" },
+      { vi: "Chia: ich + sein", de: "ich bin" },
+      { vi: "Chia: du + sein", de: "du bist" },
+      { vi: "Chia: ihr + sein", de: "ihr seid" },
+      { vi: "Chia: wir + sein", de: "wir sind" },
+      { vi: "Chia: du + sprechen", de: "du sprichst" },
+      { vi: "Chia: du + arbeiten", de: "du arbeitest" },
+      { vi: "Chúng tôi sống ở Hà Nội.", de: "Wir wohnen in Hanoi." },
+      { vi: "Các bạn đến từ Việt Nam.", de: "Ihr kommt aus Vietnam." },
+      { vi: "Anh ấy sống ở Berlin.", de: "Er lebt in Berlin. | Er wohnt in Berlin." },
+      { vi: "Bạn nấu món gì?", de: "Was kochst du?" },
+      { vi: "Mẹ tôi nấu ăn rất ngon.", de: "Meine Mutter kocht sehr gut." },
+      { vi: "Các bạn là ai?", de: "Wer seid ihr?" }
+    ]
+  },
+  {
+    id: "berufe", icon: "💼",
+    title: "Die Berufe",
+    vi: "Nghề nghiệp",
+    theory: `
+      <p><b>Hỏi nghề:</b> <i>Was sind Sie von Beruf?</i> · <i>Was machen Sie beruflich?</i> (thân mật: <i>Was bist du von Beruf?</i>)</p>
+      <p><b>Trả lời:</b></p>
+      <p>→ <i>Ich bin Ingenieur <b>von Beruf</b>.</i> (nghề <b>không</b> có mạo từ: <s>ein Ingenieur</s>)<br>
+         → <i>Ich <b>arbeite als</b> Ingenieur <b>bei</b> LocknLock.</i> (als + nghề, bei + công ty)<br>
+         → <i>Ich habe <b>einen</b> Job als Ingenieur.</i> (der Job → einen)<br>
+         → <i>Ich mache <b>eine</b> Ausbildung als Friseur.</i> (die Ausbildung → eine)<br>
+         → <i>Ich mache <b>ein</b> Praktikum als Ingenieur.</i> (das Praktikum → ein)</p>
+      <p><b>Schüler, Student, Hausfrau/Hausmann</b> không phải là nghề, nên <b>không</b> nói "von Beruf": <i>Ich bin Student an der Uni RMIT.</i></p>
+      <p><b>Nữ giới:</b> thường thêm <b>-in</b>: Lehrer → Lehrer<b>in</b>. Có khi thêm umlaut: Arzt → <b>Ä</b>rztin, Koch → K<b>ö</b>chin, Bauer → B<b>ä</b>uerin, Rechtsanwalt → Rechtsanw<b>ä</b>ltin.</p>
+      <p><b>Ngoại lệ (Ausnahmen):</b> Krankenpfleger → Kranken<b>schwester</b> · Kauf<b>mann</b> → Kauf<b>frau</b> · Geschäfts<b>mann</b> → Geschäfts<b>frau</b> · Haus<b>mann</b> → Haus<b>frau</b> · Bankangestellte<b>r</b> → Bankangestellte · Friseur → Friseurin / Friseuse.</p>`,
+    vocab: [
+      { de: "Lehrer", fem: "Lehrerin", vi: "giáo viên", g: "der" },
+      { de: "Professor", fem: "Professorin", vi: "giáo sư", g: "der" },
+      { de: "Schüler", fem: "Schülerin", vi: "học sinh", g: "der" },
+      { de: "Student", fem: "Studentin", vi: "sinh viên", g: "der" },
+      { de: "Verkäufer", fem: "Verkäuferin", vi: "người bán hàng", g: "der" },
+      { de: "Bankangestellter", fem: "Bankangestellte", vi: "nhân viên ngân hàng", g: "", femNoArt: true },
+      { de: "Büroangestellter", fem: "Büroangestellte", vi: "nhân viên văn phòng", g: "", femNoArt: true },
+      { de: "Bäcker", fem: "Bäckerin", vi: "thợ làm bánh", g: "der" },
+      { de: "Krankenpfleger", fem: "Krankenschwester", vi: "y tá, điều dưỡng", g: "der" },
+      { de: "Mechaniker", fem: "Mechanikerin", vi: "thợ máy", g: "der" },
+      { de: "Bauer", fem: "Bäuerin", vi: "nông dân", g: "der" },
+      { de: "Landwirt", fem: "Landwirtin", vi: "nông dân (chủ trang trại)", g: "der" },
+      { de: "Ingenieur", fem: "Ingenieurin", vi: "kỹ sư", g: "der" },
+      { de: "Kaufmann", fem: "Kauffrau", vi: "nhân viên kinh doanh, thương nhân", g: "der" },
+      { de: "Geschäftsmann", fem: "Geschäftsfrau", vi: "doanh nhân", g: "der" },
+      { de: "Maurer", fem: "Maurerin", vi: "thợ xây", g: "der" },
+      { de: "Polizist", fem: "Polizistin", vi: "cảnh sát", g: "der" },
+      { de: "Kellner", fem: "Kellnerin", vi: "nhân viên phục vụ (nhà hàng)", g: "der" },
+      { de: "Sekretär", fem: "Sekretärin", vi: "thư ký", g: "der" },
+      { de: "Arzt", fem: "Ärztin", vi: "bác sĩ", g: "der" },
+      { de: "Friseur", fem: "Friseurin", vi: "thợ cắt tóc", g: "der" },
+      { de: "Koch", fem: "Köchin", vi: "đầu bếp", g: "der" },
+      { de: "Elektriker", fem: "Elektrikerin", vi: "thợ điện", g: "der" },
+      { de: "Sänger", fem: "Sängerin", vi: "ca sĩ", g: "der" },
+      { de: "Sportler", fem: "Sportlerin", vi: "vận động viên", g: "der" },
+      { de: "Schneider", fem: "Schneiderin", vi: "thợ may", g: "der" },
+      { de: "Schauspieler", fem: "Schauspielerin", vi: "diễn viên", g: "der" },
+      { de: "Hausmann", fem: "Hausfrau", vi: "người nội trợ", g: "der" },
+      { de: "Buchhalter", fem: "Buchhalterin", vi: "kế toán", g: "der" },
+      { de: "Rechtsanwalt", fem: "Rechtsanwältin", vi: "luật sư", g: "der" },
+      { de: "Beruf", vi: "nghề nghiệp", g: "der", pl: "Berufe" },
+      { de: "beruflich", vi: "về công việc, nghề nghiệp", g: "" },
+      { de: "Kollege", fem: "Kollegin", vi: "đồng nghiệp", g: "der" },
+      { de: "Firma", vi: "công ty", g: "die", pl: "Firmen" },
+      { de: "Job", vi: "công việc", g: "der", pl: "Jobs" },
+      { de: "Ausbildung", vi: "học nghề, đào tạo nghề", g: "die", pl: "Ausbildungen" },
+      { de: "Praktikum", vi: "kỳ thực tập", g: "das", pl: "Praktika" },
+      { de: "Uni", vi: "trường đại học (Universität)", g: "die", pl: "Unis" },
+      { de: "Ausnahme", vi: "ngoại lệ", g: "die", pl: "Ausnahmen" }
+    ],
+    sentences: [
+      { vi: "Ông/bà làm nghề gì?", de: "Was sind Sie von Beruf?" },
+      { vi: "Ông/bà làm công việc gì? (beruflich)", de: "Was machen Sie beruflich?" },
+      { vi: "Tôi là kỹ sư.", de: "Ich bin Ingenieur. | Ich bin Ingenieur von Beruf. | Ich bin Ingenieurin. | Ich bin Ingenieurin von Beruf." },
+      { vi: "Tôi làm kỹ sư ở LocknLock.", de: "Ich arbeite als Ingenieur bei LocknLock. | Ich arbeite als Ingenieurin bei LocknLock." },
+      { vi: "Tôi là sinh viên ở trường đại học RMIT.", de: "Ich bin Student an der Uni RMIT. | Ich bin Studentin an der Uni RMIT." },
+      { vi: "Tôi có một công việc là kỹ sư.", de: "Ich habe einen Job als Ingenieur. | Ich habe einen Job als Ingenieurin." },
+      { vi: "Tôi đang học nghề cắt tóc.", de: "Ich mache eine Ausbildung als Friseur. | Ich mache eine Ausbildung als Friseurin." },
+      { vi: "Tôi đang thực tập làm kỹ sư.", de: "Ich mache ein Praktikum als Ingenieur. | Ich mache ein Praktikum als Ingenieurin." },
+      { vi: "Cô ấy là bác sĩ.", de: "Sie ist Ärztin." },
+      { vi: "Anh ấy là đầu bếp.", de: "Er ist Koch." },
+      { vi: "Bố tôi là giáo viên.", de: "Mein Vater ist Lehrer." },
+      { vi: "Đây là đồng nghiệp của tôi.", de: "Das ist mein Kollege. | Das ist meine Kollegin." }
+    ]
+  },
+  {
+    id: "familie", icon: "🏡",
+    title: "Familie & Familienstand",
+    vi: "Gia đình & tình trạng hôn nhân",
+    theory: `
+      <p><b>Familienstand (tình trạng hôn nhân):</b> <i>Bist du verheiratet? / Sind Sie verheiratet?</i> → <i>Ja, ich bin verheiratet.</i> / <i>Nein, ich bin ledig.</i></p>
+      <p><b>Từ chỉ dùng số nhiều:</b> <i>die Eltern</i> (bố mẹ), <i>die Großeltern</i> (ông bà), <i>die Geschwister</i> (anh chị em).</p>
+      <p><b>Cách nói thân mật:</b> Großmutter = <i>Oma</i>, Großvater = <i>Opa</i>. Enkelin = Enkeltochter, Enkel = Enkelsohn.</p>
+      <p><b>Schwieger-</b> = "bên vợ/chồng" (in-law): Schwiegervater (bố chồng/bố vợ), Schwiegermutter, Schwiegersohn (con rể), Schwiegertochter (con dâu). <i>Schwager / Schwägerin</i> = anh em rể / chị em dâu.</p>
+      <p><b>mein / meine:</b> danh từ <b class="g-der">der</b>, <b class="g-das">das</b> → <i>mein</i> (mein Vater, mein Kind). <b class="g-die">die</b> và số nhiều → <i>meine</i> (meine Mutter, meine Eltern). Tương tự <i>dein / deine</i>.</p>`,
+    vocab: [
+      { de: "Familie", vi: "gia đình", g: "die", pl: "Familien" },
+      { de: "Familienstand", vi: "tình trạng hôn nhân", g: "der" },
+      { de: "verheiratet", vi: "đã kết hôn", g: "" },
+      { de: "ledig", vi: "độc thân", g: "" },
+      { de: "Großmutter", vi: "bà (nội/ngoại) – Oma", g: "die", pl: "Großmütter" },
+      { de: "Großvater", vi: "ông (nội/ngoại) – Opa", g: "der", pl: "Großväter" },
+      { de: "Großeltern", vi: "ông bà", g: "pl" },
+      { de: "Mutter", vi: "mẹ", g: "die", pl: "Mütter" },
+      { de: "Vater", vi: "bố", g: "der", pl: "Väter" },
+      { de: "Eltern", vi: "bố mẹ", g: "pl" },
+      { de: "Sohn", vi: "con trai", g: "der", pl: "Söhne" },
+      { de: "Tochter", vi: "con gái", g: "die", pl: "Töchter" },
+      { de: "Enkel", vi: "cháu trai (của ông bà)", g: "der", pl: "Enkel" },
+      { de: "Enkelin", vi: "cháu gái (của ông bà)", g: "die", pl: "Enkelinnen" },
+      { de: "Bruder", vi: "anh/em trai", g: "der", pl: "Brüder" },
+      { de: "Schwester", vi: "chị/em gái", g: "die", pl: "Schwestern" },
+      { de: "Geschwister", vi: "anh chị em", g: "pl" },
+      { de: "Onkel", vi: "chú, bác, cậu", g: "der", pl: "Onkel" },
+      { de: "Tante", vi: "cô, dì, thím", g: "die", pl: "Tanten" },
+      { de: "Cousin", vi: "anh/em họ (nam)", g: "der", pl: "Cousins" },
+      { de: "Cousine", vi: "chị/em họ (nữ)", g: "die", pl: "Cousinen" },
+      { de: "Neffe", vi: "cháu trai (con anh chị em)", g: "der", pl: "Neffen" },
+      { de: "Nichte", vi: "cháu gái (con anh chị em)", g: "die", pl: "Nichten" },
+      { de: "Schwiegervater", vi: "bố chồng / bố vợ", g: "der" },
+      { de: "Schwiegermutter", vi: "mẹ chồng / mẹ vợ", g: "die" },
+      { de: "Schwiegersohn", vi: "con rể", g: "der" },
+      { de: "Schwiegertochter", vi: "con dâu", g: "die" },
+      { de: "Schwager", vi: "anh/em rể, anh/em vợ (chồng)", g: "der" },
+      { de: "Schwägerin", vi: "chị/em dâu, chị/em vợ (chồng)", g: "die" }
+    ],
+    sentences: [
+      { vi: "Bạn đã kết hôn chưa?", de: "Bist du verheiratet?" },
+      { vi: "Ông/bà đã kết hôn chưa?", de: "Sind Sie verheiratet?" },
+      { vi: "Có, tôi đã kết hôn.", de: "Ja, ich bin verheiratet." },
+      { vi: "Không, tôi độc thân.", de: "Nein, ich bin ledig." },
+      { vi: "Đây là bố tôi.", de: "Das ist mein Vater." },
+      { vi: "Đây là ông bà tôi.", de: "Das sind meine Großeltern." },
+      { vi: "Bạn có anh chị em không?", de: "Hast du Geschwister?" },
+      { vi: "Tôi có một anh trai và một chị gái.", de: "Ich habe einen Bruder und eine Schwester." },
+      { vi: "Cô (dì) của tôi sống ở Hà Nội.", de: "Meine Tante wohnt in Hanoi." },
+      { vi: "Đây là mẹ chồng (mẹ vợ) của tôi.", de: "Das ist meine Schwiegermutter." }
+    ]
+  },
+  {
+    id: "satzbau", icon: "❓",
+    title: "Satzbau & W-Fragen",
+    vi: "Câu hỏi & trật tự từ",
+    theory: `
+      <p><b>Động từ luôn ở vị trí số 2</b> trong câu kể và câu hỏi W. Câu hỏi Có/Không thì động từ lên <b>đầu câu</b>.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Loại câu</th><th>Vị trí 1</th><th>Vị trí 2</th><th>Vị trí 3</th></tr></thead>
+        <tbody>
+          <tr><td>Aussage (câu kể)</td><td>Das</td><td><b>ist</b></td><td>meine Mutter.</td></tr>
+          <tr><td>W-Frage</td><td>Wer</td><td><b>ist</b></td><td>das?</td></tr>
+          <tr><td>Ja/Nein-Frage</td><td>–</td><td><b>Ist</b></td><td>das deine Frau?</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Từ để hỏi (W-Fragen):</b> Wer (ai) · Was (cái gì) · Wo (ở đâu) · Woher (từ đâu) · Wie (như thế nào) · Warum (tại sao) · Welche (nào).</p>
+      <p><b>Ja / Nein / Doch:</b></p>
+      <p>Câu hỏi khẳng định: <i>Wohnst du in HCM-Stadt?</i> → <i>Ja, ich wohne in …</i> / <i>Nein, ich wohne nicht in …</i></p>
+      <p>Câu hỏi <b>phủ định</b> (có <i>nicht</i>): <i>Wohnst du nicht in HCM-Stadt?</i> → <b>Doch</b>, ich wohne in … (có chứ) / Nein, ich wohne nicht in …</p>
+      <p><b>Doch</b> dùng để trả lời <b>khẳng định</b> cho một câu hỏi <b>phủ định</b>.</p>`,
+    vocab: [
+      { de: "Wer?", vi: "ai?", g: "" },
+      { de: "Was?", vi: "cái gì?", g: "" },
+      { de: "Wo?", vi: "ở đâu?", g: "" },
+      { de: "Woher?", vi: "từ đâu?", g: "" },
+      { de: "Wie?", vi: "như thế nào?", g: "" },
+      { de: "Warum?", vi: "tại sao?", g: "" },
+      { de: "Welche?", vi: "cái nào? những … nào?", g: "" },
+      { de: "ja", vi: "có, vâng", g: "" },
+      { de: "nein", vi: "không", g: "" },
+      { de: "doch", vi: "có chứ (đáp câu hỏi phủ định)", g: "" },
+      { de: "nicht", vi: "không (phủ định động từ/tính từ)", g: "" },
+      { de: "Aussage", vi: "câu kể, câu trần thuật", g: "die", pl: "Aussagen" },
+      { de: "Frage", vi: "câu hỏi", g: "die", pl: "Fragen" },
+      { de: "Position", vi: "vị trí", g: "die", pl: "Positionen" }
+    ],
+    sentences: [
+      { vi: "Đây là mẹ tôi.", de: "Das ist meine Mutter." },
+      { vi: "Đó là ai?", de: "Wer ist das?" },
+      { vi: "Đó có phải vợ bạn không?", de: "Ist das deine Frau?" },
+      { vi: "Bạn có sống ở TP. Hồ Chí Minh không?", de: "Wohnst du in Ho-Chi-Minh-Stadt? | Wohnst du in HCM-Stadt?" },
+      { vi: "Có, tôi sống ở TP. Hồ Chí Minh.", de: "Ja, ich wohne in Ho-Chi-Minh-Stadt. | Ja, ich wohne in HCM-Stadt." },
+      { vi: "Không, tôi không sống ở TP. Hồ Chí Minh.", de: "Nein, ich wohne nicht in Ho-Chi-Minh-Stadt. | Nein, ich wohne nicht in HCM-Stadt." },
+      { vi: "Bạn không sống ở Hà Nội à?", de: "Wohnst du nicht in Hanoi?" },
+      { vi: "(Trả lời câu trên) Có chứ, tôi sống ở Hà Nội.", de: "Doch, ich wohne in Hanoi." },
+      { vi: "Bạn không đến từ Việt Nam à? → Có chứ, tôi đến từ Việt Nam.", de: "Doch, ich komme aus Vietnam." },
+      { vi: "Bạn có nói tiếng Đức không? → Không, tôi không nói tiếng Đức.", de: "Nein, ich spreche nicht Deutsch. | Nein, ich spreche kein Deutsch." },
+      { vi: "Tại sao bạn học tiếng Đức?", de: "Warum lernst du Deutsch?" },
+      { vi: "Anh ấy làm nghề gì?", de: "Was ist er von Beruf?" }
+    ]
+  }
+];
+
+/* ============================ App ============================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const answers = s => s.split("|").map(x => x.trim()).filter(Boolean);
+const gLabel = g => g === "pl" ? "die" : g;
+const gClass = g => g ? "g-" + g : "";
+const baseWord = v => v.g ? `${gLabel(v.g)} ${v.de}` : v.de;
+const femWord = v => v.fem ? (v.femNoArt ? v.fem : "die " + v.fem) : "";
+const wordWithArticle = v => v.fem ? `${baseWord(v)} · ${femWord(v)}` : baseWord(v);
+const wordHTML = v => `<span class="${gClass(v.g)}">${esc(baseWord(v))}</span>` + (v.fem ? ` <span class="muted">·</span> <span class="${v.femNoArt ? "" : "g-die"}">${esc(femWord(v))}</span>` : "");
+const cardId = (l, v) => l.id + "::" + v.de;
+const pad2 = n => String(n).padStart(2, "0");
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+let known = new Set(store.get("a1-known", []));
+const saveKnown = () => { store.set("a1-known", [...known]); renderStats(); };
+
+/* Speech */
+let deVoice = null;
+function pickVoice() { try { deVoice = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("de")) || null; } catch {} }
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch {}
+function speak(text) {
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; u.rate = .9; if (deVoice) u.voice = deVoice; speechSynthesis.speak(u); } catch {}
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); speak(b.dataset.say); } });
+const sayBtn = t => `<button class="speak" data-say="${esc(t)}" aria-label="Nghe phát âm: ${esc(t)}">▶ nghe</button>`;
+
+function norm(s) {
+  return s.toLowerCase().replace(/[’']/g, "'").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .replace(/[.,!?;:"„“«»]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+/* ---------- Routing ---------- */
+const views = ["lektionen", "ueben", "karten"];
+function show(view) {
+  if (!views.includes(view)) view = "lektionen";
+  views.forEach(v => { $("#v-" + v).hidden = v !== view; });
+  document.querySelectorAll(".nav button").forEach(b => b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+}
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => { location.hash = b.dataset.view; show(b.dataset.view); window.scrollTo(0, 0); });
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+/* ---------- Lessons ---------- */
+let current = store.get("a1-topic", LESSONS[0].id);
+if (!LESSONS.some(l => l.id === current)) current = LESSONS[0].id;
+
+function renderStats() {
+  const total = LESSONS.reduce((n, l) => n + l.vocab.length, 0);
+  const k = LESSONS.reduce((n, l) => n + l.vocab.filter(v => known.has(cardId(l, v))).length, 0);
+  $("#statline").innerHTML = `
+    <div><b>${pad2(LESSONS.length)}</b><span>chủ đề</span></div>
+    <div><b>${total}</b><span>từ vựng</span></div>
+    <div><b>${k}</b><span>từ đã nhớ</span></div>`;
+}
+
+function renderTopics() {
+  $("#topics").innerHTML = LESSONS.map(l => `
+    <button class="topic" data-topic="${l.id}" aria-pressed="${l.id === current}">
+      <span class="ico" aria-hidden="true">${l.icon || "📘"}</span>
+      <h3>${esc(l.vi)}</h3>
+      <span class="sub" lang="de">${esc(l.title)}</span>
+      <span class="count">${l.vocab.length} từ vựng · ${l.sentences.length} câu ↗</span>
+    </button>`).join("");
+  document.querySelectorAll("[data-topic]").forEach(b => b.onclick = () => {
+    current = b.dataset.topic; store.set("a1-topic", current); renderTopics(); renderDetail();
+    $("#detail").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+}
+
+function vocabRows(l, q) {
+  const nq = norm(q || "");
+  const rows = l.vocab.filter(v => !nq || norm(v.de).includes(nq) || norm(v.vi).includes(nq) || norm(wordWithArticle(v)).includes(nq));
+  if (!rows.length) return `<tr><td colspan="3" class="noresult">Không tìm thấy từ “${esc(q)}” trong chủ đề này.</td></tr>`;
+  return rows.map(v => `<tr>
+    <td><span class="de">${wordHTML(v)}</span>${sayBtn(wordWithArticle(v))}</td>
+    <td class="muted">${v.pl ? "die " + esc(v.pl) : (v.g === "pl" ? "chỉ số nhiều" : "–")}</td>
+    <td>${esc(v.vi)}</td></tr>`).join("");
+}
+
+function renderDetail() {
+  const l = LESSONS.find(x => x.id === current);
+  $("#detail").innerHTML = `
+    <div class="detail-head">
+      <h2><span aria-hidden="true">${l.icon || "📘"}</span>${esc(l.vi)} <span class="de-t" lang="de">/ ${esc(l.title)}</span></h2>
+      <input class="search" id="search" type="search" placeholder="Tìm từ tiếng Đức hoặc Việt…" aria-label="Tìm từ vựng">
+    </div>
+    <div class="panel">
+      <h3>Từ vựng</h3>
+      <div class="legend"><span><b class="g-der">der</b> giống đực</span><span><b class="g-die">die</b> giống cái</span><span><b class="g-das">das</b> giống trung</span><span><b class="g-pl">die (Pl.)</b> số nhiều</span></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Tiếng Đức</th><th>Số nhiều</th><th>Nghĩa</th></tr></thead>
+        <tbody id="vbody">${vocabRows(l, "")}</tbody>
+      </table></div>
+    </div>
+    <div class="panel"><h3>Ngữ pháp & ghi chú</h3><div class="theory">${l.theory}</div></div>
+    <div class="panel"><h3>Câu mẫu</h3>
+      <div class="ex">${l.sentences.map(s => { const d = answers(s.de)[0]; return `<div><span class="de" lang="de">${esc(d)}</span>${sayBtn(d)}<div class="vi">${esc(s.vi)}</div></div>`; }).join("")}</div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" data-go="ueben">Luyện câu chủ đề này</button>
+      <button class="btn" data-go="karten">Học flashcard chủ đề này</button>
+    </div>`;
+  $("#search").oninput = e => { $("#vbody").innerHTML = vocabRows(l, e.target.value); };
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+    const sel = b.dataset.go === "ueben" ? "#pLesson" : "#fLesson";
+    $(sel).value = current; $(sel).dispatchEvent(new Event("change"));
+    location.hash = b.dataset.go; show(b.dataset.go); window.scrollTo(0, 0);
+  });
+}
+
+function fillSelect(sel) {
+  sel.innerHTML = `<option value="all">Tất cả chủ đề</option>` + LESSONS.map(l => `<option value="${l.id}">${esc(l.vi)} · ${esc(l.title)}</option>`).join("");
+}
+const pickLessons = v => v === "all" ? LESSONS : LESSONS.filter(l => l.id === v);
+
+/* ---------- Practice ---------- */
+const P = { mode: "type", items: [], i: 0, score: 0, answered: false };
+function setSeg(group, attr, val) { group.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset[attr] === val)); }
+
+function startPractice() {
+  const ls = pickLessons($("#pLesson").value);
+  if (P.mode === "choice") { P.pool = LESSONS.flatMap(l => l.vocab); P.items = shuffle(ls.flatMap(l => l.vocab)).slice(0, 12); }
+  else if (P.mode === "order") P.items = shuffle(ls.flatMap(l => l.sentences).filter(s => answers(s.de)[0].split(/\s+/).length >= 3));
+  else P.items = shuffle(ls.flatMap(l => l.sentences));
+  P.i = 0; P.score = 0; renderPractice();
+}
+function header() {
+  const n = P.items.length, pct = n ? (P.i / n) * 100 : 0;
+  return `<div class="progress"><span>Câu ${Math.min(P.i + 1, n)} / ${n}</span><span>Đúng: ${P.score}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+}
+function renderPractice() {
+  const box = $("#practice");
+  P.answered = false;
+  if (!P.items.length) { box.innerHTML = `<div class="empty">Chủ đề này chưa có nội dung để luyện.</div>`; return; }
+  if (P.i >= P.items.length) {
+    const n = P.items.length;
+    box.innerHTML = `<div class="done"><div class="big">${P.score}/${n}</div><p>${P.score === n ? "Ausgezeichnet! Bạn làm đúng tất cả." : P.score >= n * .7 ? "Sehr gut! Thêm một lượt nữa là thuộc." : "Weiter so! Làm lại để nhớ chắc hơn."}</p>
+      <div class="row" style="justify-content:center"><button class="btn primary" id="again">Làm lại</button></div></div>`;
+    $("#again").onclick = startPractice; return;
+  }
+  const it = P.items[P.i];
+  if (P.mode === "type") renderType(box, it); else if (P.mode === "order") renderOrder(box, it); else renderChoice(box, it);
+}
+function next() { P.i++; renderPractice(); }
+
+function renderType(box, it) {
+  box.innerHTML = header() + `
+    <div class="prompt-label">Dịch sang tiếng Đức</div>
+    <div class="prompt">${esc(it.vi)}</div>
+    <input class="answer-input" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ câu tiếng Đức…">
+    <div class="umlauts">${["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(c => `<button data-ch="${c}" aria-label="Chèn ${c}">${c}</button>`).join("")}</div>
+    <div class="row"><button class="btn primary" id="check">Kiểm tra</button><button class="btn" id="skip">Xem đáp án</button></div>
+    <div id="fb"></div>`;
+  const inp = $("#ans");
+  box.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => {
+    const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? s;
+    inp.value = inp.value.slice(0, s) + b.dataset.ch + inp.value.slice(e); inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+  });
+  const check = giveUp => {
+    if (P.answered) return next();
+    const all = answers(it.de), main = all[0];
+    const ok = !giveUp && all.some(a => norm(a) === norm(inp.value));
+    P.answered = true; if (ok) P.score++;
+    inp.classList.add(ok ? "right" : "wrong"); inp.readOnly = true;
+    const others = all.slice(1);
+    $("#fb").innerHTML = `<div class="feedback ${ok ? "right" : "wrong"}">${ok ? "<b>Richtig!</b> " : "<b>Đáp án:</b> "}${esc(main)} ${sayBtn(main)}${others.length ? `<div class="muted" style="margin-top:4px">Cũng đúng: ${others.map(esc).join(" · ")}</div>` : ""}</div>`;
+    $("#check").textContent = "Câu tiếp →"; $("#skip").hidden = true;
+  };
+  $("#check").onclick = () => check(false);
+  $("#skip").onclick = () => check(true);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check(false); } });
+}
+
+function renderOrder(box, it) {
+  const target = answers(it.de)[0];
+  const words = target.split(/\s+/);
+  let pool = shuffle(words.map((w, k) => ({ w, k })));
+  if (pool.length > 1 && pool.every((p, k) => p.k === k)) pool = pool.slice(1).concat(pool[0]);
+  let built = [];
+  box.innerHTML = header() + `
+    <div class="prompt-label">Sắp xếp thành câu đúng</div>
+    <div class="prompt">${esc(it.vi)}</div>
+    <div class="build" id="build" aria-label="Câu của bạn"></div>
+    <div class="pool" id="pool"></div>
+    <div class="row"><button class="btn primary" id="check">Kiểm tra</button><button class="btn" id="clear">Xếp lại</button></div>
+    <div id="fb"></div>`;
+  const draw = () => {
+    $("#build").innerHTML = built.length ? built.map((p, k) => `<button class="chip" data-b="${k}">${esc(p.w)}</button>`).join("") : `<span class="muted">Bấm vào các từ bên dưới theo đúng thứ tự…</span>`;
+    $("#pool").innerHTML = pool.map((p, k) => `<button class="chip" data-p="${k}">${esc(p.w)}</button>`).join("");
+    if (P.answered) return;
+    box.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { built.push(pool.splice(+b.dataset.p, 1)[0]); draw(); });
+    box.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { pool.push(built.splice(+b.dataset.b, 1)[0]); draw(); });
+  };
+  draw();
+  $("#clear").onclick = () => { if (P.answered) return; pool = pool.concat(built); built = []; draw(); };
+  $("#check").onclick = () => {
+    if (P.answered) return next();
+    if (pool.length) { $("#fb").innerHTML = `<div class="feedback wrong">Hãy dùng hết các từ trước khi kiểm tra.</div>`; return; }
+    const ok = built.map(p => p.w).join(" ") === target;
+    P.answered = true; if (ok) P.score++;
+    $("#build").classList.add(ok ? "right" : "wrong"); draw();
+    $("#fb").innerHTML = `<div class="feedback ${ok ? "right" : "wrong"}">${ok ? "<b>Richtig!</b> " : "<b>Đáp án:</b> "}${esc(target)} ${sayBtn(target)}</div>`;
+    $("#check").textContent = "Câu tiếp →"; $("#clear").hidden = true;
+  };
+}
+
+function renderChoice(box, v) {
+  const wrong = shuffle(P.pool.filter(x => x.vi !== v.vi)).slice(0, 3);
+  const opts = shuffle([v, ...wrong]);
+  box.innerHTML = header() + `
+    <div class="prompt-label">Từ này nghĩa là gì?</div>
+    <div class="prompt">${wordHTML(v)}${sayBtn(wordWithArticle(v))}</div>
+    <div class="choices">${opts.map((o, k) => `<button data-k="${k}">${esc(o.vi)}</button>`).join("")}</div>
+    <div class="row"><button class="btn primary" id="nextBtn" hidden>Câu tiếp →</button></div>`;
+  box.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+    if (P.answered) return;
+    P.answered = true;
+    const ok = opts[+b.dataset.k] === v; if (ok) P.score++;
+    box.querySelectorAll("[data-k]").forEach(x => { x.disabled = true; if (opts[+x.dataset.k] === v) x.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    const nb = $("#nextBtn"); nb.hidden = false; nb.onclick = next; nb.focus();
+  });
+}
+$("#pMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; P.mode = b.dataset.mode; setSeg($("#pMode"), "mode", P.mode); startPractice(); };
+$("#pLesson").onchange = startPractice;
+
+/* ---------- Flashcards ---------- */
+const F = { dir: "de", filter: "all", deck: [], i: 0, flipped: false };
+function buildDeck(doShuffle) {
+  const ls = pickLessons($("#fLesson").value);
+  let d = ls.flatMap(l => l.vocab.map(v => ({ ...v, id: cardId(l, v) })));
+  if (F.filter === "learning") d = d.filter(c => !known.has(c.id));
+  F.deck = doShuffle ? shuffle(d) : d; F.i = 0; F.flipped = false; renderFlash();
+}
+function renderFlash() {
+  const box = $("#flash");
+  const ls = pickLessons($("#fLesson").value);
+  const total = ls.reduce((n, l) => n + l.vocab.length, 0);
+  const knownCount = ls.reduce((n, l) => n + l.vocab.filter(v => known.has(cardId(l, v))).length, 0);
+  const stats = `<div class="stats"><span>Đã nhớ: <b>${knownCount}</b> / ${total}</span><span>Còn lại: <b>${total - knownCount}</b></span></div>`;
+  if (!F.deck.length) {
+    box.innerHTML = `<div class="sheet empty">${F.filter === "learning" ? "Bạn đã nhớ hết các từ trong phần này. Chọn “Tất cả” để ôn lại." : "Chưa có từ vựng."}</div>` + stats; return;
+  }
+  if (F.i >= F.deck.length) F.i = 0;
+  const c = F.deck[F.i];
+  const deSide = `<span class="word" lang="de">${wordHTML(c)}</span>${c.pl ? `<span class="sub">Pl.: die ${esc(c.pl)}</span>` : ""}`;
+  const viSide = `<span class="word">${esc(c.vi)}</span>`;
+  const stripe = c.g ? `<span class="gstripe" style="background:var(--${c.g})"></span>` : "";
+  const front = F.dir === "de" ? deSide : viSide, back = F.dir === "de" ? viSide : deSide;
+  box.innerHTML = `
+    <div class="progress" style="max-width:560px;margin:0 auto 12px"><span>Thẻ ${F.i + 1} / ${F.deck.length}</span><span>${known.has(c.id) ? "✓ đã nhớ" : "đang học"}</span></div>
+    <div class="card-stage">
+      <button class="card ${F.flipped ? "flipped" : ""}" id="card" aria-label="Lật thẻ">
+        <div class="face front">${F.dir === "de" ? stripe : ""}${front}<span class="hint">Bấm để lật thẻ</span></div>
+        <div class="face back">${F.dir === "vi" ? stripe : ""}${back}</div>
+      </button>
+    </div>
+    <div class="card-nav">
+      <button class="btn" id="prev" aria-label="Thẻ trước">←</button>
+      <button class="btn" data-say="${esc(wordWithArticle(c))}">▶ Nghe</button>
+      <button class="btn bad" id="learn">Chưa nhớ</button>
+      <button class="btn ok" id="know">Đã nhớ</button>
+      <button class="btn" id="nxt" aria-label="Thẻ sau">→</button>
+    </div>` + stats;
+  $("#card").onclick = flip;
+  $("#prev").onclick = () => move(-1);
+  $("#nxt").onclick = () => move(1);
+  $("#know").onclick = () => mark(true);
+  $("#learn").onclick = () => mark(false);
+}
+function flip() { F.flipped = !F.flipped; $("#card").classList.toggle("flipped", F.flipped); }
+function move(d) { if (!F.deck.length) return; F.i = (F.i + d + F.deck.length) % F.deck.length; F.flipped = false; renderFlash(); }
+function mark(isKnown) {
+  const c = F.deck[F.i]; if (!c) return;
+  isKnown ? known.add(c.id) : known.delete(c.id); saveKnown();
+  if (F.filter === "learning" && isKnown) { F.deck.splice(F.i, 1); F.flipped = false; renderFlash(); }
+  else move(1);
+}
+document.addEventListener("keydown", e => {
+  if ($("#v-karten").hidden || e.target.matches("input, select, textarea")) return;
+  if (e.key === " ") { e.preventDefault(); flip(); }
+  else if (e.key === "ArrowRight") move(1);
+  else if (e.key === "ArrowLeft") move(-1);
+});
+$("#fDir").onclick = e => { const b = e.target.closest("button"); if (!b) return; F.dir = b.dataset.dir; setSeg($("#fDir"), "dir", F.dir); F.flipped = false; renderFlash(); };
+$("#fFilter").onclick = e => { const b = e.target.closest("button"); if (!b) return; F.filter = b.dataset.f; setSeg($("#fFilter"), "f", F.filter); buildDeck(false); };
+$("#fLesson").onchange = () => buildDeck(false);
+$("#fShuffle").onclick = () => buildDeck(true);
+
+
+/* ---------- Boot ---------- */
+renderStats(); renderTopics(); renderDetail();
+fillSelect($("#pLesson")); fillSelect($("#fLesson"));
+startPractice(); buildDeck(false);
+show(location.hash.slice(1));
+</script>
+
+</body>
+</html>
