@@ -785,6 +785,175 @@ const LESSONS = [
       { vi: "Tại sao bạn học tiếng Đức?", de: "Warum lernst du Deutsch?" },
       { vi: "Anh ấy làm nghề gì?", de: "Was ist er von Beruf?" }
     ]
+  },
+  {
+    id: "verneinung", icon: "🚫",
+    title: "Ja/Nein-Fragen & Verneinung",
+    vi: "Câu hỏi Có/Không, nicht, kein & doch",
+    theory: `
+      <p><b>Aussage → Ja/Nein-Frage:</b> chỉ cần đưa <b>động từ lên đầu câu</b>.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Aussage (câu kể) – động từ ở vị trí 2</th><th>Ja/Nein-Frage – động từ ở vị trí 1</th></tr></thead>
+        <tbody>
+          <tr><td>Er <b>heißt</b> Martin.</td><td><b>Heißt</b> er Martin?</td></tr>
+          <tr><td>Sie <b>kommt</b> aus Vietnam.</td><td><b>Kommt</b> sie aus Vietnam?</td></tr>
+          <tr><td>Sie <b>wohnen</b> in Berlin.</td><td><b>Wohnen</b> Sie in Berlin?</td></tr>
+          <tr><td>Du <b>bist</b> Kellner.</td><td><b>Bist</b> du Kellner?</td></tr>
+          <tr><td>Ihr <b>seid</b> 8 Jahre alt.</td><td><b>Seid</b> ihr 8 Jahre alt?</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>nicht</b> (Negationswort – từ phủ định): phủ định động từ, nơi chốn, tên riêng… <i>Ich komme <b>nicht</b> aus Deutschland. Du wohnst <b>nicht</b> in Basel.</i></p>
+      <p><b>kein / keine</b>: phủ định <b>danh từ</b> (chỗ lẽ ra là <i>ein/eine</i> hoặc không có mạo từ). <i>kein</i> cho der/das, <i>keine</i> cho die và số nhiều.<br>
+         <i>Ich habe <b>keine</b> Kinder.</i> · <i>Das ist <b>kein</b> Stuhl.</i> · <i>Marie spricht <b>kein</b> Ungarisch.</i></p>
+      <p><b>Trả lời câu hỏi:</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Câu hỏi</th><th>Đồng ý / khẳng định</th><th>Phủ định</th></tr></thead>
+        <tbody>
+          <tr><td>Kommst du aus Österreich?</td><td><b>Ja</b>, ich komme aus Österreich.</td><td><b>Nein</b>, ich komme nicht aus Österreich.</td></tr>
+          <tr><td>Kommst du <b>nicht</b> aus Deutschland?</td><td><b>Doch</b>, ich komme aus Deutschland.</td><td><b>Nein</b>, ich komme nicht aus Deutschland.</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Doch</b> = "có chứ": phản bác lại một câu hỏi/câu nói <b>phủ định</b>.</p>
+      <p><b>…, oder?</b> = "…, phải không?" gắn cuối câu kể để hỏi lại: <i>Lina macht eine Ausbildung als Friseurin, oder?</i> → <i>Ja, sie macht eine Ausbildung als Friseurin.</i> Nếu câu có <i>nicht</i> (<i>Du wohnst nicht in Basel, oder?</i>) mà bạn muốn nói "có" → dùng <b>Doch</b>.</p>
+      <p><b>Possessivartikel (mạo từ sở hữu):</b> ich → <b>mein / meine</b> · du → <b>dein / deine</b>. <i>meine/deine</i> dùng cho danh từ die và số nhiều: <i>Susanne ist meine Schwester.</i></p>`,
+    vocab: [
+      { de: "kein", vi: "không (một) … – phủ định danh từ der/das", g: "" },
+      { de: "keine", vi: "không (một) … – phủ định danh từ die / số nhiều", g: "" },
+      { de: "oder?", vi: "…, phải không?", g: "" },
+      { de: "mein / meine", vi: "của tôi", g: "" },
+      { de: "dein / deine", vi: "của bạn", g: "" },
+      { de: "Negationswort", vi: "từ phủ định", g: "das", pl: "Negationswörter" },
+      { de: "Personalpronomen", vi: "đại từ nhân xưng", g: "das", pl: "Personalpronomen" },
+      { de: "Possessivartikel", vi: "mạo từ sở hữu", g: "der", pl: "Possessivartikel" },
+      { de: "Ja/Nein-Frage", vi: "câu hỏi Có/Không", g: "die", pl: "Ja/Nein-Fragen" },
+      { de: "Kind", vi: "đứa trẻ, con", g: "das", pl: "Kinder" }
+    ],
+    sentences: [
+      { vi: "Anh ấy tên là Martin à?", de: "Heißt er Martin?" },
+      { vi: "Cô ấy đến từ Việt Nam à?", de: "Kommt sie aus Vietnam?" },
+      { vi: "Ông/bà sống ở Berlin à?", de: "Wohnen Sie in Berlin?" },
+      { vi: "Bạn là bồi bàn à?", de: "Bist du Kellner?" },
+      { vi: "Các bạn 8 tuổi à?", de: "Seid ihr 8 Jahre alt?" },
+      { vi: "Bạn không đến từ Đức à?", de: "Kommst du nicht aus Deutschland?" },
+      { vi: "(Trả lời câu trên) Có chứ, tôi đến từ Đức.", de: "Doch, ich komme aus Deutschland." },
+      { vi: "(Trả lời câu trên) Không, tôi không đến từ Đức.", de: "Nein, ich komme nicht aus Deutschland." },
+      { vi: "Bạn đến từ Áo à? → Vâng, tôi đến từ Áo.", de: "Ja, ich komme aus Österreich." },
+      { vi: "Marie cũng nói tiếng Hungary à? → Không, cô ấy không nói tiếng Hungary.", de: "Nein, sie spricht kein Ungarisch. | Nein, Marie spricht kein Ungarisch." },
+      { vi: "Bạn không sống ở Basel, phải không? → Có chứ, tôi sống ở Basel.", de: "Doch, ich wohne in Basel." },
+      { vi: "Bạn có con không? → Không, tôi không có con.", de: "Nein, ich habe keine Kinder." },
+      { vi: "Lina đang học nghề cắt tóc, phải không?", de: "Lina macht eine Ausbildung als Friseurin, oder?" },
+      { vi: "Susanne không phải chị gái bạn, phải không? → Có chứ, Susanne là chị gái tôi.", de: "Doch, Susanne ist meine Schwester." }
+    ]
+  },
+  {
+    id: "moebel", icon: "🛋️",
+    title: "Möbel",
+    vi: "Đồ nội thất (Lektion 4)",
+    theory: `
+      <p><b>Artikel (mạo từ)</b> – học danh từ thì luôn học kèm mạo từ:</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Mạo từ</th><th>Giống</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td class="g-der"><b>der</b></td><td>maskulin – giống đực</td><td>der Tisch, der Stuhl, der Schrank</td></tr>
+          <tr><td class="g-die"><b>die</b></td><td>feminin – giống cái</td><td>die Lampe, die Kommode, die Wiege</td></tr>
+          <tr><td class="g-das"><b>das</b></td><td>neutral (Neutrum) – giống trung</td><td>das Bett, das Sofa, das Regal, das Bild</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Mẹo – danh từ ghép:</b> mạo từ theo <b>từ cuối cùng</b>.<br>
+         Schreib + <b class="g-der">der</b> Tisch → <b class="g-der">der</b> Schreibtisch · Steh + <b class="g-die">die</b> Lampe → <b class="g-die">die</b> Stehlampe · Kühl + <b class="g-der">der</b> Schrank → <b class="g-der">der</b> Kühlschrank · Doppel + <b class="g-das">das</b> Bett → <b class="g-das">das</b> Doppelbett.</p>
+      <p><b>Mẹo – đuôi -e</b> thường là <b class="g-die">die</b>: die Lampe, die Kommode, die Wiege.</p>
+      <p><b>die Möbel</b> (đồ nội thất) thường dùng ở số nhiều. <i>das Möbelhaus</i> = cửa hàng nội thất.</p>
+      <p><b>Hỏi và đáp:</b> <i>Was ist das?</i> → <i>Das ist <b>ein</b> Tisch / <b>eine</b> Lampe / <b>ein</b> Bett.</i> (der, das → ein · die → eine) · Phủ định: <i>Das ist <b>kein</b> Stuhl. Das ist <b>keine</b> Lampe.</i></p>`,
+    vocab: [
+      { de: "Möbel", vi: "đồ nội thất", g: "pl" },
+      { de: "Möbelhaus", vi: "cửa hàng nội thất", g: "das", pl: "Möbelhäuser" },
+      { de: "Bett", vi: "cái giường", g: "das", pl: "Betten" },
+      { de: "Doppelbett", vi: "giường đôi", g: "das", pl: "Doppelbetten" },
+      { de: "Etagenbett", vi: "giường tầng", g: "das", pl: "Etagenbetten" },
+      { de: "Wiege", vi: "cái nôi", g: "die", pl: "Wiegen" },
+      { de: "Bild", vi: "bức tranh (treo tường)", g: "das", pl: "Bilder" },
+      { de: "Sessel", vi: "ghế bành", g: "der", pl: "Sessel" },
+      { de: "Sofa", vi: "ghế sofa", g: "das", pl: "Sofas" },
+      { de: "Stuhl", vi: "cái ghế", g: "der", pl: "Stühle" },
+      { de: "Hocker", vi: "ghế đẩu", g: "der", pl: "Hocker" },
+      { de: "Tisch", vi: "cái bàn", g: "der", pl: "Tische" },
+      { de: "Schreibtisch", vi: "bàn học, bàn làm việc", g: "der", pl: "Schreibtische" },
+      { de: "Lampe", vi: "cái đèn", g: "die", pl: "Lampen" },
+      { de: "Stehlampe", vi: "đèn đứng (đèn cây)", g: "die", pl: "Stehlampen" },
+      { de: "Schrank", vi: "cái tủ", g: "der", pl: "Schränke" },
+      { de: "Kommode", vi: "tủ ngăn kéo (tủ thấp)", g: "die", pl: "Kommoden" },
+      { de: "Kühlschrank", vi: "tủ lạnh", g: "der", pl: "Kühlschränke" },
+      { de: "Regal", vi: "cái kệ, giá sách", g: "das", pl: "Regale" },
+      { de: "Spiegel", vi: "cái gương", g: "der", pl: "Spiegel" },
+      { de: "Teppich", vi: "tấm thảm", g: "der", pl: "Teppiche" }
+    ],
+    sentences: [
+      { vi: "Đây là cái gì?", de: "Was ist das?" },
+      { vi: "Đây là một cái bàn.", de: "Das ist ein Tisch." },
+      { vi: "Đây là một cái đèn.", de: "Das ist eine Lampe." },
+      { vi: "Đây là một cái giường.", de: "Das ist ein Bett." },
+      { vi: "Đây có phải một cái ghế không?", de: "Ist das ein Stuhl?" },
+      { vi: "Không, đây không phải cái ghế. Đây là một cái ghế đẩu.", de: "Nein, das ist kein Stuhl. Das ist ein Hocker." },
+      { vi: "Đây không phải cái đèn.", de: "Das ist keine Lampe." },
+      { vi: "Đây là bàn học của tôi.", de: "Das ist mein Schreibtisch." },
+      { vi: "Tủ lạnh của bạn ở đâu?", de: "Wo ist dein Kühlschrank?" },
+      { vi: "Ghế sofa rất đẹp.", de: "Das Sofa ist sehr schön." }
+    ]
+  },
+  {
+    id: "haushalt", icon: "🏠",
+    title: "Im Haus: Dinge & Artikel",
+    vi: "Đồ vật trong nhà – luyện der/die/das",
+    theory: `
+      <p>Từ vựng từ trò chơi domino và bài tập <i>"Ergänzen Sie den Artikel"</i> (điền mạo từ). Hãy luôn nói to cả mạo từ khi học: <i>der Herd, die Spüle, das Bad</i>.</p>
+      <p><b>Mạo từ theo nghĩa tự nhiên:</b> người nam → <b class="g-der">der</b> (der Mann), người nữ → <b class="g-die">die</b> (die Frau). Nhưng <b class="g-das">das</b> Kind (đứa trẻ) là giống trung.</p>
+      <p><b>Mẹo đuôi từ:</b> <b>-ung</b> luôn là <b class="g-die">die</b> (die Zeitung, die Wohnung) · <b>-e</b> thường là <b class="g-die">die</b> (die Katze, die Gitarre, die Spüle, die Treppe) · từ ghép theo từ cuối: <i>der Papier<b>korb</b></i>, <i>die Klima<b>anlage</b></i>, <i>die Wasch<b>maschine</b></i>, <i>das Fahr<b>rad</b></i>.</p>
+      <p><b>Từ dễ nhầm:</b> <i>die Spüle</i> = bồn rửa bát (trong bếp) · <i>das Waschbecken</i> = bồn rửa mặt (trong phòng tắm) · <i>die Lampe</i> = cái đèn · <i>die Glühbirne</i> = bóng đèn.</p>`,
+    vocab: [
+      { de: "Haus", vi: "ngôi nhà", g: "das", pl: "Häuser" },
+      { de: "Bad", vi: "phòng tắm", g: "das", pl: "Bäder" },
+      { de: "Treppe", vi: "cầu thang", g: "die", pl: "Treppen" },
+      { de: "Tür", vi: "cửa ra vào", g: "die", pl: "Türen" },
+      { de: "Fenster", vi: "cửa sổ", g: "das", pl: "Fenster" },
+      { de: "Vorhang", vi: "rèm cửa", g: "der", pl: "Vorhänge" },
+      { de: "Schlüssel", vi: "chìa khóa", g: "der", pl: "Schlüssel" },
+      { de: "Herd", vi: "bếp (nấu ăn)", g: "der", pl: "Herde" },
+      { de: "Mikrowelle", vi: "lò vi sóng", g: "die", pl: "Mikrowellen" },
+      { de: "Spüle", vi: "bồn rửa bát", g: "die", pl: "Spülen" },
+      { de: "Geschirrspüler", vi: "máy rửa bát", g: "der", pl: "Geschirrspüler" },
+      { de: "Waschmaschine", vi: "máy giặt", g: "die", pl: "Waschmaschinen" },
+      { de: "Waschbecken", vi: "bồn rửa mặt", g: "das", pl: "Waschbecken" },
+      { de: "Wasserhahn", vi: "vòi nước", g: "der", pl: "Wasserhähne" },
+      { de: "Glühbirne", vi: "bóng đèn", g: "die", pl: "Glühbirnen" },
+      { de: "Steckdose", vi: "ổ cắm điện", g: "die", pl: "Steckdosen" },
+      { de: "Klimaanlage", vi: "máy điều hòa", g: "die", pl: "Klimaanlagen" },
+      { de: "Fernseher", vi: "cái tivi", g: "der", pl: "Fernseher" },
+      { de: "Fernsehapparat", vi: "máy truyền hình, tivi", g: "der", pl: "Fernsehapparate" },
+      { de: "Uhr", vi: "đồng hồ", g: "die", pl: "Uhren" },
+      { de: "Abfalleimer", vi: "thùng rác", g: "der", pl: "Abfalleimer" },
+      { de: "Papierkorb", vi: "sọt giấy, thùng rác giấy", g: "der", pl: "Papierkörbe" },
+      { de: "Blume", vi: "bông hoa", g: "die", pl: "Blumen" },
+      { de: "Telefon", vi: "điện thoại", g: "das", pl: "Telefone" },
+      { de: "Foto", vi: "bức ảnh", g: "das", pl: "Fotos" },
+      { de: "Zeitung", vi: "tờ báo", g: "die", pl: "Zeitungen" },
+      { de: "Rucksack", vi: "ba lô", g: "der", pl: "Rucksäcke" },
+      { de: "Gitarre", vi: "đàn ghi-ta", g: "die", pl: "Gitarren" },
+      { de: "Ball", vi: "quả bóng", g: "der", pl: "Bälle" },
+      { de: "Fahrrad", vi: "xe đạp", g: "das", pl: "Fahrräder" },
+      { de: "Zigarette", vi: "điếu thuốc lá", g: "die", pl: "Zigaretten" },
+      { de: "Mann", vi: "người đàn ông", g: "der", pl: "Männer" },
+      { de: "Frau", vi: "người phụ nữ", g: "die", pl: "Frauen" },
+      { de: "Hund", vi: "con chó", g: "der", pl: "Hunde" },
+      { de: "Katze", vi: "con mèo", g: "die", pl: "Katzen" }
+    ],
+    sentences: [
+      { vi: "Đây là một cái máy giặt.", de: "Das ist eine Waschmaschine." },
+      { vi: "Đây là một cái chìa khóa.", de: "Das ist ein Schlüssel." },
+      { vi: "Đây không phải lò vi sóng.", de: "Das ist keine Mikrowelle." },
+      { vi: "Bạn có xe đạp không?", de: "Hast du ein Fahrrad?" },
+      { vi: "Không, tôi không có xe đạp.", de: "Nein, ich habe kein Fahrrad." },
+      { vi: "Tôi có một con chó và một con mèo.", de: "Ich habe einen Hund und eine Katze." },
+      { vi: "Đồng hồ ở đâu?", de: "Wo ist die Uhr?" },
+      { vi: "Ngôi nhà rất lớn.", de: "Das Haus ist sehr groß." },
+      { vi: "Phòng tắm không có cửa sổ.", de: "Das Bad hat kein Fenster." }
+    ]
   }
 ];
 
