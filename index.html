@@ -954,6 +954,221 @@ const LESSONS = [
       { vi: "Ngôi nhà rất lớn.", de: "Das Haus ist sehr groß." },
       { vi: "Phòng tắm không có cửa sổ.", de: "Das Bad hat kein Fenster." }
     ]
+  },
+  {
+    id: "einkaufen", icon: "🛍️",
+    title: "Im Geschäft: Einkaufen",
+    vi: "Đi mua sắm – hỏi giá, thanh toán",
+    theory: `
+      <p><b>Hội thoại trong cửa hàng:</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Người bán</th><th>Khách hàng</th></tr></thead>
+        <tbody>
+          <tr><td>Brauchen Sie Hilfe? <span class="muted">(Ông/bà cần giúp gì không?)</span></td><td>Ja, bitte. Ich suche <b>einen</b> Kugelschreiber.</td></tr>
+          <tr><td>Folgen Sie mir bitte! <span class="muted">(Mời đi theo tôi!)</span></td><td>Wie viel kostet die Tasche? / Was kostet die Tasche?</td></tr>
+          <tr><td>Sie kostet 20 Euro. / Es kostet …</td><td>Das ist günstig! / Das ist zu teuer.</td></tr>
+          <tr><td>Bar oder mit Karte? <span class="muted">(Tiền mặt hay thẻ?)</span></td><td>Mit Karte, bitte. / Bar, bitte.</td></tr>
+          <tr><td></td><td>Ich möchte das hier kaufen. · Ich nehme <b>den</b> / <b>die</b> / <b>das</b> …</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Sau "Ich suche …" / "Ich nehme …" / "Ich möchte …" / "Ich habe …"</b> (tân ngữ – Akkusativ) chỉ <b>giống đực đổi</b>, các giống khác giữ nguyên:</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th></th><th class="g-der">maskulin</th><th class="g-die">feminin</th><th class="g-das">neutral</th></tr></thead>
+        <tbody>
+          <tr><td>Ich suche …</td><td><b>einen</b> Stift</td><td><b>eine</b> Tasche</td><td><b>ein</b> Buch</td></tr>
+          <tr><td>Ich nehme …</td><td><b>den</b> Stift</td><td><b>die</b> Tasche</td><td><b>das</b> Buch</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Lưu ý:</b> <i>Wie viel kostet …?</i> và <i>Was kostet …?</i> đều = "… giá bao nhiêu?". Số nhiều: <i>Was <b>kosten</b> die Bücher?</i> · <b>günstig</b> = rẻ, giá tốt · <b>zu teuer</b> = đắt quá.</p>`,
+    vocab: [
+      { de: "Brauchen Sie Hilfe?", vi: "Ông/bà cần giúp gì không?", g: "" },
+      { de: "Folgen Sie mir bitte!", vi: "Mời ông/bà đi theo tôi!", g: "" },
+      { de: "Wie viel kostet …?", vi: "… giá bao nhiêu?", g: "" },
+      { de: "Was kostet …?", vi: "… giá bao nhiêu?", g: "" },
+      { de: "Es kostet …", vi: "Nó giá …", g: "" },
+      { de: "kosten", vi: "có giá, trị giá", g: "" },
+      { de: "suchen", vi: "tìm", g: "" },
+      { de: "kaufen", vi: "mua", g: "" },
+      { de: "nehmen", vi: "lấy (ich nehme, du nimmst)", g: "" },
+      { de: "brauchen", vi: "cần", g: "" },
+      { de: "Ich möchte …", vi: "Tôi muốn …", g: "" },
+      { de: "günstig", vi: "rẻ, giá tốt", g: "" },
+      { de: "zu teuer", vi: "đắt quá", g: "" },
+      { de: "bar", vi: "(trả) bằng tiền mặt", g: "" },
+      { de: "mit Karte", vi: "(trả) bằng thẻ", g: "" },
+      { de: "Hilfe", vi: "sự giúp đỡ", g: "die" },
+      { de: "Karte", vi: "cái thẻ", g: "die", pl: "Karten" },
+      { de: "Euro", vi: "đồng euro", g: "der", pl: "Euro" },
+      { de: "Geschäft", vi: "cửa hàng", g: "das", pl: "Geschäfte" }
+    ],
+    sentences: [
+      { vi: "Ông/bà cần giúp gì không?", de: "Brauchen Sie Hilfe?" },
+      { vi: "Vâng, làm ơn.", de: "Ja, bitte." },
+      { vi: "Tôi tìm một cây bút bi.", de: "Ich suche einen Kugelschreiber. | Ich suche einen Kuli." },
+      { vi: "Tôi tìm một cái túi.", de: "Ich suche eine Tasche." },
+      { vi: "Tôi tìm một quyển sách.", de: "Ich suche ein Buch." },
+      { vi: "Mời đi theo tôi!", de: "Folgen Sie mir bitte!" },
+      { vi: "Cái túi giá bao nhiêu?", de: "Wie viel kostet die Tasche? | Was kostet die Tasche?" },
+      { vi: "Nó giá 20 euro.", de: "Es kostet 20 Euro. | Sie kostet 20 Euro." },
+      { vi: "Rẻ thật!", de: "Das ist günstig!" },
+      { vi: "Đắt quá.", de: "Das ist zu teuer." },
+      { vi: "Tôi muốn mua cái này.", de: "Ich möchte das hier kaufen. | Ich möchte das kaufen." },
+      { vi: "Tiền mặt hay thẻ?", de: "Bar oder mit Karte?" },
+      { vi: "Bằng thẻ, làm ơn.", de: "Mit Karte, bitte." },
+      { vi: "Tôi lấy cái đồng hồ đeo tay.", de: "Ich nehme die Armbanduhr." },
+      { vi: "Tôi lấy cây bút chì.", de: "Ich nehme den Bleistift." }
+    ]
+  },
+  {
+    id: "gegenstaende", icon: "🎒",
+    title: "Gegenstände & Artikel",
+    vi: "Đồ vật – ein/eine, kein/keine",
+    theory: `
+      <div class="tbl-wrap"><table>
+        <thead><tr><th></th><th class="g-der">maskulin</th><th class="g-die">feminin</th><th class="g-das">neutral</th><th>Plural</th></tr></thead>
+        <tbody>
+          <tr><td><b>bestimmter Artikel</b> (= the)</td><td>der</td><td>die</td><td>das</td><td>die</td></tr>
+          <tr><td><b>unbestimmter Artikel</b> (= a/an)</td><td>ein</td><td>eine</td><td>ein</td><td>—</td></tr>
+          <tr><td><b>negativer Artikel</b></td><td>kein</td><td>keine</td><td>kein</td><td>keine</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>unbestimmter Artikel (ein/eine)</b>: nói về người/vật <b>lần đầu tiên</b> (zum ersten Mal), không cụ thể (nicht besonders), số lượng 1. <i>Das ist <b>ein</b> Kuli.</i><br>
+         <b>bestimmter Artikel (der/die/das)</b>: người/vật <b>đã biết</b> (kennen). <i>Das ist ein Kuli. <b>Der</b> Kuli ist billig.</i><br>
+         Số nhiều không có ein: <i>Das sind Taschen.</i> → phủ định: <i>Das sind <b>keine</b> Taschen.</i></p>
+      <p><b>Mẫu bài tập:</b> <i>Ist das ein Telefon?</i> – <i>Nein, das ist <b>kein</b> Telefon. Das ist <b>ein</b> Handy. <b>Das</b> Handy ist teuer.</i></p>
+      <p><b>Ký hiệu trong sách:</b> <b>r</b> = der, <b>e</b> = die, <b>s</b> = das (vd. <i>r, Schlüssel</i> = der Schlüssel).</p>
+      <p><b>Cẩn thận:</b> <b class="g-das">das</b> Fenster (không phải der) · <b class="g-die">die</b> CD → <i>Die CD ist gut.</i> · <b class="g-die">die</b> Kette (dây chuyền) · <b class="g-der">der</b> Name, <b class="g-der">der</b> Vorname.</p>`,
+    vocab: [
+      { de: "Ordner", vi: "bìa hồ sơ, kẹp tài liệu", g: "der", pl: "Ordner" },
+      { de: "Bleistift", vi: "bút chì", g: "der", pl: "Bleistifte" },
+      { de: "Stift", vi: "cây bút", g: "der", pl: "Stifte" },
+      { de: "Kugelschreiber", vi: "bút bi", g: "der", pl: "Kugelschreiber" },
+      { de: "Kuli", vi: "bút bi (khẩu ngữ)", g: "der", pl: "Kulis" },
+      { de: "Brille", vi: "cái kính", g: "die", pl: "Brillen" },
+      { de: "Buch", vi: "quyển sách", g: "das", pl: "Bücher" },
+      { de: "Heft", vi: "quyển vở", g: "das", pl: "Hefte" },
+      { de: "Lehrbuch", vi: "sách giáo khoa", g: "das", pl: "Lehrbücher" },
+      { de: "Wörterbuch", vi: "từ điển", g: "das", pl: "Wörterbücher" },
+      { de: "Flasche", vi: "cái chai", g: "die", pl: "Flaschen" },
+      { de: "Feuerzeug", vi: "cái bật lửa", g: "das", pl: "Feuerzeuge" },
+      { de: "Zeug", vi: "đồ đạc, đồ (nói chung)", g: "das" },
+      { de: "Kamera", vi: "máy ảnh", g: "die", pl: "Kameras" },
+      { de: "Fotoapparat", vi: "máy ảnh", g: "der", pl: "Fotoapparate" },
+      { de: "Kette", vi: "dây chuyền", g: "die", pl: "Ketten" },
+      { de: "Tasche", vi: "cái túi", g: "die", pl: "Taschen" },
+      { de: "Wanduhr", vi: "đồng hồ treo tường", g: "die", pl: "Wanduhren" },
+      { de: "Armbanduhr", vi: "đồng hồ đeo tay", g: "die", pl: "Armbanduhren" },
+      { de: "Schlüssel", vi: "chìa khóa", g: "der", pl: "Schlüssel" },
+      { de: "Handy", vi: "điện thoại di động", g: "das", pl: "Handys" },
+      { de: "CD", vi: "đĩa CD", g: "die", pl: "CDs" },
+      { de: "CD-Player", vi: "máy nghe CD", g: "der", pl: "CD-Player" },
+      { de: "Kassette", vi: "băng cát-xét", g: "die", pl: "Kassetten" },
+      { de: "Computer", vi: "máy tính", g: "der", pl: "Computer" },
+      { de: "Landkarte", vi: "bản đồ", g: "die", pl: "Landkarten" },
+      { de: "Tafel", vi: "cái bảng", g: "die", pl: "Tafeln" },
+      { de: "Auto", vi: "xe ô tô", g: "das", pl: "Autos" },
+      { de: "Tabelle", vi: "cái bảng (biểu)", g: "die", pl: "Tabellen" },
+      { de: "Telefonnummer", vi: "số điện thoại", g: "die", pl: "Telefonnummern" },
+      { de: "Land", vi: "đất nước", g: "das", pl: "Länder" },
+      { de: "Stadt", vi: "thành phố", g: "die", pl: "Städte" },
+      { de: "Name", vi: "cái tên", g: "der", pl: "Namen" },
+      { de: "Vorname", vi: "tên (gọi)", g: "der", pl: "Vornamen" },
+      { de: "Familienname", vi: "họ", g: "der", pl: "Familiennamen" },
+      { de: "Frage", vi: "câu hỏi", g: "die", pl: "Fragen" },
+      { de: "Antwort", vi: "câu trả lời", g: "die", pl: "Antworten" },
+      { de: "Ich weiß es nicht.", vi: "Tôi không biết.", g: "" }
+    ],
+    sentences: [
+      { vi: "Đây là cái gì?", de: "Was ist das?" },
+      { vi: "Đây là một cây bút chì.", de: "Das ist ein Bleistift." },
+      { vi: "Đây là một cái kính.", de: "Das ist eine Brille." },
+      { vi: "Đây là những cái túi.", de: "Das sind Taschen." },
+      { vi: "Đây có phải một cây bút bi không?", de: "Ist das ein Kuli? | Ist das ein Kugelschreiber?" },
+      { vi: "Không, đây không phải bút bi, đây là một cây bút chì.", de: "Nein, das ist kein Kuli, das ist ein Bleistift. | Nein, das ist kein Kugelschreiber, das ist ein Bleistift." },
+      { vi: "Không, đây không phải cái túi. Đây là một cái ba lô.", de: "Nein, das ist keine Tasche. Das ist ein Rucksack." },
+      { vi: "Vâng, đây là một cái tủ. Cái tủ đã 45 năm tuổi rồi.", de: "Ja, das ist ein Schrank. Der Schrank ist schon 45 Jahre alt." },
+      { vi: "Vâng, đây là một sợi dây chuyền. Sợi dây chuyền rất hiện đại, phải không?", de: "Ja, das ist eine Kette. Die Kette ist sehr modern, oder?" },
+      { vi: "Không, đây không phải điện thoại bàn. Đây là điện thoại di động. Điện thoại di động thì đắt.", de: "Nein, das ist kein Telefon. Das ist ein Handy. Das Handy ist teuer." },
+      { vi: "Đây không phải sách giáo khoa. Đây là một quyển từ điển. Quyển từ điển còn mới.", de: "Das ist kein Lehrbuch. Das ist ein Wörterbuch. Das Wörterbuch ist neu." },
+      { vi: "Đây là một cái bìa hồ sơ. Cái bìa hồ sơ rất tiện dụng.", de: "Das ist ein Ordner. Der Ordner ist praktisch." },
+      { vi: "Đây không phải băng cát-xét. Đây là một đĩa CD. Đĩa CD hay.", de: "Das ist keine Kassette. Das ist eine CD. Die CD ist gut." },
+      { vi: "Không, đây không phải CD-Player. Đây là một cái đồng hồ.", de: "Nein, das ist kein CD-Player. Das ist eine Uhr." },
+      { vi: "Đó có phải là những máy nghe CD không? → Không, đó không phải máy nghe CD. Đó là những máy tính.", de: "Nein, das sind keine CD-Player. Das sind Computer." },
+      { vi: "Không, đây không phải tên gọi, đây là họ.", de: "Nein, das ist kein Vorname, das ist ein Familienname." },
+      { vi: "Tôi không biết.", de: "Ich weiß es nicht." },
+      { vi: "Đó đâu phải là câu trả lời.", de: "Das ist doch keine Antwort." },
+      { vi: "Đó cũng là một câu hỏi hay.", de: "Das ist auch eine gute Frage." }
+    ]
+  },
+  {
+    id: "eigenschaften", icon: "🎨",
+    title: "Adjektive, Farben & Materialien",
+    vi: "Tính từ, màu sắc & chất liệu",
+    theory: `
+      <p><b>Tính từ trái nghĩa</b> (≠): dùng sau <i>sein</i> thì <b>không đổi đuôi</b>: <i>Die Tasche ist teuer. Der Kuli ist billig.</i></p>
+      <div class="tbl-wrap"><table>
+        <tbody>
+          <tr><td>gut ≠ schlecht</td><td>tốt ≠ tồi</td></tr>
+          <tr><td>leicht ≠ schwer</td><td>nhẹ / dễ ≠ nặng / khó</td></tr>
+          <tr><td>klein ≠ groß</td><td>nhỏ ≠ lớn</td></tr>
+          <tr><td>lang ≠ kurz</td><td>dài ≠ ngắn</td></tr>
+          <tr><td>billig ≠ teuer</td><td>rẻ ≠ đắt</td></tr>
+          <tr><td>neu ≠ alt</td><td>mới ≠ cũ</td></tr>
+          <tr><td>eckig ≠ rund</td><td>có góc cạnh ≠ tròn</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Farben (màu sắc):</b> rot, gelb, braun, lila, grau, blau, orange, schwarz, weiß, rosa, grün.<br>
+         <i>Meine Lieblingsfarbe ist blau.</i> = Màu yêu thích của tôi là xanh dương. · Hỏi: <i>Welche Farbe hat die Tasche?</i> → <i>Sie ist schwarz.</i></p>
+      <p><b>Materialien (chất liệu):</b> <b>… ist aus + chất liệu</b> (không có mạo từ): <i>Der Tisch ist <b>aus</b> Holz.</i> = Cái bàn làm bằng gỗ.</p>
+      <p><b>Cẩn thận mạo từ:</b> <b class="g-das">das</b> Holz, <b class="g-das">das</b> Metall, <b class="g-das">das</b> Papier, <b class="g-das">das</b> Glas, <b class="g-das">das</b> Leder, nhưng <b class="g-der">der</b> Kunststoff (vì <i>der Stoff</i>).</p>`,
+    vocab: [
+      { de: "gut", vi: "tốt", g: "" },
+      { de: "schlecht", vi: "tồi, xấu, kém", g: "" },
+      { de: "leicht", vi: "nhẹ; dễ", g: "" },
+      { de: "schwer", vi: "nặng; khó", g: "" },
+      { de: "klein", vi: "nhỏ", g: "" },
+      { de: "groß", vi: "lớn, to", g: "" },
+      { de: "lang", vi: "dài", g: "" },
+      { de: "kurz", vi: "ngắn", g: "" },
+      { de: "billig", vi: "rẻ", g: "" },
+      { de: "teuer", vi: "đắt", g: "" },
+      { de: "neu", vi: "mới", g: "" },
+      { de: "alt", vi: "cũ; già", g: "" },
+      { de: "modern", vi: "hiện đại", g: "" },
+      { de: "praktisch", vi: "tiện dụng, thực tế", g: "" },
+      { de: "eckig", vi: "có góc cạnh, vuông vức", g: "" },
+      { de: "rund", vi: "tròn", g: "" },
+      { de: "Farbe", vi: "màu sắc", g: "die", pl: "Farben" },
+      { de: "Lieblingsfarbe", vi: "màu yêu thích", g: "die", pl: "Lieblingsfarben" },
+      { de: "rot", vi: "đỏ", g: "" },
+      { de: "gelb", vi: "vàng", g: "" },
+      { de: "braun", vi: "nâu", g: "" },
+      { de: "lila", vi: "tím", g: "" },
+      { de: "grau", vi: "xám", g: "" },
+      { de: "blau", vi: "xanh dương", g: "" },
+      { de: "orange", vi: "cam", g: "" },
+      { de: "schwarz", vi: "đen", g: "" },
+      { de: "weiß", vi: "trắng", g: "" },
+      { de: "rosa", vi: "hồng", g: "" },
+      { de: "grün", vi: "xanh lá", g: "" },
+      { de: "Material", vi: "chất liệu", g: "das", pl: "Materialien" },
+      { de: "Holz", vi: "gỗ", g: "das" },
+      { de: "Metall", vi: "kim loại", g: "das", pl: "Metalle" },
+      { de: "Papier", vi: "giấy", g: "das" },
+      { de: "Kunststoff", vi: "nhựa", g: "der", pl: "Kunststoffe" },
+      { de: "Glas", vi: "thủy tinh, kính", g: "das" },
+      { de: "Leder", vi: "da (thuộc)", g: "das" }
+    ],
+    sentences: [
+      { vi: "Màu yêu thích của tôi là xanh dương.", de: "Meine Lieblingsfarbe ist blau." },
+      { vi: "Màu yêu thích của bạn là gì?", de: "Was ist deine Lieblingsfarbe?" },
+      { vi: "Cái bàn làm bằng gỗ.", de: "Der Tisch ist aus Holz." },
+      { vi: "Cái túi làm bằng da.", de: "Die Tasche ist aus Leder." },
+      { vi: "Cái chai làm bằng thủy tinh.", de: "Die Flasche ist aus Glas." },
+      { vi: "Cây bút bi làm bằng nhựa.", de: "Der Kuli ist aus Kunststoff. | Der Kugelschreiber ist aus Kunststoff." },
+      { vi: "Cái túi màu đen.", de: "Die Tasche ist schwarz." },
+      { vi: "Cái đồng hồ tròn và cái bàn thì vuông.", de: "Die Uhr ist rund und der Tisch ist eckig." },
+      { vi: "Cây bút bi thì rẻ.", de: "Der Kuli ist billig." },
+      { vi: "Máy ảnh thì đắt nhưng tốt.", de: "Die Kamera ist teuer, aber gut. | Der Fotoapparat ist teuer, aber gut." },
+      { vi: "Quyển sách nặng, cái kính nhẹ.", de: "Das Buch ist schwer, die Brille ist leicht." },
+      { vi: "Tiếng Đức không khó.", de: "Deutsch ist nicht schwer." }
+    ]
   }
 ];
 
