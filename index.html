@@ -115,6 +115,19 @@ th { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spac
 .speak:hover { color: var(--accent); border-color: var(--accent) }
 .ex { display: grid; gap: 14px }
 .ex .vi { color: var(--muted); font-size: .95rem }
+.dlg-help { color: var(--muted); margin: 0 0 14px; max-width: 70ch }
+.dlg { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 20px }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px }
+.dlg-head h4 { font-size: 1.05rem; font-weight: 700 }
+.dlg-line { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 8px 10px; border-radius: 10px }
+.dlg-line[data-who="B"] { background: var(--accent-soft) }
+.who { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 700; font-size: .85rem; color: var(--on-accent) }
+.who-A { background: var(--warm) } .who-B { background: var(--accent) }
+.dlg-line .vi { color: var(--muted); font-size: .95rem }
+.dlgs.hide-A .dlg-line[data-who="A"]:not(.shown), .dlgs.hide-B .dlg-line[data-who="B"]:not(.shown) { cursor: pointer }
+.dlgs.hide-A .dlg-line[data-who="A"]:not(.shown) .de, .dlgs.hide-B .dlg-line[data-who="B"]:not(.shown) .de { filter: blur(7px); user-select: none }
+.dlgs.hide-A .dlg-line[data-who="A"]:not(.shown) .speak, .dlgs.hide-B .dlg-line[data-who="B"]:not(.shown) .speak { visibility: hidden }
+.dlg-tip { margin: 12px 0 0; font-size: .92rem; color: var(--muted) }
 .actions { display: flex; flex-wrap: wrap; gap: 10px }
 .noresult { color: var(--muted); padding: 10px 0 0 }
 
@@ -1172,6 +1185,300 @@ const LESSONS = [
   }
 ];
 
+/* Dialoge zum Sprechen: [Rolle, Deutsch, Tiếng Việt] */
+const DIALOGS = {
+  begruessung: [
+    { t: "Làm quen với bạn cùng lớp (du)", tip: "Thay bằng tên, quê và nơi ở thật của hai bạn.", lines: [
+      ["A", "Hallo! Ich heiße Anna. Wie heißt du?", "Xin chào! Mình tên là Anna. Bạn tên gì?"],
+      ["B", "Hallo Anna! Ich bin Minh.", "Chào Anna! Mình là Minh."],
+      ["A", "Wie bitte? Noch einmal, bitte.", "Gì cơ? Bạn nói lại giúp mình."],
+      ["B", "Minh. M – I – N – H.", "Minh. M – I – N – H."],
+      ["A", "Freut mich, Minh! Woher kommst du?", "Rất vui được gặp bạn, Minh! Bạn đến từ đâu?"],
+      ["B", "Ich komme aus Vietnam. Und du?", "Mình đến từ Việt Nam. Còn bạn?"],
+      ["A", "Ich komme aus Deutschland. Wo wohnst du?", "Mình đến từ Đức. Bạn sống ở đâu?"],
+      ["B", "Ich wohne in Ho-Chi-Minh-Stadt.", "Mình sống ở TP. Hồ Chí Minh."],
+      ["A", "Super! Tschüss, Minh!", "Tuyệt! Tạm biệt Minh!"],
+      ["B", "Tschüss, Anna!", "Tạm biệt Anna!"]
+    ]},
+    { t: "Chào hỏi lịch sự (Sie)", tip: "Đổi Herr ↔ Frau và dùng họ thật của hai bạn để đánh vần.", lines: [
+      ["A", "Guten Tag! Mein Name ist Müller. Wie heißen Sie?", "Xin chào! Tôi tên là Müller. Bà tên là gì?"],
+      ["B", "Guten Tag, Herr Müller. Ich heiße Pham.", "Chào ông Müller. Tôi tên là Pham."],
+      ["A", "Entschuldigung! Buchstabieren Sie, bitte.", "Xin lỗi! Bà đánh vần giúp tôi."],
+      ["B", "P – H – A – M.", "P – H – A – M."],
+      ["A", "Danke. Woher kommen Sie, Frau Pham?", "Cảm ơn. Bà Pham đến từ đâu?"],
+      ["B", "Ich komme aus Vietnam.", "Tôi đến từ Việt Nam."],
+      ["A", "Freut mich. Auf Wiedersehen!", "Rất vui được gặp bà. Tạm biệt!"],
+      ["B", "Auf Wiedersehen!", "Tạm biệt!"]
+    ]}
+  ],
+  laender: [
+    { t: "Bạn đến từ đâu?", tip: "Đổi nước & thành phố: aus der Schweiz / Genf, aus der Türkei / Istanbul, aus den USA / New York, aus Österreich / Wien.", lines: [
+      ["A", "Woher kommst du?", "Bạn đến từ đâu?"],
+      ["B", "Ich komme aus Vietnam. Und du?", "Mình đến từ Việt Nam. Còn bạn?"],
+      ["A", "Ich komme aus der Schweiz.", "Mình đến từ Thụy Sĩ."],
+      ["B", "Aus der Schweiz? Wohnst du in Genf?", "Từ Thụy Sĩ à? Bạn sống ở Genf à?"],
+      ["A", "Ja, ich wohne in Genf. Und du? Wohnst du in Hanoi?", "Ừ, mình sống ở Genf. Còn bạn? Bạn sống ở Hà Nội à?"],
+      ["B", "Nein, ich wohne in Ho-Chi-Minh-Stadt.", "Không, mình sống ở TP. Hồ Chí Minh."]
+    ]},
+    { t: "Đố nhau: thủ đô & quốc gia", tip: "Đố thêm: Frankreich → Paris, Italien → Rom, Japan → Tokio, Deutschland → Berlin.", lines: [
+      ["A", "Was ist die Hauptstadt von Österreich?", "Thủ đô của Áo là gì?"],
+      ["B", "Die Hauptstadt von Österreich ist Wien. Und die Hauptstadt von Vietnam?", "Thủ đô của Áo là Viên. Còn thủ đô của Việt Nam?"],
+      ["A", "Das ist Hanoi. Woher kommt Pedro?", "Là Hà Nội. Pedro đến từ đâu?"],
+      ["B", "Er kommt aus Spanien.", "Anh ấy đến từ Tây Ban Nha."],
+      ["A", "Und Ayşe?", "Còn Ayşe?"],
+      ["B", "Sie kommt aus der Türkei.", "Cô ấy đến từ Thổ Nhĩ Kỳ."]
+    ]}
+  ],
+  sprachen: [
+    { t: "Bạn nói những tiếng gì?", tip: "Nói về ngôn ngữ thật của hai bạn; thử thêm Japanisch, Koreanisch, Chinesisch…", lines: [
+      ["A", "Welche Sprachen sprichst du?", "Bạn nói những tiếng gì?"],
+      ["B", "Ich spreche Vietnamesisch, Englisch und ein bisschen Deutsch.", "Mình nói tiếng Việt, tiếng Anh và một chút tiếng Đức."],
+      ["A", "Super! Sprichst du auch Französisch?", "Tuyệt! Bạn có nói cả tiếng Pháp không?"],
+      ["B", "Nein, ich spreche kein Französisch. Und du? Wie viele Sprachen sprichst du?", "Không, mình không nói tiếng Pháp. Còn bạn? Bạn nói mấy thứ tiếng?"],
+      ["A", "Ich spreche zwei Sprachen: Deutsch und Englisch.", "Mình nói hai thứ tiếng: tiếng Đức và tiếng Anh."],
+      ["B", "Sprichst du Vietnamesisch?", "Bạn có nói tiếng Việt không?"],
+      ["A", "Nein, aber ich lerne Vietnamesisch!", "Không, nhưng mình đang học tiếng Việt!"]
+    ]},
+    { t: "Hỏi về người khác (er / sie)", lines: [
+      ["A", "Das ist Mei. Sie kommt aus China.", "Đây là Mei. Cô ấy đến từ Trung Quốc."],
+      ["B", "Spricht sie Deutsch?", "Cô ấy có nói tiếng Đức không?"],
+      ["A", "Ja, sie spricht sehr gut Deutsch.", "Có, cô ấy nói tiếng Đức rất giỏi."],
+      ["B", "Spricht sie auch Englisch?", "Cô ấy có nói cả tiếng Anh không?"],
+      ["A", "Nein, sie spricht Chinesisch und Deutsch.", "Không, cô ấy nói tiếng Trung và tiếng Đức."],
+      ["B", "Und Kenji? Er kommt aus Japan, oder?", "Còn Kenji? Anh ấy đến từ Nhật, phải không?"],
+      ["A", "Ja. Er spricht Japanisch und ein bisschen Englisch.", "Đúng. Anh ấy nói tiếng Nhật và một chút tiếng Anh."]
+    ]}
+  ],
+  zahlen: [
+    { t: "Xin số điện thoại & hỏi tuổi", tip: "Đọc số điện thoại và tuổi thật của nhau; người nghe viết ra rồi kiểm tra lại.", lines: [
+      ["A", "Wie ist deine Telefonnummer?", "Số điện thoại của bạn là gì?"],
+      ["B", "Meine Telefonnummer ist null-eins-sieben-sechs, dreiundzwanzig, fünfundvierzig, neunundachtzig.", "Số điện thoại của mình là 0176 – 23 – 45 – 89."],
+      ["A", "Wie bitte? Noch einmal, bitte.", "Gì cơ? Bạn nói lại giúp mình."],
+      ["B", "Null-eins-sieben-sechs, dreiundzwanzig, fünfundvierzig, neunundachtzig.", "0176 – 23 – 45 – 89."],
+      ["A", "Danke! Und wie alt bist du?", "Cảm ơn! Thế bạn bao nhiêu tuổi?"],
+      ["B", "Ich bin achtundzwanzig Jahre alt. Und du?", "Mình 28 tuổi. Còn bạn?"],
+      ["A", "Ich bin einunddreißig.", "Mình 31."]
+    ]},
+    { t: "Đố nhau phép tính", tip: "Ra đề cho nhau với các số đến 100.", lines: [
+      ["A", "Wie viel ist drei plus vier?", "Ba cộng bốn bằng mấy?"],
+      ["B", "Drei plus vier ist sieben. Und zwanzig minus acht?", "Ba cộng bốn bằng bảy. Còn hai mươi trừ tám?"],
+      ["A", "Zwanzig minus acht ist zwölf. Wie viel ist sechs mal fünf?", "Hai mươi trừ tám bằng mười hai. Sáu nhân năm bằng mấy?"],
+      ["B", "Sechs mal fünf ist dreißig. Und hundert geteilt durch vier?", "Sáu nhân năm bằng ba mươi. Còn một trăm chia bốn?"],
+      ["A", "Hundert geteilt durch vier ist fünfundzwanzig.", "Một trăm chia bốn bằng hai mươi lăm."],
+      ["B", "Richtig!", "Đúng rồi!"]
+    ]}
+  ],
+  verben: [
+    { t: "Gặp một nhóm bạn (ihr / wir)", lines: [
+      ["A", "Hallo! Wer seid ihr?", "Xin chào! Các bạn là ai?"],
+      ["B", "Wir sind Lan und Huy. Wir kommen aus Vietnam.", "Bọn mình là Lan và Huy. Bọn mình đến từ Việt Nam."],
+      ["A", "Wo wohnt ihr?", "Các bạn sống ở đâu?"],
+      ["B", "Wir wohnen in Hanoi. Und du? Wo wohnst du?", "Bọn mình sống ở Hà Nội. Còn bạn? Bạn sống ở đâu?"],
+      ["A", "Ich wohne in Berlin. Arbeitet ihr?", "Mình sống ở Berlin. Các bạn đi làm à?"],
+      ["B", "Lan arbeitet, aber ich bin Student.", "Lan đi làm, còn mình là sinh viên."]
+    ]},
+    { t: "Kể về một người (er / sie)", tip: "Đổi ngôi: er → sie → ihr → sie (số nhiều) và chia lại động từ.", lines: [
+      ["A", "Das ist Peter. Er kommt aus Österreich.", "Đây là Peter. Anh ấy đến từ Áo."],
+      ["B", "Wo lebt er?", "Anh ấy sống ở đâu?"],
+      ["A", "Er lebt in Wien. Er hat zwei Kinder.", "Anh ấy sống ở Viên. Anh ấy có hai đứa con."],
+      ["B", "Und wer ist das?", "Còn đây là ai?"],
+      ["A", "Das ist Maria. Sie kocht sehr gut!", "Đây là Maria. Cô ấy nấu ăn rất ngon!"],
+      ["B", "Was kocht sie?", "Cô ấy nấu món gì?"],
+      ["A", "Sie kocht Pizza und Pasta.", "Cô ấy nấu pizza và mì Ý."]
+    ]}
+  ],
+  berufe: [
+    { t: "Bạn làm nghề gì? (du)", tip: "Đổi nghề: Kellner/Kellnerin, Verkäufer/Verkäuferin, Lehrer/Lehrerin… (nữ thêm -in).", lines: [
+      ["A", "Was bist du von Beruf?", "Bạn làm nghề gì?"],
+      ["B", "Ich bin Ingenieurin. Ich arbeite bei LocknLock. Und du?", "Mình là kỹ sư. Mình làm ở LocknLock. Còn bạn?"],
+      ["A", "Ich bin Student an der Uni RMIT.", "Mình là sinh viên trường RMIT."],
+      ["B", "Machst du auch ein Praktikum?", "Bạn có đang thực tập không?"],
+      ["A", "Ja, ich mache ein Praktikum als Buchhalter.", "Có, mình đang thực tập làm kế toán."],
+      ["B", "Toll!", "Tuyệt!"]
+    ]},
+    { t: "Hỏi lịch sự về nghề nghiệp (Sie)", lines: [
+      ["A", "Was machen Sie beruflich?", "Ông làm nghề gì?"],
+      ["B", "Ich bin Arzt. Und Sie?", "Tôi là bác sĩ. Còn bà?"],
+      ["A", "Ich bin Lehrerin. Was ist Ihre Frau von Beruf?", "Tôi là giáo viên. Vợ ông làm nghề gì?"],
+      ["B", "Sie macht eine Ausbildung als Köchin.", "Cô ấy đang học nghề đầu bếp."],
+      ["A", "Und Ihr Sohn?", "Còn con trai ông?"],
+      ["B", "Er ist Polizist.", "Nó là cảnh sát."]
+    ]}
+  ],
+  familie: [
+    { t: "Xem ảnh gia đình", tip: "Mở ảnh gia đình thật trên điện thoại và hỏi nhau: Wer ist das?", lines: [
+      ["A", "Wer ist das?", "Đây là ai?"],
+      ["B", "Das ist meine Mutter. Und das ist mein Vater.", "Đây là mẹ mình. Còn đây là bố mình."],
+      ["A", "Und wer ist das?", "Còn đây là ai?"],
+      ["B", "Das ist mein Bruder. Er wohnt in Hanoi.", "Đây là anh trai mình. Anh ấy sống ở Hà Nội."],
+      ["A", "Hast du auch eine Schwester?", "Bạn có chị/em gái không?"],
+      ["B", "Ja, ich habe eine Schwester. Sie ist zwölf Jahre alt.", "Có, mình có một em gái. Em ấy 12 tuổi."],
+      ["A", "Sind das deine Großeltern?", "Đây là ông bà của bạn à?"],
+      ["B", "Ja, das sind meine Großeltern.", "Ừ, đây là ông bà mình."]
+    ]},
+    { t: "Bạn đã kết hôn chưa?", lines: [
+      ["A", "Bist du verheiratet?", "Bạn đã kết hôn chưa?"],
+      ["B", "Ja, ich bin verheiratet. Und du?", "Rồi, mình đã kết hôn. Còn bạn?"],
+      ["A", "Nein, ich bin ledig. Hast du Kinder?", "Chưa, mình còn độc thân. Bạn có con chưa?"],
+      ["B", "Ja, ich habe einen Sohn und eine Tochter.", "Có, mình có một con trai và một con gái."],
+      ["A", "Wie alt sind sie?", "Các bé bao nhiêu tuổi?"],
+      ["B", "Mein Sohn ist fünf und meine Tochter ist drei Jahre alt.", "Con trai mình 5 tuổi, con gái 3 tuổi."]
+    ]}
+  ],
+  satzbau: [
+    { t: "Phỏng vấn nhanh bằng W-Fragen", tip: "Đổi vai, trả lời bằng thông tin thật của mình.", lines: [
+      ["A", "Wie heißt du?", "Bạn tên gì?"],
+      ["B", "Ich heiße Lan.", "Mình tên là Lan."],
+      ["A", "Woher kommst du?", "Bạn đến từ đâu?"],
+      ["B", "Ich komme aus Vietnam.", "Mình đến từ Việt Nam."],
+      ["A", "Wo wohnst du?", "Bạn sống ở đâu?"],
+      ["B", "Ich wohne in Ho-Chi-Minh-Stadt.", "Mình sống ở TP. Hồ Chí Minh."],
+      ["A", "Was bist du von Beruf?", "Bạn làm nghề gì?"],
+      ["B", "Ich bin Verkäuferin.", "Mình là nhân viên bán hàng."],
+      ["A", "Warum lernst du Deutsch?", "Tại sao bạn học tiếng Đức?"],
+      ["B", "Ich möchte in Deutschland arbeiten.", "Mình muốn làm việc ở Đức."]
+    ]},
+    { t: "Hỏi về một người: Wer ist das?", lines: [
+      ["A", "Wer ist das?", "Đây là ai?"],
+      ["B", "Das ist Herr Schmidt.", "Đây là ông Schmidt."],
+      ["A", "Woher kommt er?", "Ông ấy đến từ đâu?"],
+      ["B", "Er kommt aus Österreich.", "Ông ấy đến từ Áo."],
+      ["A", "Welche Sprachen spricht er?", "Ông ấy nói những tiếng gì?"],
+      ["B", "Er spricht Deutsch und Englisch.", "Ông ấy nói tiếng Đức và tiếng Anh."],
+      ["A", "Wie alt ist er?", "Ông ấy bao nhiêu tuổi?"],
+      ["B", "Er ist fünfzig Jahre alt.", "Ông ấy 50 tuổi."]
+    ]}
+  ],
+  verneinung: [
+    { t: "Đoán sai rồi! (nicht / kein)", tip: "Người A cố tình đoán sai, người B sửa lại bằng nicht hoặc kein/keine.", lines: [
+      ["A", "Kommst du aus China?", "Bạn đến từ Trung Quốc à?"],
+      ["B", "Nein, ich komme nicht aus China. Ich komme aus Vietnam.", "Không, mình không đến từ Trung Quốc. Mình đến từ Việt Nam."],
+      ["A", "Wohnst du in Hanoi?", "Bạn sống ở Hà Nội à?"],
+      ["B", "Nein, ich wohne nicht in Hanoi. Ich wohne in Ho-Chi-Minh-Stadt.", "Không, mình không sống ở Hà Nội. Mình sống ở TP. Hồ Chí Minh."],
+      ["A", "Sprichst du Englisch?", "Bạn có nói tiếng Anh không?"],
+      ["B", "Ja, ich spreche Englisch.", "Có, mình nói tiếng Anh."],
+      ["A", "Hast du Kinder?", "Bạn có con không?"],
+      ["B", "Nein, ich habe keine Kinder.", "Không, mình không có con."]
+    ]},
+    { t: "Doch! (phản bác câu phủ định)", tip: "Câu hỏi có nicht mà muốn trả lời là “có” → Doch!", lines: [
+      ["A", "Du sprichst nicht Deutsch, oder?", "Bạn không nói tiếng Đức, phải không?"],
+      ["B", "Doch, ich spreche ein bisschen Deutsch!", "Có chứ, mình nói được một chút tiếng Đức!"],
+      ["A", "Du bist nicht verheiratet, oder?", "Bạn chưa kết hôn, phải không?"],
+      ["B", "Doch, ich bin verheiratet.", "Có chứ, mình đã kết hôn rồi."],
+      ["A", "Ist das deine Schwester?", "Đây là chị/em gái bạn à?"],
+      ["B", "Nein, das ist nicht meine Schwester. Das ist meine Cousine.", "Không, đây không phải chị gái mình. Đây là chị họ mình."]
+    ]}
+  ],
+  moebel: [
+    { t: "Trong cửa hàng nội thất", lines: [
+      ["A", "Was ist das?", "Đây là cái gì?"],
+      ["B", "Das ist ein Sessel.", "Đây là một cái ghế bành."],
+      ["A", "Und das? Ist das ein Stuhl?", "Còn cái này? Đây là cái ghế à?"],
+      ["B", "Nein, das ist kein Stuhl. Das ist ein Hocker.", "Không, đây không phải cái ghế. Đây là một cái ghế đẩu."],
+      ["A", "Ist das eine Lampe?", "Đây là cái đèn à?"],
+      ["B", "Ja, das ist eine Stehlampe. Die Stehlampe ist sehr schön.", "Đúng, đây là một cây đèn đứng. Cây đèn rất đẹp."],
+      ["A", "Und was ist das?", "Còn đây là gì?"],
+      ["B", "Das ist ein Regal.", "Đây là một cái kệ."]
+    ]},
+    { t: "Giới thiệu phòng của mình", tip: "Chỉ vào đồ thật trong phòng và hỏi nhau: Was ist das? Ist das …?", lines: [
+      ["A", "Das ist mein Zimmer.", "Đây là phòng của mình."],
+      ["B", "Schön! Ist das dein Schreibtisch?", "Đẹp quá! Đây là bàn học của bạn à?"],
+      ["A", "Ja, das ist mein Schreibtisch.", "Ừ, đây là bàn học của mình."],
+      ["B", "Und das? Ist das ein Sofa?", "Còn cái này? Đây là ghế sofa à?"],
+      ["A", "Nein, das ist kein Sofa. Das ist mein Bett.", "Không, đây không phải sofa. Đây là giường của mình."],
+      ["B", "Wo ist dein Schrank?", "Tủ của bạn ở đâu?"],
+      ["A", "Hier ist mein Schrank. Und hier ist meine Kommode.", "Tủ của mình ở đây. Còn đây là tủ ngăn kéo của mình."]
+    ]}
+  ],
+  haushalt: [
+    { t: "Đi xem nhà", lines: [
+      ["A", "Das ist das Haus. Das Haus ist sehr groß!", "Đây là ngôi nhà. Ngôi nhà rất lớn!"],
+      ["B", "Wo ist das Bad?", "Phòng tắm ở đâu?"],
+      ["A", "Hier ist das Bad. Das Bad hat kein Fenster.", "Phòng tắm đây. Phòng tắm không có cửa sổ."],
+      ["B", "Und wo ist die Waschmaschine?", "Còn máy giặt ở đâu?"],
+      ["A", "Die Waschmaschine ist hier.", "Máy giặt ở đây."],
+      ["B", "Hast du eine Mikrowelle?", "Bạn có lò vi sóng không?"],
+      ["A", "Nein, ich habe keine Mikrowelle. Aber ich habe einen Herd.", "Không, mình không có lò vi sóng. Nhưng mình có bếp."]
+    ]},
+    { t: "Bạn có … không?", tip: "Hỏi nhau về đồ trong nhà mình: Hast du einen / eine / ein …? Chú ý: der Schlüssel → er, die Uhr → sie, das Fahrrad → es.", lines: [
+      ["A", "Hast du ein Fahrrad?", "Bạn có xe đạp không?"],
+      ["B", "Ja, ich habe ein Fahrrad. Und du?", "Có, mình có xe đạp. Còn bạn?"],
+      ["A", "Nein, ich habe kein Fahrrad. Hast du einen Hund?", "Không, mình không có xe đạp. Bạn có nuôi chó không?"],
+      ["B", "Nein, aber ich habe eine Katze.", "Không, nhưng mình có một con mèo."],
+      ["A", "Wo ist der Schlüssel?", "Chìa khóa đâu rồi?"],
+      ["B", "Der Schlüssel? Er ist hier!", "Chìa khóa á? Nó ở đây này!"]
+    ]}
+  ],
+  einkaufen: [
+    { t: "Mua túi xách (A = người bán, B = khách)", tip: "Đổi đồ & giá: eine Kette, eine Brille, eine Armbanduhr…", lines: [
+      ["A", "Guten Tag! Brauchen Sie Hilfe?", "Xin chào! Quý khách cần giúp gì không?"],
+      ["B", "Ja, bitte. Ich suche eine Tasche.", "Vâng. Tôi đang tìm một cái túi."],
+      ["A", "Folgen Sie mir bitte! Hier sind die Taschen.", "Mời quý khách đi theo tôi! Túi ở đây ạ."],
+      ["B", "Wie viel kostet die Tasche hier?", "Cái túi này giá bao nhiêu?"],
+      ["A", "Sie kostet neunundvierzig Euro.", "Nó giá 49 euro."],
+      ["B", "Das ist zu teuer. Und was kostet die Tasche da?", "Đắt quá. Thế cái túi kia giá bao nhiêu?"],
+      ["A", "Die Tasche kostet neunzehn Euro.", "Cái túi đó giá 19 euro."],
+      ["B", "Das ist günstig! Ich nehme die Tasche.", "Rẻ quá! Tôi lấy cái túi này."],
+      ["A", "Bar oder mit Karte?", "Tiền mặt hay thẻ ạ?"],
+      ["B", "Mit Karte, bitte.", "Thẻ nhé."],
+      ["A", "Danke schön! Auf Wiedersehen!", "Cảm ơn quý khách! Tạm biệt!"]
+    ]},
+    { t: "Mua bút và vở (A = người bán, B = khách)", tip: "Đổi đồ: einen Bleistift, einen Ordner, ein Feuerzeug, ein Wörterbuch… Nhớ: giống đực → einen / den.", lines: [
+      ["A", "Hallo! Was suchen Sie?", "Xin chào! Quý khách tìm gì ạ?"],
+      ["B", "Ich suche einen Kugelschreiber und ein Heft.", "Tôi tìm một cây bút bi và một quyển vở."],
+      ["A", "Hier, bitte. Der Kugelschreiber kostet drei Euro.", "Đây ạ. Cây bút bi giá 3 euro."],
+      ["B", "Und was kostet das Heft?", "Còn quyển vở giá bao nhiêu?"],
+      ["A", "Das Heft kostet zwei Euro.", "Quyển vở giá 2 euro."],
+      ["B", "Gut, ich nehme den Kugelschreiber und das Heft.", "Được, tôi lấy cây bút bi và quyển vở."],
+      ["A", "Das macht fünf Euro, bitte. Bar oder mit Karte?", "Tổng cộng 5 euro ạ. Tiền mặt hay thẻ?"],
+      ["B", "Bar, bitte. Hier sind fünf Euro.", "Tiền mặt. Đây là 5 euro."],
+      ["A", "Danke! Tschüss!", "Cảm ơn! Tạm biệt!"]
+    ]}
+  ],
+  gegenstaende: [
+    { t: "Đây là cái gì? (theo mẫu bài tập)", tip: "Lấy đồ thật trên bàn: một người chỉ và hỏi, người kia trả lời bằng ein/eine – kein/keine.", lines: [
+      ["A", "Was ist das?", "Đây là cái gì?"],
+      ["B", "Das ist ein Ordner.", "Đây là một cái bìa hồ sơ."],
+      ["A", "Ist das ein Buch?", "Đây là quyển sách à?"],
+      ["B", "Nein, das ist kein Buch. Das ist ein Heft.", "Không, đây không phải sách. Đây là một quyển vở."],
+      ["A", "Ist das eine Kamera?", "Đây là máy ảnh à?"],
+      ["B", "Nein, das ist keine Kamera. Das ist ein Handy. Das Handy ist neu.", "Không, đây không phải máy ảnh. Đây là điện thoại. Cái điện thoại còn mới."],
+      ["A", "Und was sind das?", "Còn đây là những cái gì?"],
+      ["B", "Das sind Schlüssel.", "Đây là những chiếc chìa khóa."]
+    ]},
+    { t: "Tìm đồ bị mất", lines: [
+      ["A", "Wo ist meine Brille?", "Kính của mình đâu rồi?"],
+      ["B", "Ist das deine Brille?", "Đây có phải kính của bạn không?"],
+      ["A", "Nein, das ist nicht meine Brille.", "Không, đây không phải kính của mình."],
+      ["B", "Und das hier?", "Còn cái này?"],
+      ["A", "Ja, danke! Das ist meine Brille.", "Đúng rồi, cảm ơn! Đây là kính của mình."],
+      ["B", "Und wo ist mein Kuli?", "Thế bút bi của mình đâu?"],
+      ["A", "Ich weiß es nicht. Ist das dein Kuli?", "Mình không biết. Đây có phải bút bi của bạn không?"],
+      ["B", "Nein, das ist kein Kuli. Das ist ein Bleistift!", "Không, đây đâu phải bút bi. Đây là bút chì!"]
+    ]}
+  ],
+  eigenschaften: [
+    { t: "Màu yêu thích", tip: "Hỏi nhau về màu của đồ thật: Welche Farbe hat dein Handy / deine Tasche / dein Buch?", lines: [
+      ["A", "Was ist deine Lieblingsfarbe?", "Màu yêu thích của bạn là gì?"],
+      ["B", "Meine Lieblingsfarbe ist grün. Und deine?", "Màu yêu thích của mình là xanh lá. Còn bạn?"],
+      ["A", "Meine Lieblingsfarbe ist blau.", "Màu yêu thích của mình là xanh dương."],
+      ["B", "Welche Farbe hat deine Tasche?", "Túi của bạn màu gì?"],
+      ["A", "Meine Tasche ist schwarz. Und dein Handy?", "Túi mình màu đen. Còn điện thoại của bạn?"],
+      ["B", "Mein Handy ist rosa!", "Điện thoại mình màu hồng!"]
+    ]},
+    { t: "Mô tả đồ vật: màu, chất liệu, hình dạng", tip: "Một người tả một đồ vật trong phòng (màu, chất liệu, to/nhỏ, tròn/vuông), người kia đoán: Ist das …?", lines: [
+      ["A", "Ist der Tisch aus Holz?", "Cái bàn làm bằng gỗ à?"],
+      ["B", "Ja, der Tisch ist aus Holz. Er ist rund.", "Đúng, cái bàn bằng gỗ. Nó hình tròn."],
+      ["A", "Und die Tasche? Ist sie aus Leder?", "Còn cái túi? Nó bằng da à?"],
+      ["B", "Nein, sie ist aus Kunststoff. Sie ist billig, aber praktisch.", "Không, nó bằng nhựa. Nó rẻ nhưng tiện."],
+      ["A", "Ist die Kamera teuer?", "Máy ảnh có đắt không?"],
+      ["B", "Ja, sie ist teuer, aber sehr gut.", "Có, nó đắt nhưng rất tốt."],
+      ["A", "Und das Buch? Ist es schwer?", "Còn quyển sách? Nó có nặng không?"],
+      ["B", "Nein, das Buch ist leicht.", "Không, quyển sách nhẹ."]
+    ]}
+  ]
+};
+
 /* ============================ App ============================ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1274,15 +1581,52 @@ function renderDetail() {
     <div class="panel"><h3>Câu mẫu</h3>
       <div class="ex">${l.sentences.map(s => { const d = answers(s.de)[0]; return `<div><span class="de" lang="de">${esc(d)}</span>${sayBtn(d)}<div class="vi">${esc(s.vi)}</div></div>`; }).join("")}</div>
     </div>
+    ${dialogHTML(l)}
     <div class="actions">
       <button class="btn primary" data-go="ueben">Luyện câu chủ đề này</button>
       <button class="btn" data-go="karten">Học flashcard chủ đề này</button>
     </div>`;
   $("#search").oninput = e => { $("#vbody").innerHTML = vocabRows(l, e.target.value); };
+  bindDialogs(l);
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
     const sel = b.dataset.go === "ueben" ? "#pLesson" : "#fLesson";
     $(sel).value = current; $(sel).dispatchEvent(new Event("change"));
     location.hash = b.dataset.go; show(b.dataset.go); window.scrollTo(0, 0);
+  });
+}
+
+let dlgHide = "";
+function dialogHTML(l) {
+  const ds = DIALOGS[l.id];
+  if (!ds || !ds.length) return "";
+  return `<div class="panel"><h3>Hội thoại – luyện nói cùng bạn</h3>
+    <p class="dlg-help">Hai người chọn vai <b>A</b> và <b>B</b> rồi đọc to, sau đó đổi vai. Muốn tự nói không nhìn chữ: chọn <b>Che lời A</b> hoặc <b>Che lời B</b> – tiếng Đức của vai đó bị che, chỉ còn nghĩa tiếng Việt; bấm vào dòng để xem đáp án.</p>
+    <div class="seg" id="dlgHide" role="group" aria-label="Che lời thoại">
+      <button data-hide="" aria-pressed="${dlgHide === ""}">Hiện tất cả</button>
+      <button data-hide="A" aria-pressed="${dlgHide === "A"}">Che lời A</button>
+      <button data-hide="B" aria-pressed="${dlgHide === "B"}">Che lời B</button>
+    </div>
+    <div class="dlgs ${dlgHide ? "hide-" + dlgHide : ""}" id="dlgs">${ds.map((d, i) => `
+      <div class="dlg">
+        <div class="dlg-head"><h4>${i + 1}. ${esc(d.t)}</h4><button class="speak" data-dlg="${i}">▶ nghe cả bài</button></div>
+        ${d.lines.map(([who, de, vi]) => `<div class="dlg-line" data-who="${who}"><span class="who who-${who}">${who}</span><div><span class="de" lang="de">${esc(de)}</span>${sayBtn(de)}<div class="vi">${esc(vi)}</div></div></div>`).join("")}
+        ${d.tip ? `<p class="dlg-tip">🔁 ${esc(d.tip)}</p>` : ""}
+      </div>`).join("")}
+    </div></div>`;
+}
+function bindDialogs(l) {
+  const box = $("#dlgs"); if (!box) return;
+  $("#dlgHide").querySelectorAll("button").forEach(b => b.onclick = () => {
+    dlgHide = b.dataset.hide; setSeg($("#dlgHide"), "hide", dlgHide);
+    box.className = "dlgs" + (dlgHide ? " hide-" + dlgHide : "");
+    box.querySelectorAll(".shown").forEach(x => x.classList.remove("shown"));
+  });
+  box.querySelectorAll(".dlg-line").forEach(line => line.onclick = e => { if (!e.target.closest(".speak")) line.classList.toggle("shown"); });
+  box.querySelectorAll("[data-dlg]").forEach(b => b.onclick = () => {
+    try {
+      speechSynthesis.cancel();
+      DIALOGS[l.id][+b.dataset.dlg].lines.forEach(([, de]) => { const u = new SpeechSynthesisUtterance(de); u.lang = "de-DE"; u.rate = .9; if (deVoice) u.voice = deVoice; speechSynthesis.speak(u); });
+    } catch {}
   });
 }
 
