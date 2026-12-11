@@ -918,7 +918,9 @@ const LESSONS = [
       <p>Từ vựng từ trò chơi domino và bài tập <i>"Ergänzen Sie den Artikel"</i> (điền mạo từ). Hãy luôn nói to cả mạo từ khi học: <i>der Herd, die Spüle, das Bad</i>.</p>
       <p><b>Mạo từ theo nghĩa tự nhiên:</b> người nam → <b class="g-der">der</b> (der Mann), người nữ → <b class="g-die">die</b> (die Frau). Nhưng <b class="g-das">das</b> Kind (đứa trẻ) là giống trung.</p>
       <p><b>Mẹo đuôi từ:</b> <b>-ung</b> luôn là <b class="g-die">die</b> (die Zeitung, die Wohnung) · <b>-e</b> thường là <b class="g-die">die</b> (die Katze, die Gitarre, die Spüle, die Treppe) · từ ghép theo từ cuối: <i>der Papier<b>korb</b></i>, <i>die Klima<b>anlage</b></i>, <i>die Wasch<b>maschine</b></i>, <i>das Fahr<b>rad</b></i>.</p>
-      <p><b>Từ dễ nhầm:</b> <i>die Spüle</i> = bồn rửa bát (trong bếp) · <i>das Waschbecken</i> = bồn rửa mặt (trong phòng tắm) · <i>die Lampe</i> = cái đèn · <i>die Glühbirne</i> = bóng đèn.</p>`,
+      <p><b>Từ dễ nhầm:</b> <i>die Spüle</i> = bồn rửa bát (trong bếp) · <i>das Waschbecken</i> = bồn rửa mặt (trong phòng tắm) · <i>die Lampe</i> = cái đèn · <i>die Glühbirne</i> = bóng đèn.</p>
+      <p><b>Đồ điện gia dụng</b> (bài <i>"Wie heißt das auf Deutsch?"</i>): <i>die Wasch<b>maschine</b>, die Spül<b>maschine</b>, die Kaffee<b>maschine</b></i> – mọi từ ghép với <i>Maschine</i> đều là <b class="g-die">die</b>. Nhưng cẩn thận: <b class="g-der">der</b> Kühl<b>schrank</b> (vì <i>der Schrank</i>) và <b class="g-der">der</b> Wasser<b>kocher</b>, <b class="g-der">der</b> Staub<b>sauger</b> (đuôi <b>-er</b> chỉ đồ dùng/máy thường là der) · <b class="g-das">das</b> Bügel<b>eisen</b> (vì <i>das Eisen</i>).<br>
+         <i>die Spülmaschine</i> = <i>der Geschirrspüler</i> = máy rửa bát (hai từ cùng nghĩa).</p>`,
     vocab: [
       { de: "Haus", vi: "ngôi nhà", g: "das", pl: "Häuser" },
       { de: "Bad", vi: "phòng tắm", g: "das", pl: "Bäder" },
@@ -954,7 +956,16 @@ const LESSONS = [
       { de: "Mann", vi: "người đàn ông", g: "der", pl: "Männer" },
       { de: "Frau", vi: "người phụ nữ", g: "die", pl: "Frauen" },
       { de: "Hund", vi: "con chó", g: "der", pl: "Hunde" },
-      { de: "Katze", vi: "con mèo", g: "die", pl: "Katzen" }
+      { de: "Katze", vi: "con mèo", g: "die", pl: "Katzen" },
+      { de: "Kühlschrank", vi: "tủ lạnh", g: "der", pl: "Kühlschränke" },
+      { de: "Kaffeemaschine", vi: "máy pha cà phê", g: "die", pl: "Kaffeemaschinen" },
+      { de: "Wasserkocher", vi: "ấm đun nước (siêu tốc)", g: "der", pl: "Wasserkocher" },
+      { de: "Spülmaschine", vi: "máy rửa bát", g: "die", pl: "Spülmaschinen" },
+      { de: "Staubsauger", vi: "máy hút bụi", g: "der", pl: "Staubsauger" },
+      { de: "Bügeleisen", vi: "bàn là, bàn ủi", g: "das", pl: "Bügeleisen" },
+      { de: "Fernbedienung", vi: "điều khiển từ xa (remote)", g: "die", pl: "Fernbedienungen" },
+      { de: "Moped", vi: "xe máy nhỏ, xe gắn máy", g: "das", pl: "Mopeds" },
+      { de: "Auto", vi: "xe ô tô", g: "das", pl: "Autos" }
     ],
     sentences: [
       { vi: "Đây là một cái máy giặt.", de: "Das ist eine Waschmaschine." },
@@ -1181,6 +1192,146 @@ const LESSONS = [
       { vi: "Máy ảnh thì đắt nhưng tốt.", de: "Die Kamera ist teuer, aber gut. | Der Fotoapparat ist teuer, aber gut." },
       { vi: "Quyển sách nặng, cái kính nhẹ.", de: "Das Buch ist schwer, die Brille ist leicht." },
       { vi: "Tiếng Đức không khó.", de: "Deutsch ist nicht schwer." }
+    ]
+  },
+  {
+    id: "buero", icon: "🖥️",
+    title: "Im Büro",
+    vi: "Văn phòng – đồ dùng, số nhiều, công việc",
+    theory: `
+      <p>Từ vựng từ bài <i>"Im Büro – Was passt wo?"</i> và <i>"Welche Gegenstände hat man im Büro?"</i> (Momente A1.1, Lektion 6). Ký hiệu: <b>r</b> = der, <b>e</b> = die, <b>s</b> = das.</p>
+      <p><b>Đáp án bài đánh số (Nummerieren Sie):</b></p>
+      <div class="tbl-wrap"><table>
+        <tbody>
+          <tr><td>1 der Computer</td><td>2 der Lautsprecher</td><td>3 der Bildschirm</td></tr>
+          <tr><td>4 die Tastatur</td><td>5 die Maus</td><td>6 der Scanner</td></tr>
+          <tr><td>7 der Laptop</td><td>8 der Drucker</td><td>9 der Taschenrechner</td></tr>
+          <tr><td>10 das Telefon</td><td>11 das Faxgerät</td><td>12 das Handy</td></tr>
+          <tr><td>13 das Notizbuch</td><td>14 die Briefmarke</td><td>15 der Tacker</td></tr>
+          <tr><td>16 der Briefumschlag</td><td>17 der Kalender</td><td>18 die Büroklammer</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Quy tắc số nhiều (Pluralformen):</b><br>
+         • đuôi <b>-er, -el, -en</b> (der): <b>không đổi</b> → <i>der Computer → die Computer</i>, <i>der Drucker, der Kalender, der Tacker, der Scanner</i><br>
+         • từ mượn tiếng Anh: thêm <b>-s</b> → <i>das Handy → die Handys, der Laptop → die Laptops, das Tablet → die Tablets</i><br>
+         • <b>-e</b> (die): thêm <b>-n</b> → <i>die Briefmarke → die Briefmarken, die Büroklammer → die Büroklammern</i><br>
+         • <b>-ung</b>, <b>-ur</b>: thêm <b>-en</b> → <i>die Rechnung → die Rechnungen, die Tastatur → die Tastaturen</i><br>
+         • có <b>Umlaut</b>: <i>die Maus → die M<b>ä</b>use, das Notizbuch → die Notizb<b>ü</b>cher, der Briefumschlag → die Briefumschl<b>ä</b>ge, das Passwort → die Passw<b>ö</b>rter</i></p>
+      <p><b>Hỏi tên đồ vật bằng tiếng Đức:</b></p>
+      <div class="tbl-wrap"><table>
+        <tbody>
+          <tr><td>Entschuldigung, wie heißt das auf Deutsch?</td><td>Xin lỗi, cái này tiếng Đức gọi là gì?</td></tr>
+          <tr><td>Das ist ein / eine …</td><td>Đó là một …</td></tr>
+          <tr><td>Wie bitte? / Noch einmal, bitte.</td><td>Gì cơ? / Nói lại lần nữa giúp mình.</td></tr>
+          <tr><td>Wie schreibt man …?</td><td>… viết thế nào?</td></tr>
+          <tr><td>Richtig! / Stimmt!</td><td>Đúng rồi!</td></tr>
+          <tr><td>Danke! – Bitteschön!</td><td>Cảm ơn! – Không có gì!</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>man</b> = người ta (= <i>jeder / alle</i>, mọi người nói chung). Động từ sau <i>man</i> chia như <i>er/sie/es</i>: <i>Wie schreib<b>t</b> man das?</i> · <i>Was hat man im Büro?</i> = Trong văn phòng người ta có gì?</p>
+      <p><b>Cẩn thận:</b> <b class="g-der">der</b> Chef → <b class="g-die">die</b> Chef<b>in</b> (nữ thêm <b>-in</b>, số nhiều <i>Chefinnen</i>) · <i>der Beleg</i> = biên lai, chứng từ · <i>die Rechnung</i> = hóa đơn · <i>das Formular</i> = mẫu đơn (form), trọng âm ở cuối: Formul<b>a</b>r.</p>`,
+    vocab: [
+      { de: "Büro", vi: "văn phòng", g: "das", pl: "Büros" },
+      { de: "Arbeit", vi: "công việc", g: "die", pl: "Arbeiten" },
+      { de: "Arbeitsplatz", vi: "chỗ làm việc, nơi làm việc", g: "der", pl: "Arbeitsplätze" },
+      { de: "Chef", vi: "sếp (nam)", g: "der", pl: "Chefs" },
+      { de: "Chefin", vi: "sếp (nữ)", g: "die", pl: "Chefinnen" },
+      { de: "Termin", vi: "cuộc hẹn, lịch hẹn", g: "der", pl: "Termine" },
+      { de: "Zeit", vi: "thời gian", g: "die", pl: "Zeiten" },
+      { de: "Computer", vi: "máy tính", g: "der", pl: "Computer" },
+      { de: "Laptop", vi: "máy tính xách tay", g: "der", pl: "Laptops" },
+      { de: "Tablet", vi: "máy tính bảng", g: "das", pl: "Tablets" },
+      { de: "Bildschirm", vi: "màn hình", g: "der", pl: "Bildschirme" },
+      { de: "Tastatur", vi: "bàn phím", g: "die", pl: "Tastaturen" },
+      { de: "Maus", vi: "con chuột (máy tính)", g: "die", pl: "Mäuse" },
+      { de: "Lautsprecher", vi: "loa", g: "der", pl: "Lautsprecher" },
+      { de: "Drucker", vi: "máy in", g: "der", pl: "Drucker" },
+      { de: "Scanner", vi: "máy quét", g: "der", pl: "Scanner" },
+      { de: "Faxgerät", vi: "máy fax", g: "das", pl: "Faxgeräte" },
+      { de: "Telefon", vi: "điện thoại (bàn)", g: "das", pl: "Telefone" },
+      { de: "Handy", vi: "điện thoại di động", g: "das", pl: "Handys" },
+      { de: "Taschenrechner", vi: "máy tính bỏ túi", g: "der", pl: "Taschenrechner" },
+      { de: "Passwort", vi: "mật khẩu", g: "das", pl: "Passwörter" },
+      { de: "E-Mail", vi: "thư điện tử, email", g: "die", pl: "E-Mails" },
+      { de: "SMS", vi: "tin nhắn SMS", g: "die", pl: "SMS" },
+      { de: "Nachricht", vi: "tin nhắn, thông báo", g: "die", pl: "Nachrichten" },
+      { de: "Briefmarke", vi: "con tem", g: "die", pl: "Briefmarken" },
+      { de: "Briefumschlag", vi: "phong bì", g: "der", pl: "Briefumschläge" },
+      { de: "Formular", vi: "mẫu đơn, tờ khai (form)", g: "das", pl: "Formulare" },
+      { de: "Rechnung", vi: "hóa đơn", g: "die", pl: "Rechnungen" },
+      { de: "Beleg", vi: "biên lai, chứng từ", g: "der", pl: "Belege" },
+      { de: "Notizbuch", vi: "sổ ghi chép", g: "das", pl: "Notizbücher" },
+      { de: "Kalender", vi: "lịch", g: "der", pl: "Kalender" },
+      { de: "Stift", vi: "cây bút", g: "der", pl: "Stifte" },
+      { de: "Büroklammer", vi: "kẹp giấy", g: "die", pl: "Büroklammern" },
+      { de: "Tacker", vi: "cái dập ghim", g: "der", pl: "Tacker" },
+      { de: "Wie heißt das auf Deutsch?", vi: "Cái này tiếng Đức gọi là gì?", g: "" },
+      { de: "Wie schreibt man …?", vi: "… viết thế nào?", g: "" },
+      { de: "Noch einmal, bitte.", vi: "Nói lại lần nữa giúp mình.", g: "" },
+      { de: "Stimmt!", vi: "Đúng rồi!", g: "" },
+      { de: "man", vi: "người ta (= jeder / alle)", g: "" }
+    ],
+    sentences: [
+      { vi: "Xin lỗi, cái này tiếng Đức gọi là gì?", de: "Entschuldigung, wie heißt das auf Deutsch?" },
+      { vi: "Đó là một cái máy in.", de: "Das ist ein Drucker." },
+      { vi: "Đó là một cái bàn phím.", de: "Das ist eine Tastatur." },
+      { vi: "Gì cơ? Nói lại lần nữa giúp mình.", de: "Wie bitte? Noch einmal, bitte." },
+      { vi: "Từ \"Tastatur\" viết thế nào?", de: "Wie schreibt man Tastatur? | Wie schreibt man \"Tastatur\"?" },
+      { vi: "Trong văn phòng người ta có gì?", de: "Was hat man im Büro?" },
+      { vi: "Tôi cần một cái máy tính mới.", de: "Ich brauche einen Computer. | Ich brauche einen neuen Computer." },
+      { vi: "Mật khẩu là gì?", de: "Was ist das Passwort? | Wie ist das Passwort?" },
+      { vi: "Tôi có một cuộc hẹn với sếp.", de: "Ich habe einen Termin mit dem Chef. | Ich habe einen Termin mit der Chefin." },
+      { vi: "Hôm nay tôi không có thời gian.", de: "Ich habe heute keine Zeit. | Heute habe ich keine Zeit." },
+      { vi: "Hóa đơn ở đâu?", de: "Wo ist die Rechnung?" },
+      { vi: "Tôi viết một email.", de: "Ich schreibe eine E-Mail." },
+      { vi: "Đây là hai con chuột và ba bàn phím.", de: "Das sind zwei Mäuse und drei Tastaturen." },
+      { vi: "Tôi cần một con tem và một phong bì.", de: "Ich brauche eine Briefmarke und einen Briefumschlag." }
+    ]
+  },
+  {
+    id: "alltag", icon: "🌊",
+    title: "Alltag: nützliche Wörter",
+    vi: "Từ vựng hằng ngày – biển, hồ, tính từ, động từ",
+    theory: `
+      <p><b>am Meer / am See</b> (ở biển / ở hồ): <i>am</i> = <i>an dem</i>. <i>Ich bin <b>am</b> Meer.</i> = Tôi đang ở biển.<br>
+         <b class="g-das">das</b> Meer = biển · <b class="g-der">der</b> See = hồ (còn <b class="g-die">die</b> See cũng = biển, nhưng ít dùng ở A1).</p>
+      <p><b>wollen</b> (muốn – động từ khuyết thiếu, bất quy tắc): <i>ich <b>will</b>, du <b>willst</b>, er/sie/es <b>will</b>, wir wollen, ihr wollt, sie/Sie wollen</i>.<br>
+         Động từ thứ hai đứng <b>cuối câu</b> ở dạng nguyên thể: <i>Ich will am Meer <b>chillen</b>.</i> = Tôi muốn thư giãn ở biển.</p>
+      <p><b>bei uns</b> = ở chỗ chúng tôi, ở nhà chúng tôi (<i>uns</i> = chúng tôi/chúng ta, dạng tân ngữ – "us", không phải "ours"). <i>Bei uns ist es heiß.</i> = Ở chỗ chúng tôi trời nóng.</p>
+      <p><b>Cẩn thận "bạn giả":</b> <i>bekommen</i> = <b>nhận được</b> (to receive), <b>không phải</b> "to become" (= <i>werden</i>). <i>Ich bekomme eine E-Mail.</i> = Tôi nhận được một email.</p>
+      <p><b>Trái nghĩa:</b> dunkel (tối) ≠ hell (sáng) · <i>Das Zimmer ist hell.</i> = Căn phòng sáng sủa.</p>`,
+    vocab: [
+      { de: "Meer", vi: "biển", g: "das", pl: "Meere" },
+      { de: "See", vi: "hồ", g: "der", pl: "Seen" },
+      { de: "am Meer", vi: "ở biển", g: "" },
+      { de: "am See", vi: "ở hồ", g: "" },
+      { de: "fröhlich", vi: "vui vẻ", g: "" },
+      { de: "extrem", vi: "cực kỳ, cực đoan", g: "" },
+      { de: "sportlich", vi: "thể thao, khỏe khoắn", g: "" },
+      { de: "verschieden", vi: "khác nhau", g: "" },
+      { de: "dunkel", vi: "tối", g: "" },
+      { de: "hell", vi: "sáng", g: "" },
+      { de: "wollen", vi: "muốn (ich will, du willst)", g: "" },
+      { de: "chillen", vi: "thư giãn, chill", g: "" },
+      { de: "sitzen", vi: "ngồi", g: "" },
+      { de: "bekommen", vi: "nhận được", g: "" },
+      { de: "brauchen", vi: "cần", g: "" },
+      { de: "bei uns", vi: "ở chỗ chúng tôi", g: "" },
+      { de: "Kombination", vi: "sự kết hợp", g: "die", pl: "Kombinationen" },
+      { de: "Kino", vi: "rạp chiếu phim", g: "das", pl: "Kinos" },
+      { de: "Regenschirm", vi: "cái ô, dù", g: "der", pl: "Regenschirme" },
+      { de: "Danke!", vi: "Cảm ơn!", g: "" },
+      { de: "Bitteschön!", vi: "Không có gì!", g: "" }
+    ],
+    sentences: [
+      { vi: "Tôi muốn thư giãn ở biển.", de: "Ich will am Meer chillen." },
+      { vi: "Bạn muốn đi xem phim không?", de: "Willst du ins Kino gehen?" },
+      { vi: "Chúng tôi ngồi ở hồ.", de: "Wir sitzen am See." },
+      { vi: "Anh ấy rất thể thao.", de: "Er ist sehr sportlich." },
+      { vi: "Cô ấy luôn vui vẻ.", de: "Sie ist immer fröhlich." },
+      { vi: "Tôi cần một cái ô.", de: "Ich brauche einen Regenschirm." },
+      { vi: "Tôi nhận được một tin nhắn.", de: "Ich bekomme eine Nachricht." },
+      { vi: "Căn phòng tối, không sáng.", de: "Das Zimmer ist dunkel, nicht hell." },
+      { vi: "Ở chỗ chúng tôi thì khác.", de: "Bei uns ist das anders. | Bei uns ist es anders." },
+      { vi: "Cảm ơn! – Không có gì!", de: "Danke! – Bitteschön!" }
     ]
   }
 ];
@@ -1475,6 +1626,41 @@ const DIALOGS = {
       ["B", "Ja, sie ist teuer, aber sehr gut.", "Có, nó đắt nhưng rất tốt."],
       ["A", "Und das Buch? Ist es schwer?", "Còn quyển sách? Nó có nặng không?"],
       ["B", "Nein, das Buch ist leicht.", "Không, quyển sách nhẹ."]
+    ]}
+  ],
+  buero: [
+    { t: "Wie heißt das auf Deutsch?", tip: "Chỉ vào đồ vật thật trong phòng (hoặc hình trong bài) và hỏi nhau. Người trả lời đánh vần từ đó.", lines: [
+      ["A", "Entschuldigung, wie heißt das auf Deutsch?", "Xin lỗi, cái này tiếng Đức gọi là gì?"],
+      ["B", "Das ist ein Taschenrechner.", "Đó là một cái máy tính bỏ túi."],
+      ["A", "Wie bitte? Noch einmal, bitte.", "Gì cơ? Nói lại giúp mình."],
+      ["B", "Ein Taschenrechner.", "Một cái máy tính bỏ túi."],
+      ["A", "Wie schreibt man das?", "Từ đó viết thế nào?"],
+      ["B", "T – A – S – C – H – E – N – R – E – C – H – N – E – R.", "T – A – S – C – H – E – N – R – E – C – H – N – E – R."],
+      ["A", "Richtig? Taschenrechner?", "Đúng không? Taschenrechner?"],
+      ["B", "Ja, stimmt!", "Ừ, đúng rồi!"],
+      ["A", "Danke!", "Cảm ơn!"],
+      ["B", "Bitteschön!", "Không có gì!"]
+    ]},
+    { t: "Ở văn phòng", tip: "Đổi đồ vật (Drucker, Maus, Briefmarke …) và người (Chef / Chefin).", lines: [
+      ["A", "Hallo! Ich brauche einen Computer. Haben Sie einen Laptop?", "Xin chào! Tôi cần một cái máy tính. Anh/chị có laptop không?"],
+      ["B", "Ja, hier ist ein Laptop.", "Có, đây là một cái laptop."],
+      ["A", "Danke. Und was ist das Passwort?", "Cảm ơn. Thế mật khẩu là gì?"],
+      ["B", "Das Passwort ist im Notizbuch.", "Mật khẩu ở trong sổ ghi chép."],
+      ["A", "Wo ist die Chefin?", "Sếp đâu rồi?"],
+      ["B", "Sie hat einen Termin. Sie hat heute keine Zeit.", "Bà ấy có cuộc hẹn. Hôm nay bà ấy không có thời gian."],
+      ["A", "Okay, dann schreibe ich eine E-Mail.", "Được, vậy tôi viết một email."]
+    ]}
+  ],
+  alltag: [
+    { t: "Kế hoạch cuối tuần", tip: "Thay am Meer bằng am See, im Kino … và nói điều bạn thật sự muốn làm.", lines: [
+      ["A", "Was willst du am Wochenende machen?", "Cuối tuần bạn muốn làm gì?"],
+      ["B", "Ich will am Meer chillen. Und du?", "Mình muốn thư giãn ở biển. Còn bạn?"],
+      ["A", "Ich will ins Kino gehen.", "Mình muốn đi xem phim."],
+      ["B", "Super! Bist du sportlich?", "Tuyệt! Bạn có thích thể thao không?"],
+      ["A", "Ja, sehr. Am See spiele ich oft Fußball.", "Có, rất thích. Ở hồ mình hay đá bóng."],
+      ["B", "Toll! Brauchst du einen Regenschirm?", "Hay quá! Bạn có cần ô không?"],
+      ["A", "Nein, danke! Das Wetter ist gut.", "Không, cảm ơn! Thời tiết đẹp mà."],
+      ["B", "Okay. Tschüss!", "Được. Tạm biệt!"]
     ]}
   ]
 };
