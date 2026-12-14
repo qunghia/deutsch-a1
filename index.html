@@ -1333,6 +1333,151 @@ const LESSONS = [
       { vi: "Ở chỗ chúng tôi thì khác.", de: "Bei uns ist das anders. | Bei uns ist es anders." },
       { vi: "Cảm ơn! – Không có gì!", de: "Danke! – Bitteschön!" }
     ]
+  },
+  {
+    id: "plural", icon: "🔁",
+    title: "Plural",
+    vi: "Số nhiều của danh từ, ein/kein, viele",
+    theory: `
+      <p><b>Số nhiều luôn dùng mạo từ <span class="g-die">die</span></b>, dù số ít là der, die hay das:<br>
+         <b class="g-der">der</b> (maskulin) / <b class="g-die">die</b> (feminin) / <b class="g-das">das</b> (neutral) → <b class="g-die">die</b> (Plural).</p>
+      <p><b>Bảng quy tắc đuôi số nhiều:</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Số ít kết thúc bằng</th><th>Đuôi số nhiều</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><b>-el / -er</b> (der, das)</td><td><b>—</b> (không thêm gì, đôi khi có Umlaut)</td><td>der Drucker → die Drucker · der Kalender → die Kalender · der Vater → die V<b>ä</b>ter · der Apfel → die <b>Ä</b>pfel</td></tr>
+          <tr><td>người, đuôi <b>-er</b></td><td><b>—</b></td><td>der Lehrer → die Lehrer · der Kellner → die Kellner</td></tr>
+          <tr><td><b>-ung</b> (luôn là die)</td><td><b>-en</b></td><td>die Rechnung → die Rechnung<b>en</b> · die Wohnung → die Wohnung<b>en</b></td></tr>
+          <tr><td><b>-e</b> (die)</td><td><b>-n</b></td><td>die Brille → die Brille<b>n</b> · die Flasche → die Flasche<b>n</b> · die Tasche → die Tasche<b>n</b></td></tr>
+          <tr><td>từ mượn tiếng Anh, đuôi nguyên âm</td><td><b>-s</b></td><td>der Laptop → die Laptop<b>s</b> · das Handy → die Handy<b>s</b> · das Hobby → die Hobby<b>s</b></td></tr>
+          <tr><td><b>phần lớn</b> (die Meisten) các từ còn lại</td><td><b>-e</b> (đôi khi có Umlaut)</td><td>der Tisch → die Tisch<b>e</b> · das Telefon → die Telefon<b>e</b> · der Stuhl → die St<b>ü</b>hl<b>e</b></td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Umlaut (ä, ö, ü):</b> nhiều từ đổi a → ä, o → ö, u → ü, au → äu ở số nhiều: <i>der Kühlschrank → die Kühlschr<b>ä</b>nke</i>, <i>die Maus → die M<b>ä</b>use</i>, <i>das Notizbuch → die Notizb<b>ü</b>cher</i>. Cách chắc nhất: luôn học danh từ kèm mạo từ <b>và</b> dạng số nhiều.</p>
+      <p><b>Mạo từ không xác định &amp; phủ định:</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Mạo từ xác định</th><th>Một (ein)</th><th>Không (kein) – negativ</th></tr></thead>
+        <tbody>
+          <tr><td class="g-der"><b>der</b></td><td>ein</td><td>kein</td></tr>
+          <tr><td class="g-die"><b>die</b></td><td>eine</td><td>keine</td></tr>
+          <tr><td class="g-das"><b>das</b></td><td>ein</td><td>kein</td></tr>
+          <tr><td class="g-die"><b>die</b> (Plural)</td><td>— (không có mạo từ)</td><td>keine</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><i>Das ist ein Stift. → Das sind Stifte.</i> (số nhiều không có "ein") · <i>Das sind <b>keine</b> Stifte.</i></p>
+      <p><b>Số đếm / viele + danh từ số nhiều:</b> <i>2, 3, 4 …</i> + Plural: <i>zwei Stifte, drei Hefte</i>. <b>viele</b> (nhiều – many) + Plural: <i>viele Geschenke</i> · <b>nicht viele</b> = không nhiều: <i>nicht viele Freunde</i>.</p>
+      <p><b>Auf Wiederhören!</b> = Tạm biệt! khi nói <b>qua điện thoại</b> (vì không "thấy" nhau – <i>Auf Wiedersehen</i> là khi gặp mặt).</p>`,
+    vocab: [
+      { de: "Plural", vi: "số nhiều", g: "der", pl: "Plurale" },
+      { de: "Endung", vi: "đuôi (từ)", g: "die", pl: "Endungen" },
+      { de: "Nomen", vi: "danh từ", g: "das", pl: "Nomen" },
+      { de: "Person", vi: "người", g: "die", pl: "Personen" },
+      { de: "Vater", vi: "bố, cha", g: "der", pl: "Väter" },
+      { de: "Apfel", vi: "quả táo", g: "der", pl: "Äpfel" },
+      { de: "Brille", vi: "cái kính (đeo mắt)", g: "die", pl: "Brillen" },
+      { de: "Flasche", vi: "cái chai", g: "die", pl: "Flaschen" },
+      { de: "Karotte", vi: "củ cà rốt", g: "die", pl: "Karotten" },
+      { de: "Gitarre", vi: "đàn ghi-ta", g: "die", pl: "Gitarren" },
+      { de: "Tasche", vi: "cái túi", g: "die", pl: "Taschen" },
+      { de: "Stuhl", vi: "cái ghế", g: "der", pl: "Stühle" },
+      { de: "Tisch", vi: "cái bàn", g: "der", pl: "Tische" },
+      { de: "Fotoapparat", vi: "máy ảnh", g: "der", pl: "Fotoapparate" },
+      { de: "Kühlschrank", vi: "tủ lạnh", g: "der", pl: "Kühlschränke" },
+      { de: "Telefon", vi: "điện thoại (bàn)", g: "das", pl: "Telefone" },
+      { de: "Formular", vi: "mẫu đơn, tờ khai", g: "das", pl: "Formulare" },
+      { de: "Drucker", vi: "máy in", g: "der", pl: "Drucker" },
+      { de: "Maus", vi: "con chuột", g: "die", pl: "Mäuse" },
+      { de: "Computer", vi: "máy tính", g: "der", pl: "Computer" },
+      { de: "Stift", vi: "cây bút", g: "der", pl: "Stifte" },
+      { de: "Notizbuch", vi: "sổ ghi chép", g: "das", pl: "Notizbücher" },
+      { de: "Heft", vi: "quyển vở", g: "das", pl: "Hefte" },
+      { de: "Kalender", vi: "lịch", g: "der", pl: "Kalender" },
+      { de: "Bildschirm", vi: "màn hình", g: "der", pl: "Bildschirme" },
+      { de: "Laptop", vi: "máy tính xách tay", g: "der", pl: "Laptops" },
+      { de: "E-Mail", vi: "email", g: "die", pl: "E-Mails" },
+      { de: "Hobby", vi: "sở thích", g: "das", pl: "Hobbys" },
+      { de: "Handy", vi: "điện thoại di động", g: "das", pl: "Handys" },
+      { de: "Briefmarke", vi: "con tem", g: "die", pl: "Briefmarken" },
+      { de: "Rechnung", vi: "hóa đơn", g: "die", pl: "Rechnungen" },
+      { de: "Geschenk", vi: "quà, món quà", g: "das", pl: "Geschenke" },
+      { de: "Geburtstag", vi: "sinh nhật", g: "der", pl: "Geburtstage" },
+      { de: "Mitglied", vi: "thành viên", g: "das", pl: "Mitglieder" },
+      { de: "viele", vi: "nhiều (+ danh từ số nhiều)", g: "" },
+      { de: "nicht viele", vi: "không nhiều", g: "" },
+      { de: "Auf Wiederhören!", vi: "Tạm biệt! (qua điện thoại)", g: "" }
+    ],
+    sentences: [
+      { vi: "Đây là một cây bút. → Đây là những cây bút.", de: "Das sind Stifte." },
+      { vi: "Đây không phải là những cây bút.", de: "Das sind keine Stifte." },
+      { vi: "Tôi có hai cái điện thoại di động.", de: "Ich habe zwei Handys." },
+      { vi: "Trong văn phòng có ba máy in.", de: "Im Büro sind drei Drucker. | Im Büro gibt es drei Drucker." },
+      { vi: "Tôi có nhiều sở thích.", de: "Ich habe viele Hobbys." },
+      { vi: "Anh ấy không có nhiều bạn.", de: "Er hat nicht viele Freunde." },
+      { vi: "Tôi nhận được nhiều quà sinh nhật.", de: "Ich bekomme viele Geburtstagsgeschenke. | Ich bekomme viele Geschenke zum Geburtstag." },
+      { vi: "Câu lạc bộ có 20 thành viên.", de: "Der Verein hat zwanzig Mitglieder. | Der Klub hat zwanzig Mitglieder." },
+      { vi: "Đây là những quả táo.", de: "Das sind Äpfel." },
+      { vi: "Tôi cần bốn cái ghế và hai cái bàn.", de: "Ich brauche vier Stühle und zwei Tische." },
+      { vi: "Tôi không có hóa đơn nào.", de: "Ich habe keine Rechnungen." },
+      { vi: "Cảm ơn, tạm biệt! (qua điện thoại)", de: "Danke, auf Wiederhören!" }
+    ]
+  },
+  {
+    id: "freizeit", icon: "🎸",
+    title: "Freizeitaktivitäten",
+    vi: "Hoạt động lúc rảnh rỗi, gern / nicht gern",
+    theory: `
+      <p><b>Was machst du in der Freizeit?</b> = Lúc rảnh bạn làm gì? (<i>Sie</i>: <i>Was machen Sie in der Freizeit?</i>)</p>
+      <p><b>gern</b> = thích (làm gì) · <b>nicht gern</b> = không thích. <i>gern</i> đứng <b>sau động từ</b>:<br>
+         <i>Ich koche <b>gern</b>.</i> = Tôi thích nấu ăn. · <i>Ich tanze <b>nicht gern</b>.</i> = Tôi không thích nhảy.<br>
+         <i>Ich spiele <b>gern</b> Tennis.</i> · <i>Ich gehe <b>gern</b> spazieren.</i> (động từ thứ hai/từ đi kèm đứng <b>cuối câu</b>)</p>
+      <p><b>Cụm động từ đi kèm:</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>… spielen</th><th>… fahren</th><th>… gehen</th></tr></thead>
+        <tbody>
+          <tr><td>Tennis / Fußball / Schach / Gitarre spielen</td><td>Ski fahren · Rad fahren</td><td>spazieren gehen · einkaufen gehen · ins Kino gehen</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Động từ bất quy tắc cần nhớ:</b> les<b>en</b> → du l<b>ie</b>st, er l<b>ie</b>st · fahr<b>en</b> → du f<b>ä</b>hrst, er f<b>ä</b>hrt · treff<b>en</b> → du tr<b>i</b>ffst, er tr<b>i</b>fft · tanz<b>en</b> → du tanz<b>t</b> (không thêm s).</p>
+      <p><b>Fotos machen = fotografieren</b> (chụp ảnh) – hai cách nói cùng nghĩa.</p>`,
+    vocab: [
+      { de: "Freizeit", vi: "thời gian rảnh", g: "die" },
+      { de: "Freizeitaktivität", vi: "hoạt động lúc rảnh", g: "die", pl: "Freizeitaktivitäten" },
+      { de: "singen", vi: "hát", g: "" },
+      { de: "lesen", vi: "đọc (du liest)", g: "" },
+      { de: "Freunde treffen", vi: "gặp bạn bè (du triffst)", g: "" },
+      { de: "im Internet surfen", vi: "lướt mạng", g: "" },
+      { de: "Fotos machen", vi: "chụp ảnh", g: "" },
+      { de: "fotografieren", vi: "chụp ảnh", g: "" },
+      { de: "schwimmen", vi: "bơi", g: "" },
+      { de: "backen", vi: "nướng bánh", g: "" },
+      { de: "Musik hören", vi: "nghe nhạc", g: "" },
+      { de: "spazieren gehen", vi: "đi dạo", g: "" },
+      { de: "malen", vi: "vẽ (tranh)", g: "" },
+      { de: "kochen", vi: "nấu ăn", g: "" },
+      { de: "Tennis spielen", vi: "chơi quần vợt", g: "" },
+      { de: "Gitarre spielen", vi: "chơi đàn ghi-ta", g: "" },
+      { de: "Fußball spielen", vi: "đá bóng", g: "" },
+      { de: "Schach spielen", vi: "chơi cờ vua", g: "" },
+      { de: "Ski fahren", vi: "trượt tuyết (du fährst)", g: "" },
+      { de: "Rad fahren", vi: "đạp xe", g: "" },
+      { de: "einkaufen gehen", vi: "đi mua sắm", g: "" },
+      { de: "ins Kino gehen", vi: "đi xem phim", g: "" },
+      { de: "stricken", vi: "đan len", g: "" },
+      { de: "tanzen", vi: "nhảy, khiêu vũ", g: "" },
+      { de: "gern", vi: "thích (làm gì)", g: "" },
+      { de: "nicht gern", vi: "không thích (làm gì)", g: "" }
+    ],
+    sentences: [
+      { vi: "Lúc rảnh bạn làm gì?", de: "Was machst du in der Freizeit?" },
+      { vi: "Lúc rảnh ông/bà làm gì?", de: "Was machen Sie in der Freizeit?" },
+      { vi: "Tôi thích đọc sách.", de: "Ich lese gern." },
+      { vi: "Tôi thích chơi quần vợt.", de: "Ich spiele gern Tennis." },
+      { vi: "Tôi không thích nấu ăn.", de: "Ich koche nicht gern." },
+      { vi: "Lúc rảnh tôi gặp bạn bè.", de: "In der Freizeit treffe ich Freunde." },
+      { vi: "Bạn có thích nhảy không?", de: "Tanzt du gern?" },
+      { vi: "Anh ấy thích trượt tuyết.", de: "Er fährt gern Ski." },
+      { vi: "Cô ấy thích đi dạo.", de: "Sie geht gern spazieren." },
+      { vi: "Chúng tôi thích đi xem phim.", de: "Wir gehen gern ins Kino." },
+      { vi: "Tôi nghe nhạc và lướt mạng.", de: "Ich höre Musik und surfe im Internet." },
+      { vi: "Bạn có thích chơi đàn ghi-ta không? → Không, tôi không thích.", de: "Nein, ich spiele nicht gern Gitarre." }
+    ]
   }
 ];
 
@@ -1661,6 +1806,35 @@ const DIALOGS = {
       ["B", "Toll! Brauchst du einen Regenschirm?", "Hay quá! Bạn có cần ô không?"],
       ["A", "Nein, danke! Das Wetter ist gut.", "Không, cảm ơn! Thời tiết đẹp mà."],
       ["B", "Okay. Tschüss!", "Được. Tạm biệt!"]
+    ]}
+  ],
+  plural: [
+    { t: "Mua đồ văn phòng qua điện thoại", tip: "Đổi số lượng và đồ vật – nhớ dùng dạng số nhiều.", lines: [
+      ["A", "Büro Schmidt, guten Tag!", "Văn phòng Schmidt, xin chào!"],
+      ["B", "Guten Tag! Ich brauche Stifte und Hefte.", "Xin chào! Tôi cần bút và vở."],
+      ["A", "Wie viele Stifte brauchen Sie?", "Ông/bà cần bao nhiêu cây bút?"],
+      ["B", "Zehn Stifte und fünf Hefte, bitte.", "Mười cây bút và năm quyển vở."],
+      ["A", "Brauchen Sie auch Briefmarken?", "Ông/bà có cần tem không?"],
+      ["B", "Nein, danke. Ich brauche keine Briefmarken.", "Không, cảm ơn. Tôi không cần tem."],
+      ["A", "Gut. Vielen Dank!", "Được. Cảm ơn nhiều!"],
+      ["B", "Danke, auf Wiederhören!", "Cảm ơn, tạm biệt!"]
+    ]},
+    { t: "Quà sinh nhật", tip: "Kể những món quà bạn nhận được – dùng viele / nicht viele.", lines: [
+      ["A", "Du hast Geburtstag! Hast du viele Geschenke?", "Sinh nhật bạn! Bạn có nhiều quà không?"],
+      ["B", "Ja! Zwei Bücher, drei Taschen und viele Äpfel.", "Có! Hai quyển sách, ba cái túi và nhiều táo."],
+      ["A", "Toll! Und Blumen?", "Tuyệt! Còn hoa thì sao?"],
+      ["B", "Nein, keine Blumen.", "Không, không có hoa."]
+    ]}
+  ],
+  freizeit: [
+    { t: "Lúc rảnh bạn làm gì?", tip: "Nói về sở thích thật của bạn với gern / nicht gern.", lines: [
+      ["A", "Was machst du in der Freizeit?", "Lúc rảnh bạn làm gì?"],
+      ["B", "Ich lese gern und ich höre gern Musik. Und du?", "Mình thích đọc sách và nghe nhạc. Còn bạn?"],
+      ["A", "Ich spiele gern Tennis und ich fahre gern Rad.", "Mình thích chơi quần vợt và đạp xe."],
+      ["B", "Tanzt du gern?", "Bạn có thích nhảy không?"],
+      ["A", "Nein, ich tanze nicht gern. Aber ich singe gern!", "Không, mình không thích nhảy. Nhưng mình thích hát!"],
+      ["B", "Gehen wir am Samstag ins Kino?", "Thứ Bảy mình đi xem phim nhé?"],
+      ["A", "Ja, gern!", "Ừ, rất sẵn lòng!"]
     ]}
   ]
 };
