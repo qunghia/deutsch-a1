@@ -178,6 +178,11 @@ select { font: inherit; padding: 11px 14px; border-radius: 10px; border: 1px sol
 .done { text-align: center; padding: 20px 0 }
 .done .big { font-size: 3.4rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: -0.04em }
 
+/* Word test */
+.pic { font-size: clamp(5rem, 16vw, 7.5rem); line-height: 1.15; margin-bottom: 14px }
+.review { text-align: left; margin-top: 26px }
+.sheet .tip { color: var(--muted); font-size: .9rem; margin: 0 0 14px }
+
 /* Flashcards */
 .card-stage { perspective: 1200px; max-width: 560px; margin: 0 auto }
 .card { position: relative; width: 100%; aspect-ratio: 3 / 2; max-width: 100%; transform-style: preserve-3d; transition: transform .45s; border: 0; padding: 0; background: transparent; display: block }
@@ -225,6 +230,7 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
     <nav class="nav" aria-label="Mục chính">
       <button data-view="lektionen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Bài học</button>
       <button data-view="ueben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg>Luyện câu</button>
+      <button data-view="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12.5l3 3 5.5-7"/></svg>Kiểm tra từ</button>
       <button data-view="karten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="15" height="11" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/></svg>Luyện flashcard</button>
     </nav>
     <div class="motto">
@@ -269,6 +275,30 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
           </div>
         </div>
         <div class="sheet" id="practice"></div>
+      </section>
+
+      <!-- Kiểm tra từ vựng -->
+      <section id="v-test" hidden>
+        <div class="page-head">
+          <span class="eyebrow" lang="de">der, die oder das?</span>
+          <h1>Kiểm tra từ vựng</h1>
+          <p>Nhìn hình hoặc nghĩa tiếng Việt, gõ từ tiếng Đức kèm đúng mạo từ der / die / das.</p>
+        </div>
+        <div class="controls">
+          <select id="tLesson" aria-label="Chọn chủ đề"></select>
+          <div class="seg" id="tMode" role="group" aria-label="Kiểu câu hỏi">
+            <button data-mode="mix" aria-pressed="true">Trộn</button>
+            <button data-mode="pic">Hình</button>
+            <button data-mode="vi">Tiếng Việt</button>
+          </div>
+          <select id="tCount" aria-label="Số câu">
+            <option value="10">10 câu</option>
+            <option value="20" selected>20 câu</option>
+            <option value="50">50 câu</option>
+            <option value="0">Tất cả từ</option>
+          </select>
+        </div>
+        <div class="sheet" id="test"></div>
       </section>
 
       <!-- Flashcard -->
@@ -1876,7 +1906,7 @@ function norm(s) {
 }
 
 /* ---------- Routing ---------- */
-const views = ["lektionen", "ueben", "karten"];
+const views = ["lektionen", "ueben", "test", "karten"];
 function show(view) {
   if (!views.includes(view)) view = "lektionen";
   views.forEach(v => { $("#v-" + v).hidden = v !== view; });
@@ -1944,12 +1974,13 @@ function renderDetail() {
     ${dialogHTML(l)}
     <div class="actions">
       <button class="btn primary" data-go="ueben">Luyện câu chủ đề này</button>
+      <button class="btn" data-go="test">Kiểm tra từ vựng chủ đề này</button>
       <button class="btn" data-go="karten">Học flashcard chủ đề này</button>
     </div>`;
   $("#search").oninput = e => { $("#vbody").innerHTML = vocabRows(l, e.target.value); };
   bindDialogs(l);
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
-    const sel = b.dataset.go === "ueben" ? "#pLesson" : "#fLesson";
+    const sel = { ueben: "#pLesson", test: "#tLesson", karten: "#fLesson" }[b.dataset.go];
     $(sel).value = current; $(sel).dispatchEvent(new Event("change"));
     location.hash = b.dataset.go; show(b.dataset.go); window.scrollTo(0, 0);
   });
@@ -2106,6 +2137,118 @@ function renderChoice(box, v) {
 $("#pMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; P.mode = b.dataset.mode; setSeg($("#pMode"), "mode", P.mode); startPractice(); };
 $("#pLesson").onchange = startPractice;
 
+/* ---------- Word test: type the noun with its article ---------- */
+/* Hình cho bài kiểm tra: thêm từ mới vào đây. Các từ dùng chung một hình đều được tính đúng. */
+const PICS = {
+  "Frau": "👩", "Mann": "👨", "Kind": "🧒", "Familie": "👨‍👩‍👧", "Großmutter": "👵", "Großvater": "👴", "Stadt": "🏙️", "Zahl": "🔢",
+  "Lehrer": "👨‍🏫", "Lehrerin": "👩‍🏫", "Student": "👨‍🎓", "Studentin": "👩‍🎓", "Mechaniker": "👨‍🔧", "Mechanikerin": "👩‍🔧",
+  "Bauer": "👨‍🌾", "Bäuerin": "👩‍🌾", "Landwirt": "👨‍🌾", "Landwirtin": "👩‍🌾", "Polizist": "👮‍♂️", "Polizistin": "👮‍♀️",
+  "Arzt": "👨‍⚕️", "Ärztin": "👩‍⚕️", "Koch": "👨‍🍳", "Köchin": "👩‍🍳", "Sänger": "👨‍🎤", "Sängerin": "👩‍🎤",
+  "Bett": "🛏️", "Bild": "🖼️", "Sofa": "🛋️", "Stuhl": "🪑", "Spiegel": "🪞", "Haus": "🏠", "Tür": "🚪", "Fenster": "🪟",
+  "Schlüssel": "🔑", "Glühbirne": "💡", "Wasserhahn": "🚰", "Fernseher": "📺", "Fernsehapparat": "📺", "Uhr": "🕐", "Wanduhr": "🕐", "Armbanduhr": "⌚",
+  "Abfalleimer": "🗑️", "Papierkorb": "🗑️", "Blume": "🌸", "Telefon": "☎️", "Zeitung": "📰", "Rucksack": "🎒", "Gitarre": "🎸", "Ball": "⚽",
+  "Fahrrad": "🚲", "Zigarette": "🚬", "Hund": "🐶", "Katze": "🐱", "Moped": "🛵", "Auto": "🚗", "Karte": "💳", "Euro": "💶", "Geschäft": "🏪",
+  "Ordner": "📁", "Bleistift": "✏️", "Stift": "🖊️", "Kugelschreiber": "🖊️", "Kuli": "🖊️", "Brille": "👓", "Buch": "📕", "Heft": "📓", "Notizbuch": "📓",
+  "Flasche": "🍾", "Kamera": "📷", "Fotoapparat": "📷", "Kette": "📿", "Tasche": "👜", "Handy": "📱", "CD": "💿", "Kassette": "📼",
+  "Computer": "🖥️", "Bildschirm": "🖥️", "Laptop": "💻", "Landkarte": "🗺️", "Farbe": "🎨", "Holz": "🪵", "Papier": "📄",
+  "Tastatur": "⌨️", "Maus": "🖱️", "Lautsprecher": "🔊", "Drucker": "🖨️", "Faxgerät": "📠", "E-Mail": "📧", "Briefumschlag": "✉️",
+  "Nachricht": "💬", "SMS": "💬", "Rechnung": "🧾", "Beleg": "🧾", "Kalender": "📅", "Büroklammer": "📎",
+  "Meer": "🌊", "Regenschirm": "☂️", "Apfel": "🍎", "Karotte": "🥕", "Geschenk": "🎁", "Geburtstag": "🎂"
+};
+/* Từ nghề nghiệp tách thành 2 câu hỏi (nam / nữ) để luyện cả der lẫn die */
+const nounsOf = l => l.vocab.filter(v => v.g).flatMap(v => v.fem
+  ? [{ de: v.de, g: v.g, pl: v.pl, vi: v.vi, sex: "nam" }, { de: v.fem, g: "die", vi: v.vi, sex: "nữ" }]
+  : [{ de: v.de, g: v.g, pl: v.pl, vi: v.vi, sex: "" }]);
+const uniqueNouns = list => [...new Map(list.map(n => [baseWord(n), n])).values()];
+const ALL_NOUNS = LESSONS.flatMap(nounsOf);
+const nounVi = n => n.vi + (n.sex ? ` – ${n.sex}` : "");
+const testKey = s => norm(s).replace(/[-\s]/g, "");
+/* Tách nghĩa theo dấu , ; nằm ngoài ngoặc: "thùng rác (nhỏ), sọt" -> 2 nghĩa */
+const senses = vi => vi.toLowerCase().split(/[,;](?![^(]*\))/).map(x => x.trim()).filter(Boolean);
+function accepted(q) {
+  const mine = senses(q.n.vi), same = n => q.pic
+    ? PICS[n.de] === PICS[q.n.de]
+    : n.sex === q.n.sex && senses(n.vi).some(s => mine.includes(s) || mine.includes(s.replace(/\s*\([^)]*\)/g, "")));
+  return uniqueNouns([q.n, ...ALL_NOUNS.filter(same)]);
+}
+
+const T = { mode: "mix", items: [], i: 0, score: 0, artMiss: 0, wrong: [], answered: false };
+function startTest() {
+  let ns = uniqueNouns(pickLessons($("#tLesson").value).flatMap(nounsOf));
+  if (T.mode === "pic") ns = ns.filter(n => PICS[n.de]);
+  const max = +$("#tCount").value;
+  ns = shuffle(ns); if (max) ns = ns.slice(0, max);
+  runTest(ns.map(n => ({ n, pic: !!PICS[n.de] && (T.mode === "pic" || (T.mode === "mix" && Math.random() < .6)) })));
+}
+function runTest(items) { Object.assign(T, { items, i: 0, score: 0, artMiss: 0, wrong: [] }); renderTest(false); }
+
+function renderTest(focus) {
+  const box = $("#test"), n = T.items.length, at = s => box.querySelector(s);
+  T.answered = false;
+  if (!n) { box.innerHTML = `<div class="empty">${T.mode === "pic" ? "Chủ đề này chưa có hình. Hãy chọn “Tiếng Việt” hoặc “Trộn”." : "Chủ đề này chưa có danh từ để kiểm tra."}</div>`; return; }
+  if (T.i >= n) return renderTestResult(box, n);
+  const q = T.items[T.i];
+  box.innerHTML = `
+    <div class="progress"><span>Câu ${T.i + 1} / ${n}</span><span>Đúng: ${T.score}</span></div><div class="bar"><i style="width:${T.i / n * 100}%"></i></div>
+    <div class="prompt-label">${q.pic ? "Đây là gì?" : "Từ này tiếng Đức là gì?"}</div>
+    ${q.pic ? `<div class="pic" role="img" aria-label="Hình cần đoán">${PICS[q.n.de]}</div><div class="prompt t-mean" hidden>${esc(nounVi(q.n))}</div>` : `<div class="prompt">${esc(nounVi(q.n))}</div>`}
+    <input class="answer-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" aria-label="Từ tiếng Đức kèm mạo từ" placeholder="der / die / das + từ…">
+    <div class="umlauts">${["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(c => `<button data-ch="${c}" aria-label="Chèn ${c}">${c}</button>`).join("")}</div>
+    <p class="tip">Nhớ tắt bộ gõ tiếng Việt, nếu không “das” sẽ thành “dá”.</p>
+    <div class="row"><button class="btn primary t-check">Kiểm tra</button>${q.pic ? `<button class="btn t-hint">Gợi ý nghĩa</button>` : ""}<button class="btn t-skip">Xem đáp án</button></div>
+    <div class="t-fb" aria-live="polite"></div>`;
+  const inp = at(".answer-input");
+  box.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => {
+    if (T.answered) return;
+    const s = inp.selectionStart, e = inp.selectionEnd;
+    inp.value = inp.value.slice(0, s) + b.dataset.ch + inp.value.slice(e); inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+  });
+  const check = giveUp => {
+    if (T.answered) { T.i++; return renderTest(true); }
+    const typed = inp.value.trim();
+    if (!giveUp && !typed) { inp.focus(); return; }
+    const m = typed.match(/^(der|die|das)\s+(.+)$/i), art = m ? m[1].toLowerCase() : "", word = testKey(m ? m[2] : typed);
+    const all = accepted(q), hits = giveUp ? [] : all.filter(n => testKey(n.de) === word);
+    const hit = hits.find(n => gLabel(n.g) === art), ok = !!hit, main = hit || hits[0] || q.n;
+    let msg = "Đáp án:";
+    if (ok) { msg = "Richtig!"; T.score++; }
+    else {
+      if (hits.length) { T.artMiss++; msg = art ? `Đúng từ nhưng sai mạo từ: không phải “${art}”.` : "Đúng từ nhưng thiếu mạo từ."; }
+      else if (typed && !giveUp) msg = art === gLabel(q.n.g) ? "Đúng mạo từ nhưng sai từ." : "Chưa đúng.";
+      T.wrong.push({ ...q, typed: giveUp ? "" : typed });
+    }
+    T.answered = true;
+    inp.classList.add(ok ? "right" : "wrong"); inp.readOnly = true;
+    const others = all.filter(n => baseWord(n) !== baseWord(main));
+    const lower = ok && (m[2][0] !== m[2][0].toUpperCase());
+    at(".t-fb").innerHTML = `<div class="feedback ${ok ? "right" : "wrong"}"><b>${esc(msg)}</b>
+      <div style="margin-top:4px"><span class="de" lang="de">${wordHTML(main)}</span>${sayBtn(baseWord(main))} <span class="muted">= ${esc(nounVi(main))}${main.pl ? ` · Số nhiều: die ${esc(main.pl)}` : main.g === "pl" ? " · chỉ dùng số nhiều" : ""}</span></div>
+      ${others.length ? `<div class="muted" style="margin-top:4px">Cũng đúng: ${others.map(n => esc(baseWord(n))).join(" · ")}</div>` : ""}
+      ${lower ? `<div class="muted" style="margin-top:4px">Lưu ý: danh từ tiếng Đức luôn viết hoa chữ đầu.</div>` : ""}</div>`;
+    at(".t-check").textContent = T.i + 1 < n ? "Câu tiếp →" : "Xem kết quả →"; at(".t-skip").hidden = true;
+    if (at(".t-hint")) at(".t-hint").hidden = true;
+    inp.focus();
+  };
+  at(".t-check").onclick = () => check(false);
+  at(".t-skip").onclick = () => check(true);
+  if (q.pic) at(".t-hint").onclick = () => { at(".t-mean").hidden = false; at(".t-hint").hidden = true; inp.focus(); };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing && !e.repeat) { e.preventDefault(); check(false); } });
+  if (focus) inp.focus();
+}
+
+function renderTestResult(box, n) {
+  const w = T.wrong;
+  box.innerHTML = `<div class="done"><div class="big">${T.score}/${n}</div>
+    <p>${T.score === n ? "Ausgezeichnet! Bạn làm đúng tất cả." : T.score >= n * .7 ? "Sehr gut! Ôn lại vài từ sai là thuộc." : "Weiter so! Làm lại để nhớ chắc hơn."}${T.artMiss ? ` Có <b>${T.artMiss}</b> câu đúng từ nhưng sai hoặc thiếu mạo từ.` : ""}</p>
+    <div class="row" style="justify-content:center">${w.length ? `<button class="btn primary t-retry">Làm lại ${w.length} câu sai</button>` : ""}<button class="btn ${w.length ? "" : "primary"} t-new">Bài kiểm tra mới</button></div>
+    ${w.length ? `<div class="review tbl-wrap"><table><thead><tr><th>Đáp án</th><th>Bạn viết</th><th>Nghĩa</th></tr></thead><tbody>${w.map(q => `<tr><td><span class="de" lang="de">${wordHTML(q.n)}</span>${sayBtn(baseWord(q.n))}</td><td>${q.typed ? esc(q.typed) : "–"}</td><td>${q.pic ? PICS[q.n.de] + " " : ""}${esc(nounVi(q.n))}</td></tr>`).join("")}</tbody></table></div>` : ""}</div>`;
+  if (w.length) box.querySelector(".t-retry").onclick = () => runTest(shuffle(w.map(({ n, pic }) => ({ n, pic }))));
+  box.querySelector(".t-new").onclick = startTest;
+}
+$("#tMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; T.mode = b.dataset.mode; setSeg($("#tMode"), "mode", T.mode); startTest(); };
+$("#tLesson").onchange = startTest;
+$("#tCount").onchange = startTest;
+
 /* ---------- Flashcards ---------- */
 const F = { dir: "de", filter: "all", deck: [], i: 0, flipped: false };
 function buildDeck(doShuffle) {
@@ -2172,8 +2315,8 @@ $("#fShuffle").onclick = () => buildDeck(true);
 
 /* ---------- Boot ---------- */
 renderStats(); renderTopics(); renderDetail();
-fillSelect($("#pLesson")); fillSelect($("#fLesson"));
-startPractice(); buildDeck(false);
+fillSelect($("#pLesson")); fillSelect($("#tLesson")); fillSelect($("#fLesson"));
+startPractice(); startTest(); buildDeck(false);
 show(location.hash.slice(1));
 </script>
 
