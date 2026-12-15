@@ -284,7 +284,7 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
         <div class="page-head">
           <span class="eyebrow" lang="de">der, die oder das?</span>
           <h1>Kiểm tra từ vựng</h1>
-          <p>Nhìn hình hoặc nghĩa tiếng Việt, gõ từ tiếng Đức. Danh từ phải kèm đúng mạo từ der / die / das, nghề nghiệp phải đúng dạng nam / nữ.</p>
+          <p>Nhìn hình hoặc nghĩa tiếng Việt, gõ từ tiếng Đức. Danh từ phải kèm đúng mạo từ der / die / das, nghề nghiệp phải đúng dạng nam / nữ, động từ viết ở dạng nguyên mẫu.</p>
         </div>
         <div class="controls">
           <select id="tLesson" aria-label="Chọn chủ đề"></select>
@@ -292,7 +292,11 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
             <option value="all">Tất cả loại từ</option>
             <option value="noun">Danh từ (der / die / das)</option>
             <option value="job">Nghề nghiệp nam / nữ</option>
+            <option value="verb">Động từ</option>
             <option value="adj">Tính từ</option>
+            <option value="name">Quốc gia & ngôn ngữ</option>
+            <option value="num">Số đếm</option>
+            <option value="other">Câu giao tiếp & từ khác</option>
           </select>
           <div class="seg" id="tMode" role="group" aria-label="Kiểu câu hỏi">
             <button data-mode="mix" aria-pressed="true">Trộn</button>
@@ -2161,8 +2165,20 @@ const PICS = {
   "Computer": "🖥️", "Bildschirm": "🖥️", "Laptop": "💻", "Landkarte": "🗺️", "Farbe": "🎨", "Holz": "🪵", "Papier": "📄",
   "Tastatur": "⌨️", "Maus": "🖱️", "Lautsprecher": "🔊", "Drucker": "🖨️", "Faxgerät": "📠", "E-Mail": "📧", "Briefumschlag": "✉️",
   "Nachricht": "💬", "SMS": "💬", "Rechnung": "🧾", "Beleg": "🧾", "Kalender": "📅", "Büroklammer": "📎",
-  "Meer": "🌊", "Regenschirm": "☂️", "Apfel": "🍎", "Karotte": "🥕", "Geschenk": "🎁", "Geburtstag": "🎂"
+  "Meer": "🌊", "Regenschirm": "☂️", "Apfel": "🍎", "Karotte": "🥕", "Geschenk": "🎁", "Geburtstag": "🎂",
+  "singen": "🎤", "lesen": "📖", "schwimmen": "🏊", "backen": "🧁", "Musik hören": "🎧", "spazieren gehen": "🚶", "malen": "🎨", "tanzen": "💃",
+  "Fotos machen": "📸", "fotografieren": "📸", "Tennis spielen": "🎾", "Gitarre spielen": "🎸", "Fußball spielen": "⚽", "Schach spielen": "♟️",
+  "Ski fahren": "⛷️", "Rad fahren": "🚴", "einkaufen gehen": "🛍️", "ins Kino gehen": "🍿", "stricken": "🧶"
 };
+/* Động từ trong bài kiểm tra: thêm động từ mới vào đây. Từ không có mạo từ và không nằm trong danh sách nào sẽ vào nhóm "từ khác" */
+const VERBS = new Set(["buchstabieren", "ankreuzen", "sprechen", "lauten", "kommen", "wohnen", "leben", "heißen", "kochen", "haben", "sein", "arbeiten", "machen", "konjugieren",
+  "kosten", "suchen", "kaufen", "nehmen", "brauchen", "wollen", "chillen", "sitzen", "bekommen", "singen", "lesen", "Freunde treffen", "im Internet surfen", "Fotos machen", "fotografieren",
+  "schwimmen", "backen", "Musik hören", "spazieren gehen", "malen", "Tennis spielen", "Gitarre spielen", "Fußball spielen", "Schach spielen", "Ski fahren", "Rad fahren", "einkaufen gehen",
+  "ins Kino gehen", "stricken", "tanzen"]);
+const COUNTRIES_WITH_ARTICLE = new Set(["Schweiz", "Niederlande", "Türkei", "USA", "Irak", "Iran"]);
+const OTHER_WORDS = new Set(["ein bisschen", "Welche?", "Wie viele?"]);
+/* Nghĩa gần giống từ khác nhưng không thay thế được (nein ≠ nicht, sein ≠ lauten) */
+const NOT_SYNONYM = new Set(["nicht", "lauten"]);
 /* Màu sắc: hiện ô màu thay cho hình */
 const COLORS = { rot: "#d62828", gelb: "#ffd60a", braun: "#7b4a21", lila: "#8e3fc4", grau: "#8d8d8d", blau: "#1d5fd1", orange: "#f77f00", schwarz: "#000", weiß: "#fff", rosa: "#ff9ecb", grün: "#2a9d3f" };
 /* Tính từ được đưa vào bài kiểm tra: thêm tính từ mới vào đây (từ phải có trong vocab của một chủ đề) */
@@ -2179,22 +2195,28 @@ const testWords = l => l.vocab.flatMap(v => {
   /* Bankangestellter: có mạo từ xác định thì thành der Bankangestellte */
   if (v.femNoArt) return jobPair(v, v.fem, v.fem).map(n => n.sex === "nam" ? { ...n, note: `der ${v.fem}, nhưng ein ${v.de}` } : n);
   if (v.fem) return jobPair(v, v.de, v.fem);
-  if (v.g) return [{ de: v.de, g: v.g, pl: v.pl, vi: v.vi, sex: "", kind: "noun" }];
-  return ADJECTIVES.has(v.de) ? [{ de: v.de, g: "", vi: v.vi, sex: "", kind: "adj" }] : [];
+  if (v.g) return [{ de: v.de, g: v.g, pl: v.pl, vi: v.vi, sex: "", kind: "noun", cat: COUNTRIES_WITH_ARTICLE.has(v.de) ? "name" : "" }];
+  const kind = ADJECTIVES.has(v.de) ? "adj" : VERBS.has(v.de) ? "verb" : OTHER_WORDS.has(v.de) ? "other"
+    : l.id === "zahlen" ? "num" : l.id === "laender" || l.id === "sprachen" ? "name" : "other";
+  return [{ de: v.de, g: "", vi: v.vi, sex: "", kind, pron: kind === "other" && l.id === "verben", ...(v.de === "einhundert" && { alt: "hundert" }) }];
 });
-const uniqueWords = list => [...new Map(list.map(n => [baseWord(n), n])).values()];
+const testKey = s => norm(s).replace(/[-\s…/()]/g, "");
+const uniqueWords = list => [...new Map(list.map(n => [gLabel(n.g) + ":" + testKey(n.de), n])).values()];
 const ALL_WORDS = LESSONS.flatMap(testWords);
 const wordVi = n => n.vi + (n.sex ? ` – ${n.sex}` : "");
 const sexTag = n => n.sex ? ` <span class="sex ${gClass(n.g)}">${n.sex === "nam" ? "♂ nam" : "♀ nữ"}</span>` : "";
 const hasPic = n => n.kind === "adj" ? n.de in COLORS : n.de in PICS;
 const picHTML = n => n.kind === "adj" ? `<span class="swatch" style="background:${COLORS[n.de]}"></span>` : PICS[n.de];
-const testKey = s => norm(s).replace(/[-\s]/g, "");
+/* Các cách viết được chấp nhận: "mein / meine" -> mein, meine; "sie (Pl.)" -> sie */
+const forms = n => [n.de, n.alt || "", ...n.de.split(" / ")].flatMap(x => [x, x.replace(/\([^)]*\)/g, "")]).map(testKey).filter(Boolean);
+/* Bỏ phần chia động từ trong ngoặc, ví dụ "đọc (du liest)", để đề bài không lộ đáp án */
+const promptVi = n => n.de === "lauten" ? "là (nói về số, tên – không phải sein)" : n.kind === "verb" ? n.vi.replace(/\s*\([^)]*(\b(ich|du) |lautet)[^)]*\)/g, "") : n.vi;
 /* Tách nghĩa theo dấu , ; nằm ngoài ngoặc: "thùng rác (nhỏ), sọt" -> 2 nghĩa */
-const senses = vi => vi.toLowerCase().split(/[,;](?![^(]*\))/).map(x => x.trim()).filter(Boolean);
+const senses = vi => vi.toLowerCase().split(/(?:[,;]| \/ )(?![^(]*\))/).map(x => x.replace(/[!?.]+$/, "").trim()).filter(Boolean);
 function accepted(q) {
-  const mine = senses(q.n.vi), same = n => q.pic
+  const mine = senses(q.n.vi), same = n => n.kind !== q.n.kind || NOT_SYNONYM.has(n.de) ? false : q.pic
     ? hasPic(n) && n.sex === q.n.sex && picHTML(n) === picHTML(q.n)
-    : (n.kind === "adj") === (q.n.kind === "adj") && n.sex === q.n.sex && senses(n.vi).some(s => mine.includes(s) || mine.includes(s.replace(/\s*\([^)]*\)/g, "")));
+    : n.sex === q.n.sex && senses(n.vi).some(s => mine.includes(s) || mine.includes(s.replace(/\s*\([^)]*\)/g, "").trim()));
   return uniqueWords([q.n, ...ALL_WORDS.filter(same)]);
 }
 
@@ -2202,7 +2224,7 @@ const T = { mode: "mix", items: [], i: 0, score: 0, artMiss: 0, wrong: [], answe
 function startTest() {
   const kind = $("#tKind").value, max = +$("#tCount").value || Infinity;
   let ns = uniqueWords(pickLessons($("#tLesson").value).flatMap(testWords));
-  if (kind !== "all") ns = ns.filter(n => n.kind === kind || (kind === "noun" && n.kind === "job"));
+  if (kind !== "all") ns = ns.filter(n => n.kind === kind || n.cat === kind || (kind === "noun" && n.kind === "job"));
   if (T.mode === "pic") ns = ns.filter(hasPic);
   const groups = new Map();
   ns.forEach(n => { const k = n.job ? "job:" + n.job : baseWord(n); groups.set(k, [...(groups.get(k) || []), n]); });
@@ -2217,12 +2239,12 @@ function renderTest(focus) {
   T.answered = false;
   if (!n) { box.innerHTML = `<div class="empty">${T.mode === "pic" ? "Phần này chưa có hình. Hãy chọn “Tiếng Việt” hoặc “Trộn”." : "Chủ đề này không có loại từ này để kiểm tra."}</div>`; return; }
   if (T.i >= n) return renderTestResult(box, n);
-  const q = T.items[T.i], adj = q.n.kind === "adj", job = q.n.kind === "job";
+  const q = T.items[T.i], adj = q.n.kind === "adj", noArt = !q.n.g, job = q.n.kind === "job";
   box.innerHTML = `
     <div class="progress"><span>Câu ${T.i + 1} / ${n}</span><span>Đúng: ${T.score}</span></div><div class="bar"><i style="width:${T.i / n * 100}%"></i></div>
-    <div class="prompt-label">${job ? `Nghề nghiệp – viết dạng ${q.n.sex}` : adj ? (q.pic ? "Đây là màu gì?" : "Tính từ này tiếng Đức là gì?") : q.pic ? "Đây là gì?" : "Từ này tiếng Đức là gì?"}</div>
-    ${q.pic ? `<div class="pic" role="img" aria-label="Hình cần đoán">${picHTML(q.n)}${sexTag(q.n)}</div><div class="prompt t-mean" hidden>${esc(q.n.vi)}</div>` : `<div class="prompt">${esc(q.n.vi)}${sexTag(q.n)}</div>`}
-    <input class="answer-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" aria-label="${adj ? "Tính từ tiếng Đức" : "Từ tiếng Đức kèm mạo từ"}" placeholder="${adj ? "Gõ tính từ…" : "der / die / das + từ…"}">
+    <div class="prompt-label">${job ? `Nghề nghiệp – viết dạng ${q.n.sex}` : adj ? (q.pic ? "Đây là màu gì?" : "Tính từ này tiếng Đức là gì?") : q.n.kind === "verb" ? (q.pic ? "Hoạt động này là gì? (động từ)" : "Động từ này tiếng Đức là gì?") : q.n.kind === "num" ? "Viết bằng chữ tiếng Đức" : q.n.pron ? "Đại từ này tiếng Đức là gì?" : q.n.kind === "other" ? "Câu / từ này tiếng Đức là gì?" : q.pic ? "Đây là gì?" : "Từ này tiếng Đức là gì?"}</div>
+    ${q.pic ? `<div class="pic" role="img" aria-label="Hình cần đoán">${picHTML(q.n)}${sexTag(q.n)}</div><div class="prompt t-mean" hidden>${esc(promptVi(q.n))}</div>` : `<div class="prompt">${esc(promptVi(q.n))}${sexTag(q.n)}</div>`}
+    <input class="answer-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" aria-label="${noArt ? "Câu trả lời tiếng Đức" : "Từ tiếng Đức kèm mạo từ"}" placeholder="${adj ? "Gõ tính từ…" : q.n.kind === "verb" ? "Gõ động từ nguyên mẫu…" : noArt ? "Gõ tiếng Đức…" : "der / die / das + từ…"}">
     <div class="umlauts">${["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(c => `<button data-ch="${c}" aria-label="Chèn ${c}">${c}</button>`).join("")}</div>
     <p class="tip">Nhớ tắt bộ gõ tiếng Việt, nếu không “das” sẽ thành “dá”.</p>
     <div class="row"><button class="btn primary t-check">Kiểm tra</button>${q.pic ? `<button class="btn t-hint">Gợi ý nghĩa</button>` : ""}<button class="btn t-skip">Xem đáp án</button></div>
@@ -2238,14 +2260,14 @@ function renderTest(focus) {
     const typed = inp.value.trim();
     if (!giveUp && !typed) { inp.focus(); return; }
     const m = typed.match(/^(der|die|das)\s+(.+)$/i), art = m ? m[1].toLowerCase() : "", word = testKey(m ? m[2] : typed);
-    const all = accepted(q), hits = giveUp ? [] : all.filter(n => testKey(n.de) === word || (n.alt && testKey(n.alt) === word));
+    const all = accepted(q), hits = giveUp ? [] : all.filter(n => forms(n).includes(word));
     const partner = job ? ALL_WORDS.find(n => n.job === q.n.job && n.sex !== q.n.sex) : null;
     const hit = hits.find(n => gLabel(n.g) === art), ok = !!hit, main = hit || hits[0] || q.n;
     let msg = "Đáp án:";
     if (ok) { msg = "Richtig!"; T.score++; }
     else {
       if (partner && art === gLabel(partner.g) && word === testKey(partner.de)) msg = `Đúng nghề nhưng nhầm dạng: câu này hỏi ${q.n.sex}, bạn viết dạng ${partner.sex}.`;
-      else if (hits.length && adj) msg = "Tính từ đứng một mình thì không có mạo từ.";
+      else if (hits.length && noArt) msg = "Đúng từ, nhưng từ này viết không có mạo từ.";
       else if (hits.length) { T.artMiss++; msg = art ? `Đúng từ nhưng sai mạo từ: không phải “${art}”.` : "Đúng từ nhưng thiếu mạo từ."; }
       else if (typed && !giveUp) msg = art && art === gLabel(q.n.g) ? "Đúng mạo từ nhưng sai từ." : "Chưa đúng.";
       T.wrong.push({ ...q, typed: giveUp ? "" : typed });
@@ -2254,7 +2276,10 @@ function renderTest(focus) {
     inp.classList.add(ok ? "right" : "wrong"); inp.readOnly = true;
     const others = all.filter(n => baseWord(n) !== baseWord(main));
     const first = ok ? (m ? m[2] : typed)[0] : "", isUp = first !== first.toLowerCase();
-    const caseNote = !ok ? "" : adj ? (isUp ? "Lưu ý: tính từ viết thường, không viết hoa." : "") : isUp ? "" : "Lưu ý: danh từ tiếng Đức luôn viết hoa chữ đầu.";
+    const caseNote = !ok ? "" : !noArt ? (isUp ? "" : "Lưu ý: danh từ tiếng Đức luôn viết hoa chữ đầu.")
+      : q.n.kind === "name" ? (isUp ? "" : "Lưu ý: tên nước, thành phố và ngôn ngữ luôn viết hoa chữ đầu.")
+      : main.de === "Sie" ? (isUp ? "" : "Lưu ý: Sie (lịch sự) luôn viết hoa.")
+      : (adj || q.n.kind === "verb") && isUp && main.de[0] === main.de[0].toLowerCase() ? `Lưu ý: ${adj ? "tính từ" : "động từ"} viết thường, không viết hoa.` : "";
     /* Chỉ hiện dạng còn lại khi câu đó đã hỏi xong, để không lộ đáp án câu sau */
     const showPartner = partner && !T.items.slice(T.i + 1).some(x => baseWord(x.n) === baseWord(partner));
     const notes = [
