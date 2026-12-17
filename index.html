@@ -1525,6 +1525,152 @@ const LESSONS = [
       { vi: "Tôi nghe nhạc và lướt mạng.", de: "Ich höre Musik und surfe im Internet." },
       { vi: "Bạn có thích chơi đàn ghi-ta không? → Không, tôi không thích.", de: "Nein, ich spiele nicht gern Gitarre." }
     ]
+  },
+  {
+    id: "akkusativ", icon: "🎯",
+    title: "Nominativ & Akkusativ",
+    vi: "Chủ ngữ, tân ngữ & nêu ý kiến với finden",
+    theory: `
+      <p><b>Nominativ</b> = chủ ngữ (Subjekt), và cả danh từ sau <i>sein</i>. · <b>Akkusativ</b> = tân ngữ (Objekt) sau các động từ như <i>haben, brauchen, kaufen, verkaufen, lieben, suchen, nehmen, finden</i>.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Câu</th><th>Phân tích</th></tr></thead>
+        <tbody>
+          <tr><td><b class="g-der">Der</b> Laptop ist sehr modern.</td><td><i>Der Laptop</i> = chủ ngữ → <b>Nominativ</b></td></tr>
+          <tr><td>Ich finde <b class="g-der">den</b> Laptop schön.</td><td><i>Ich</i> = chủ ngữ (Nominativ) · <i>finde</i> = động từ · <i>den Laptop</i> = tân ngữ → <b>Akkusativ</b></td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Chỉ giống đực đổi!</b> der → <b>den</b> · ein → <b>einen</b> · kein → <b>keinen</b>. Giống cái, giống trung và số nhiều giữ nguyên.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Nominativ → Akkusativ</th><th>bestimmter Artikel</th><th>unbestimmter Artikel</th><th>negativer Artikel</th></tr></thead>
+        <tbody>
+          <tr><td class="g-der"><b>maskulin (m)</b></td><td>der → <b class="g-der">den</b></td><td>ein → <b class="g-der">einen</b></td><td>kein → <b class="g-der">keinen</b></td></tr>
+          <tr><td class="g-die"><b>feminin (f)</b></td><td>die → die</td><td>eine → eine</td><td>keine → keine</td></tr>
+          <tr><td class="g-das"><b>neutral (n)</b></td><td>das → das</td><td>ein → ein</td><td>kein → kein</td></tr>
+          <tr><td class="g-pl"><b>Plural (Pl.)</b></td><td>die → die</td><td>—</td><td>keine → keine</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Hỏi và trả lời:</b> <i>Was braucht der Mann?</i> → <i>Er braucht <b>einen</b> Stift / <b>eine</b> Tasche / <b>ein</b> Buch.</i></p>
+      <p><b>Cẩn thận với sein:</b> sau <i>sein</i> vẫn là Nominativ: <i>Das ist <b>ein</b> Laptop.</i> (không phải <i>einen</i>). Nhưng: <i>Ich habe <b>einen</b> Laptop.</i></p>
+      <p><b>Nêu ý kiến (Meinung): S + finden + O (Akkusativ) + tính từ</b><br>
+         Hỏi: <i>Wie finden Sie / Wie findest du <b>den</b> Laptop?</i> = Ông/bà / bạn thấy cái laptop thế nào?<br>
+         Trả lời: <i>Ich finde <b>den</b> Laptop praktisch.</i> = Tôi thấy cái laptop tiện dụng. Tính từ <b>không đổi đuôi</b>.<br>
+         Chia <i>finden</i>: ich finde · du find<b>e</b>st · er/sie/es find<b>e</b>t · wir finden · ihr find<b>e</b>t · sie/Sie finden (gốc kết thúc bằng -d nên thêm e).</p>
+      <p><b>un-</b> tạo nghĩa ngược lại: modern ≠ <b>un</b>modern · bequem (thoải mái) ≠ <b>un</b>bequem · praktisch ≠ <b>un</b>praktisch.</p>`,
+    vocab: [
+      { de: "Nominativ", vi: "cách 1 (chủ ngữ)", g: "der", pl: "Nominative" },
+      { de: "Akkusativ", vi: "cách 4 (tân ngữ)", g: "der", pl: "Akkusative" },
+      { de: "Subjekt", vi: "chủ ngữ", g: "das", pl: "Subjekte" },
+      { de: "Objekt", vi: "tân ngữ", g: "das", pl: "Objekte" },
+      { de: "Meinung", vi: "ý kiến", g: "die", pl: "Meinungen" },
+      { de: "beschreiben", vi: "mô tả, miêu tả", g: "" },
+      { de: "finden", vi: "thấy (cho là); tìm thấy", g: "" },
+      { de: "verkaufen", vi: "bán", g: "" },
+      { de: "lieben", vi: "yêu", g: "" },
+      { de: "schön", vi: "đẹp", g: "" },
+      { de: "hübsch", vi: "xinh, xinh xắn", g: "" },
+      { de: "hässlich", vi: "xấu xí", g: "" },
+      { de: "originell", vi: "độc đáo", g: "" },
+      { de: "langweilig", vi: "nhàm chán", g: "" },
+      { de: "unmodern", vi: "lỗi thời, không hiện đại", g: "" },
+      { de: "unbequem", vi: "không thoải mái", g: "" }
+    ],
+    sentences: [
+      { vi: "Cái laptop rất hiện đại.", de: "Der Laptop ist sehr modern." },
+      { vi: "Tôi thấy cái laptop đẹp.", de: "Ich finde den Laptop schön." },
+      { vi: "Bạn thấy cái laptop thế nào?", de: "Wie findest du den Laptop?" },
+      { vi: "Ông/bà thấy cái túi thế nào?", de: "Wie finden Sie die Tasche?" },
+      { vi: "Tôi thấy cái túi tiện dụng.", de: "Ich finde die Tasche praktisch." },
+      { vi: "Tôi thấy cái ghế không thoải mái.", de: "Ich finde den Stuhl unbequem." },
+      { vi: "Cô ấy thấy quyển sách nhàm chán.", de: "Sie findet das Buch langweilig." },
+      { vi: "Chúng tôi thấy cái đèn xấu xí.", de: "Wir finden die Lampe hässlich." },
+      { vi: "Người đàn ông cần gì?", de: "Was braucht der Mann?" },
+      { vi: "Anh ấy cần một cây bút chì.", de: "Er braucht einen Bleistift." },
+      { vi: "Anh ấy cần một cái túi.", de: "Er braucht eine Tasche." },
+      { vi: "Tôi không có laptop.", de: "Ich habe keinen Laptop." },
+      { vi: "Tôi không cần kính.", de: "Ich brauche keine Brille." },
+      { vi: "Cô ấy bán chiếc xe ô tô.", de: "Sie verkauft das Auto." },
+      { vi: "Tôi mua cái bàn.", de: "Ich kaufe den Tisch." }
+    ]
+  },
+  {
+    id: "vokalwechsel", icon: "🔀",
+    title: "Verben mit Vokalwechsel",
+    vi: "Động từ đổi nguyên âm (e → i/ie, a → ä)",
+    theory: `
+      <p><b>Vokalwechsel</b> = đổi nguyên âm. Một số động từ đổi nguyên âm, nhưng <b>chỉ ở ngôi <i>du</i> và <i>er/sie/es/man</i></b>. Các ngôi ich, wir, ihr, sie/Sie chia bình thường.</p>
+      <p><b>Nhóm 1: e → i / ie</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th></th><th>essen<br><span class="muted">ăn</span></th><th>treffen<br><span class="muted">gặp</span></th><th>geben<br><span class="muted">đưa, cho</span></th><th>nehmen<br><span class="muted">lấy</span></th><th>sprechen<br><span class="muted">nói</span></th><th>lesen<br><span class="muted">đọc</span></th><th>sehen<br><span class="muted">nhìn, xem</span></th></tr></thead>
+        <tbody>
+          <tr><td><b>ich</b></td><td>esse</td><td>treffe</td><td>gebe</td><td>nehme</td><td>spreche</td><td>lese</td><td>sehe</td></tr>
+          <tr><td><b>du</b></td><td><b class="g-die">isst</b></td><td><b class="g-die">triffst</b></td><td><b class="g-die">gibst</b></td><td><b class="g-die">nimmst</b></td><td><b class="g-die">sprichst</b></td><td><b class="g-die">liest</b></td><td><b class="g-die">siehst</b></td></tr>
+          <tr><td><b>er/sie/es/man</b></td><td><b class="g-die">isst</b></td><td><b class="g-die">trifft</b></td><td><b class="g-die">gibt</b></td><td><b class="g-die">nimmt</b></td><td><b class="g-die">spricht</b></td><td><b class="g-die">liest</b></td><td><b class="g-die">sieht</b></td></tr>
+          <tr><td><b>wir</b></td><td>essen</td><td>treffen</td><td>geben</td><td>nehmen</td><td>sprechen</td><td>lesen</td><td>sehen</td></tr>
+          <tr><td><b>ihr</b></td><td>esst</td><td>trefft</td><td>gebt</td><td>nehmt</td><td>sprecht</td><td>lest</td><td>seht</td></tr>
+          <tr><td><b>sie/Sie</b></td><td>essen</td><td>treffen</td><td>geben</td><td>nehmen</td><td>sprechen</td><td>lesen</td><td>sehen</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Nhóm 2: a → ä</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th></th><th>schlafen<br><span class="muted">ngủ</span></th><th>fahren<br><span class="muted">đi xe, lái xe</span></th><th>backen<br><span class="muted">nướng bánh</span></th></tr></thead>
+        <tbody>
+          <tr><td><b>ich</b></td><td>schlafe</td><td>fahre</td><td>backe</td></tr>
+          <tr><td><b>du</b></td><td><b class="g-die">schläfst</b></td><td><b class="g-die">fährst</b></td><td><b class="g-die">bäckst</b></td></tr>
+          <tr><td><b>er/sie/es/man</b></td><td><b class="g-die">schläft</b></td><td><b class="g-die">fährt</b></td><td><b class="g-die">bäckt</b></td></tr>
+          <tr><td><b>wir</b></td><td>schlafen</td><td>fahren</td><td>backen</td></tr>
+          <tr><td><b>ihr</b></td><td>schlaft</td><td>fahrt</td><td>backt</td></tr>
+          <tr><td><b>sie/Sie</b></td><td>schlafen</td><td>fahren</td><td>backen</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Lưu ý:</b> gốc kết thúc bằng -s/-ss thì <i>du</i> chỉ thêm <b>-t</b>: du <b>liest</b>, du <b>isst</b> (giống hệt ngôi er). · <i>nehmen</i> đổi cả phụ âm: ni<b>mm</b>st, ni<b>mm</b>t. · <i>backen</i> ngày nay cũng hay nói <i>du backst, er backt</i>.</p>
+      <p><b>So sánh: động từ có quy tắc (không đổi nguyên âm)</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th></th><th>ich</th><th>du</th><th>er/sie/es/man</th><th>ihr</th><th>wir/sie/Sie</th></tr></thead>
+        <tbody>
+          <tr><td><b>singen</b></td><td>singe</td><td>singst</td><td>singt</td><td>singt</td><td>singen</td></tr>
+          <tr><td><b>fotografieren</b></td><td>fotografiere</td><td>fotografierst</td><td>fotografiert</td><td>fotografiert</td><td>fotografieren</td></tr>
+          <tr><td><b>schwimmen</b></td><td>schwimme</td><td>schwimmst</td><td>schwimmt</td><td>schwimmt</td><td>schwimmen</td></tr>
+          <tr><td><b>surfen</b></td><td>surfe</td><td>surfst</td><td>surft</td><td>surft</td><td>surfen</td></tr>
+          <tr><td><b>machen</b></td><td>mache</td><td>machst</td><td>macht</td><td>macht</td><td>machen</td></tr>
+          <tr><td><b>hören</b></td><td>höre</td><td>hörst</td><td>hört</td><td>hört</td><td>hören</td></tr>
+          <tr><td><b>malen</b></td><td>male</td><td>malst</td><td>malt</td><td>malt</td><td>malen</td></tr>
+          <tr><td><b>kochen</b></td><td>koche</td><td>kochst</td><td>kocht</td><td>kocht</td><td>kochen</td></tr>
+          <tr><td><b>spielen</b></td><td>spiele</td><td>spielst</td><td>spielt</td><td>spielt</td><td>spielen</td></tr>
+          <tr><td><b>spazieren gehen</b></td><td>gehe … spazieren</td><td>gehst … spazieren</td><td>geht … spazieren</td><td>geht … spazieren</td><td>gehen … spazieren</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>spazieren gehen:</b> chỉ chia <i>gehen</i>, còn <i>spazieren</i> đứng <b>cuối câu</b>: <i>Ich <b>gehe</b> am Samstag <b>spazieren</b>.</i></p>`,
+    vocab: [
+      { de: "Vokalwechsel", vi: "sự đổi nguyên âm", g: "der", pl: "Vokalwechsel" },
+      { de: "essen", vi: "ăn (du isst)", g: "" },
+      { de: "schlafen", vi: "ngủ (du schläfst)", g: "" },
+      { de: "treffen", vi: "gặp (du triffst)", g: "" },
+      { de: "geben", vi: "đưa, cho (du gibst)", g: "" },
+      { de: "lesen", vi: "đọc (du liest)", g: "" },
+      { de: "nehmen", vi: "lấy (ich nehme, du nimmst)", g: "" },
+      { de: "sehen", vi: "nhìn, xem (du siehst)", g: "" },
+      { de: "fahren", vi: "đi (bằng xe), lái xe (du fährst)", g: "" },
+      { de: "sprechen", vi: "nói (du sprichst)", g: "" },
+      { de: "backen", vi: "nướng bánh (du bäckst)", g: "" },
+      { de: "surfen", vi: "lướt (mạng, sóng)", g: "" },
+      { de: "hören", vi: "nghe", g: "" },
+      { de: "spielen", vi: "chơi", g: "" }
+    ],
+    sentences: [
+      { vi: "Chia: du + lesen", de: "du liest" },
+      { vi: "Chia: er + treffen", de: "er trifft" },
+      { vi: "Chia: du + essen", de: "du isst" },
+      { vi: "Chia: er + schlafen", de: "er schläft" },
+      { vi: "Chia: du + geben", de: "du gibst" },
+      { vi: "Chia: er + nehmen", de: "er nimmt" },
+      { vi: "Chia: du + sehen", de: "du siehst" },
+      { vi: "Chia: du + fahren", de: "du fährst" },
+      { vi: "Chia: er + sprechen", de: "er spricht" },
+      { vi: "Chia: er + backen", de: "er bäckt | er backt" },
+      { vi: "Chia: ihr + lesen", de: "ihr lest" },
+      { vi: "Chia: ihr + fahren", de: "ihr fahrt" },
+      { vi: "Anh ấy đọc một quyển sách.", de: "Er liest ein Buch." },
+      { vi: "Cô ấy ăn một quả táo.", de: "Sie isst einen Apfel." },
+      { vi: "Bạn có gặp bạn bè không?", de: "Triffst du Freunde?" },
+      { vi: "Đứa trẻ đang ngủ.", de: "Das Kind schläft." },
+      { vi: "Bạn có nhìn thấy con chó không?", de: "Siehst du den Hund?" },
+      { vi: "Tôi đi dạo vào thứ Bảy.", de: "Ich gehe am Samstag spazieren. | Am Samstag gehe ich spazieren." }
+    ]
   }
 ];
 
@@ -1883,6 +2029,29 @@ const DIALOGS = {
       ["B", "Gehen wir am Samstag ins Kino?", "Thứ Bảy mình đi xem phim nhé?"],
       ["A", "Ja, gern!", "Ừ, rất sẵn lòng!"]
     ]}
+  ],
+  akkusativ: [
+    { t: "Bạn thấy cái này thế nào?", tip: "Đổi đồ vật (den Stuhl, die Lampe, das Sofa) và tính từ (hübsch, originell, unmodern, langweilig …).", lines: [
+      ["A", "Wie findest du den Laptop?", "Bạn thấy cái laptop thế nào?"],
+      ["B", "Ich finde den Laptop sehr modern. Und du?", "Mình thấy cái laptop rất hiện đại. Còn bạn?"],
+      ["A", "Ich finde den Laptop praktisch, aber zu teuer.", "Mình thấy nó tiện dụng nhưng đắt quá."],
+      ["B", "Und wie findest du die Tasche?", "Thế bạn thấy cái túi thế nào?"],
+      ["A", "Die Tasche ist hübsch! Ich brauche eine Tasche.", "Cái túi xinh quá! Mình đang cần một cái túi."],
+      ["B", "Ich brauche keine Tasche. Ich kaufe den Stuhl.", "Mình không cần túi. Mình mua cái ghế."],
+      ["A", "Den Stuhl? Ich finde den Stuhl hässlich und unbequem!", "Cái ghế á? Mình thấy nó xấu xí và không thoải mái!"]
+    ]}
+  ],
+  vokalwechsel: [
+    { t: "Hỏi về một người bạn (du / er)", tip: "Đổi er → sie và thay hoạt động. Nhớ đổi nguyên âm ở du và er/sie.", lines: [
+      ["A", "Was machst du am Samstag?", "Thứ Bảy bạn làm gì?"],
+      ["B", "Ich treffe Peter. Triffst du auch Freunde?", "Mình gặp Peter. Bạn cũng gặp bạn bè chứ?"],
+      ["A", "Nein, ich lese ein Buch. Liest Peter gern?", "Không, mình đọc sách. Peter có thích đọc không?"],
+      ["B", "Nein, er liest nicht gern. Er fährt gern Rad.", "Không, anh ấy không thích đọc. Anh ấy thích đạp xe."],
+      ["A", "Fährst du auch gern Rad?", "Bạn cũng thích đạp xe à?"],
+      ["B", "Ja! Und am Sonntag schlafe ich lange.", "Ừ! Còn Chủ nhật thì mình ngủ nướng."],
+      ["A", "Schläft Peter auch lange?", "Peter cũng ngủ nướng à?"],
+      ["B", "Nein, er bäckt am Sonntag Pizza!", "Không, Chủ nhật anh ấy nướng pizza!"]
+    ]}
   ]
 };
 
@@ -2173,13 +2342,14 @@ const PICS = {
   "Meer": "🌊", "Regenschirm": "☂️", "Apfel": "🍎", "Karotte": "🥕", "Geschenk": "🎁", "Geburtstag": "🎂",
   "singen": "🎤", "lesen": "📖", "schwimmen": "🏊", "backen": "🧁", "Musik hören": "🎧", "spazieren gehen": "🚶", "malen": "🎨", "tanzen": "💃",
   "Fotos machen": "📸", "fotografieren": "📸", "Tennis spielen": "🎾", "Gitarre spielen": "🎸", "Fußball spielen": "⚽", "Schach spielen": "♟️",
-  "Ski fahren": "⛷️", "Rad fahren": "🚴", "einkaufen gehen": "🛍️", "ins Kino gehen": "🍿", "stricken": "🧶"
+  "Ski fahren": "⛷️", "Rad fahren": "🚴", "einkaufen gehen": "🛍️", "ins Kino gehen": "🍿", "stricken": "🧶",
+  "essen": "🍽️", "schlafen": "😴", "sprechen": "🗣️", "sehen": "👀", "lieben": "❤️"
 };
 /* Động từ trong bài kiểm tra: thêm động từ mới vào đây. Từ không có mạo từ và không nằm trong danh sách nào sẽ vào nhóm "từ khác" */
 const VERBS = new Set(["buchstabieren", "ankreuzen", "sprechen", "lauten", "kommen", "wohnen", "leben", "heißen", "kochen", "haben", "sein", "arbeiten", "machen", "konjugieren",
   "kosten", "suchen", "kaufen", "nehmen", "brauchen", "wollen", "chillen", "sitzen", "bekommen", "singen", "lesen", "Freunde treffen", "im Internet surfen", "Fotos machen", "fotografieren",
   "schwimmen", "backen", "Musik hören", "spazieren gehen", "malen", "Tennis spielen", "Gitarre spielen", "Fußball spielen", "Schach spielen", "Ski fahren", "Rad fahren", "einkaufen gehen",
-  "ins Kino gehen", "stricken", "tanzen"]);
+  "ins Kino gehen", "stricken", "tanzen", "beschreiben", "finden", "verkaufen", "lieben", "essen", "schlafen", "treffen", "geben", "sehen", "fahren", "surfen", "hören", "spielen"]);
 const COUNTRIES_WITH_ARTICLE = new Set(["Schweiz", "Niederlande", "Türkei", "USA", "Irak", "Iran"]);
 const OTHER_WORDS = new Set(["ein bisschen", "Welche?", "Wie viele?"]);
 /* Nghĩa gần giống từ khác nhưng không thay thế được (nein ≠ nicht, sein ≠ lauten) */
@@ -2188,9 +2358,10 @@ const NOT_SYNONYM = new Set(["nicht", "lauten"]);
 const COLORS = { rot: "#d62828", gelb: "#ffd60a", braun: "#7b4a21", lila: "#8e3fc4", grau: "#8d8d8d", blau: "#1d5fd1", orange: "#f77f00", schwarz: "#000", weiß: "#fff", rosa: "#ff9ecb", grün: "#2a9d3f" };
 /* Tính từ được đưa vào bài kiểm tra: thêm tính từ mới vào đây (từ phải có trong vocab của một chủ đề) */
 const ADJECTIVES = new Set([...Object.keys(COLORS), "gut", "schlecht", "leicht", "schwer", "klein", "groß", "lang", "kurz", "billig", "teuer", "günstig", "neu", "alt", "modern", "praktisch", "eckig", "rund",
-  "verheiratet", "ledig", "beruflich", "fröhlich", "extrem", "sportlich", "verschieden", "dunkel", "hell"]);
+  "verheiratet", "ledig", "beruflich", "fröhlich", "extrem", "sportlich", "verschieden", "dunkel", "hell",
+  "schön", "hübsch", "hässlich", "originell", "langweilig", "unmodern", "unbequem"]);
 const OPPOSITES = {};
-[["gut", "schlecht"], ["leicht", "schwer"], ["klein", "groß"], ["lang", "kurz"], ["billig", "teuer"], ["neu", "alt"], ["eckig", "rund"], ["hell", "dunkel"], ["verheiratet", "ledig"], ["schwarz", "weiß"]]
+[["gut", "schlecht"], ["leicht", "schwer"], ["klein", "groß"], ["lang", "kurz"], ["billig", "teuer"], ["neu", "alt"], ["eckig", "rund"], ["hell", "dunkel"], ["verheiratet", "ledig"], ["schwarz", "weiß"], ["schön", "hässlich"]]
   .forEach(([x, y]) => { OPPOSITES[x] = y; OPPOSITES[y] = x; });
 /* Nghề nghiệp tách thành 2 câu hỏi (nam / nữ), hai câu luôn đi liền nhau; job là khoá chung của một cặp */
 const jobPair = (v, m, f) => [{ de: m, g: "der", pl: v.pl, vi: v.vi, sex: "nam", job: m, kind: "job" }, { de: f, g: "die", vi: v.vi, sex: "nữ", job: m, kind: "job", ...(f === "Friseurin" && { alt: "Friseuse", note: "cũng có thể nói die Friseuse" }) }];
