@@ -2201,7 +2201,8 @@ const testWords = l => l.vocab.flatMap(v => {
   return [{ de: v.de, g: "", vi: v.vi, sex: "", kind, pron: kind === "other" && l.id === "verben", ...(v.de === "einhundert" && { alt: "hundert" }) }];
 });
 const testKey = s => norm(s).replace(/[-\s…/()]/g, "");
-const uniqueWords = list => [...new Map(list.map(n => [gLabel(n.g) + ":" + testKey(n.de), n])).values()];
+const wordKey = n => gLabel(n.g) + ":" + testKey(n.de);
+const uniqueWords = list => [...new Map(list.map(n => [wordKey(n), n])).values()];
 const ALL_WORDS = LESSONS.flatMap(testWords);
 const wordVi = n => n.vi + (n.sex ? ` – ${n.sex}` : "");
 const sexTag = n => n.sex ? ` <span class="sex ${gClass(n.g)}">${n.sex === "nam" ? "♂ nam" : "♀ nữ"}</span>` : "";
@@ -2221,7 +2222,39 @@ function accepted(q) {
 }
 
 const T = { mode: "mix", items: [], i: 0, score: 0, artMiss: 0, wrong: [], answered: false };
-function startTest() {
+/* Bài đang làm dở được lưu sau mỗi câu. Mỗi lựa chọn (chủ đề, loại từ, kiểu, số câu) giữ một bài riêng; bài lưu gần nhất nằm cuối */
+const testId = () => [$("#tLesson").value, $("#tKind").value, T.mode, $("#tCount").value].join("|");
+const savedTests = () => store.get("a1-tests", {});
+function dropTest() { const all = savedTests(); delete all[testId()]; store.set("a1-tests", all); }
+function saveTest(done) {
+  const all = savedTests(), id = testId(), pack = q => [wordKey(q.n), q.pic ? 1 : 0];
+  delete all[id];
+  all[id] = { i: done, artMiss: T.artMiss, items: T.items.map(pack), wrong: T.wrong.map(q => [...pack(q), q.typed]) };
+  store.set("a1-tests", all);
+}
+function loadTest() {
+  const s = savedTests()[testId()];
+  if (!s) return false;
+  const words = new Map(pickLessons($("#tLesson").value).flatMap(testWords).map(n => [wordKey(n), n]));
+  /* Từ đã bị sửa hoặc xoá khỏi bài học thì bỏ qua */
+  const unpack = list => list.filter(x => words.has(x[0])).map(([k, pic, typed]) => ({ n: words.get(k), pic: !!pic && hasPic(words.get(k)), typed }));
+  const items = unpack(s.items), wrong = unpack(s.wrong), i = unpack(s.items.slice(0, s.i)).length;
+  if (!items.length) { dropTest(); return false; }
+  Object.assign(T, { items, wrong, i, score: i - wrong.length, artMiss: Math.min(s.artMiss, wrong.length) });
+  return true;
+}
+/* Mở lại trang: chọn sẵn bài đang dừng gần nhất */
+function restoreTestChoice() {
+  const id = Object.keys(savedTests()).pop();
+  if (!id) return;
+  const [lesson, kind, mode, count] = id.split("|");
+  if (![...$("#tLesson").options].some(o => o.value === lesson)) return;
+  $("#tLesson").value = lesson; $("#tKind").value = kind; $("#tCount").value = count;
+  T.mode = mode; setSeg($("#tMode"), "mode", mode);
+}
+function startTest(fresh) {
+  if (fresh) dropTest();
+  else if (loadTest()) return T.i < T.items.length ? renderTestPause() : renderTest(false);
   const kind = $("#tKind").value, max = +$("#tCount").value || Infinity;
   let ns = uniqueWords(pickLessons($("#tLesson").value).flatMap(testWords));
   if (kind !== "all") ns = ns.filter(n => n.kind === kind || n.cat === kind || (kind === "noun" && n.kind === "job"));
@@ -2233,6 +2266,19 @@ function startTest() {
   runTest(picked.map(n => ({ n, pic: hasPic(n) && (T.mode === "pic" || (T.mode === "mix" && Math.random() < .6)) })));
 }
 function runTest(items) { Object.assign(T, { items, i: 0, score: 0, artMiss: 0, wrong: [] }); renderTest(false); }
+
+function renderTestPause() {
+  const box = $("#test"), n = T.items.length, at = s => box.querySelector(s);
+  box.innerHTML = `
+    <div class="progress"><span>Đã làm ${T.i} / ${n} câu</span><span>Đúng: ${T.score}</span></div><div class="bar"><i style="width:${T.i / n * 100}%"></i></div>
+    <div class="done"><h2>Bài kiểm tra đang tạm dừng</h2>
+    <p>Còn ${n - T.i} câu. Tiến độ đã được lưu trên trình duyệt này, bạn có thể đóng trang và quay lại làm tiếp bất cứ lúc nào.</p>
+    <div class="row" style="justify-content:center"><button class="btn primary t-resume">Làm tiếp câu ${T.i + 1}</button>${T.i ? `<button class="btn t-end">Kết thúc, xem kết quả</button><button class="btn t-restart">Làm lại từ đầu</button>` : ""}</div></div>`;
+  at(".t-resume").onclick = () => renderTest(true);
+  if (!T.i) return;
+  at(".t-end").onclick = () => { if (confirm(`Kết thúc bài ở đây? ${n - T.i} câu còn lại sẽ không làm tiếp được nữa.`)) renderTestResult(box, T.i); };
+  at(".t-restart").onclick = () => { if (confirm(`Làm lại từ đầu? Kết quả ${T.i} câu đã làm sẽ bị xoá.`)) startTest(true); };
+}
 
 function renderTest(focus) {
   const box = $("#test"), n = T.items.length, at = s => box.querySelector(s);
@@ -2247,7 +2293,7 @@ function renderTest(focus) {
     <input class="answer-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" aria-label="${noArt ? "Câu trả lời tiếng Đức" : "Từ tiếng Đức kèm mạo từ"}" placeholder="${adj ? "Gõ tính từ…" : q.n.kind === "verb" ? "Gõ động từ nguyên mẫu…" : noArt ? "Gõ tiếng Đức…" : "der / die / das + từ…"}">
     <div class="umlauts">${["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(c => `<button data-ch="${c}" aria-label="Chèn ${c}">${c}</button>`).join("")}</div>
     <p class="tip">Nhớ tắt bộ gõ tiếng Việt, nếu không “das” sẽ thành “dá”.</p>
-    <div class="row"><button class="btn primary t-check">Kiểm tra</button>${q.pic ? `<button class="btn t-hint">Gợi ý nghĩa</button>` : ""}<button class="btn t-skip">Xem đáp án</button></div>
+    <div class="row"><button class="btn primary t-check">Kiểm tra</button>${q.pic ? `<button class="btn t-hint">Gợi ý nghĩa</button>` : ""}<button class="btn t-skip">Xem đáp án</button><button class="btn t-pause">Dừng lại</button></div>
     <div class="t-fb" aria-live="polite"></div>`;
   const inp = at(".answer-input");
   box.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => {
@@ -2273,6 +2319,7 @@ function renderTest(focus) {
       T.wrong.push({ ...q, typed: giveUp ? "" : typed });
     }
     T.answered = true;
+    saveTest(T.i + 1);
     inp.classList.add(ok ? "right" : "wrong"); inp.readOnly = true;
     const others = all.filter(n => baseWord(n) !== baseWord(main));
     const first = ok ? (m ? m[2] : typed)[0] : "", isUp = first !== first.toLowerCase();
@@ -2291,12 +2338,13 @@ function renderTest(focus) {
     at(".t-fb").innerHTML = `<div class="feedback ${ok ? "right" : "wrong"}"><b>${esc(msg)}</b>
       <div style="margin-top:4px"><span class="de" lang="de">${wordHTML(main)}</span>${sayBtn(baseWord(main))} <span class="muted">= ${esc(wordVi(main))}${main.pl ? ` · Số nhiều: die ${esc(main.pl)}` : main.g === "pl" ? " · chỉ dùng số nhiều" : ""}</span></div>
       ${notes.map(t => `<div class="muted" style="margin-top:4px">${esc(t)}</div>`).join("")}</div>`;
-    at(".t-check").textContent = T.i + 1 < n ? "Câu tiếp →" : "Xem kết quả →"; at(".t-skip").hidden = true;
+    at(".t-check").textContent = T.i + 1 < n ? "Câu tiếp →" : "Xem kết quả →"; at(".t-skip").hidden = true; at(".t-pause").hidden = T.i + 1 >= n;
     if (at(".t-hint")) at(".t-hint").hidden = true;
     inp.focus();
   };
   at(".t-check").onclick = () => check(false);
   at(".t-skip").onclick = () => check(true);
+  at(".t-pause").onclick = () => { if (T.answered) T.i++; saveTest(T.i); renderTestPause(); };
   if (q.pic) at(".t-hint").onclick = () => { at(".t-mean").hidden = false; at(".t-hint").hidden = true; inp.focus(); };
   inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing && !e.repeat) { e.preventDefault(); check(false); } });
   if (focus) inp.focus();
@@ -2304,17 +2352,18 @@ function renderTest(focus) {
 
 function renderTestResult(box, n) {
   const w = T.wrong;
+  dropTest();
   box.innerHTML = `<div class="done"><div class="big">${T.score}/${n}</div>
     <p>${T.score === n ? "Ausgezeichnet! Bạn làm đúng tất cả." : T.score >= n * .7 ? "Sehr gut! Ôn lại vài từ sai là thuộc." : "Weiter so! Làm lại để nhớ chắc hơn."}${T.artMiss ? ` Có <b>${T.artMiss}</b> câu đúng từ nhưng sai hoặc thiếu mạo từ.` : ""}</p>
     <div class="row" style="justify-content:center">${w.length ? `<button class="btn primary t-retry">Làm lại ${w.length} câu sai</button>` : ""}<button class="btn ${w.length ? "" : "primary"} t-new">Bài kiểm tra mới</button></div>
     ${w.length ? `<div class="review tbl-wrap"><table><thead><tr><th>Đáp án</th><th>Bạn viết</th><th>Nghĩa</th></tr></thead><tbody>${w.map(q => `<tr><td><span class="de" lang="de">${wordHTML(q.n)}</span>${sayBtn(baseWord(q.n))}</td><td>${q.typed ? esc(q.typed) : "–"}</td><td>${q.pic ? picHTML(q.n) + " " : ""}${esc(wordVi(q.n))}</td></tr>`).join("")}</tbody></table></div>` : ""}</div>`;
   if (w.length) box.querySelector(".t-retry").onclick = () => runTest(shuffle(w.map(({ n, pic }) => ({ n, pic }))));
-  box.querySelector(".t-new").onclick = startTest;
+  box.querySelector(".t-new").onclick = () => startTest(true);
 }
 $("#tMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; T.mode = b.dataset.mode; setSeg($("#tMode"), "mode", T.mode); startTest(); };
-$("#tLesson").onchange = startTest;
-$("#tCount").onchange = startTest;
-$("#tKind").onchange = startTest;
+$("#tLesson").onchange = () => startTest();
+$("#tCount").onchange = () => startTest();
+$("#tKind").onchange = () => startTest();
 
 /* ---------- Flashcards ---------- */
 const F = { dir: "de", filter: "all", deck: [], i: 0, flipped: false };
@@ -2383,7 +2432,7 @@ $("#fShuffle").onclick = () => buildDeck(true);
 /* ---------- Boot ---------- */
 renderStats(); renderTopics(); renderDetail();
 fillSelect($("#pLesson")); fillSelect($("#tLesson")); fillSelect($("#fLesson"));
-startPractice(); startTest(); buildDeck(false);
+startPractice(); restoreTestChoice(); startTest(); buildDeck(false);
 show(location.hash.slice(1));
 </script>
 
