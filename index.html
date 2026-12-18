@@ -1553,6 +1553,9 @@ const LESSONS = [
          Hỏi: <i>Wie finden Sie / Wie findest du <b>den</b> Laptop?</i> = Ông/bà / bạn thấy cái laptop thế nào?<br>
          Trả lời: <i>Ich finde <b>den</b> Laptop praktisch.</i> = Tôi thấy cái laptop tiện dụng. Tính từ <b>không đổi đuôi</b>.<br>
          Chia <i>finden</i>: ich finde · du find<b>e</b>st · er/sie/es find<b>e</b>t · wir finden · ihr find<b>e</b>t · sie/Sie finden (gốc kết thúc bằng -d nên thêm e).</p>
+      <p><b>Hỏi có gì ở nhà:</b> <i>Hast du zu Hause <b>einen</b> / <b>eine</b> / <b>ein</b> …?</i> = Ở nhà bạn có … không?<br>
+         → <i>Ja, ich habe <b>einen</b> / <b>eine</b> / <b>ein</b> …</i> (hoặc số lượng: <i>zwei, drei … + số nhiều</i>)<br>
+         → <i>Nein, ich habe <b>keinen</b> / <b>keine</b> / <b>kein</b> …</i></p>
       <p><b>un-</b> tạo nghĩa ngược lại: modern ≠ <b>un</b>modern · bequem (thoải mái) ≠ <b>un</b>bequem · praktisch ≠ <b>un</b>praktisch.</p>`,
     vocab: [
       { de: "Nominativ", vi: "cách 1 (chủ ngữ)", g: "der", pl: "Nominative" },
@@ -1587,7 +1590,10 @@ const LESSONS = [
       { vi: "Tôi không có laptop.", de: "Ich habe keinen Laptop." },
       { vi: "Tôi không cần kính.", de: "Ich brauche keine Brille." },
       { vi: "Cô ấy bán chiếc xe ô tô.", de: "Sie verkauft das Auto." },
-      { vi: "Tôi mua cái bàn.", de: "Ich kaufe den Tisch." }
+      { vi: "Tôi mua cái bàn.", de: "Ich kaufe den Tisch." },
+      { vi: "Ở nhà bạn có máy tính không?", de: "Hast du zu Hause einen Computer?" },
+      { vi: "Có, tôi có hai cái máy tính.", de: "Ja, ich habe zwei Computer." },
+      { vi: "Không, tôi không có xe đạp.", de: "Nein, ich habe kein Fahrrad." }
     ]
   },
   {
@@ -1670,6 +1676,168 @@ const LESSONS = [
       { vi: "Đứa trẻ đang ngủ.", de: "Das Kind schläft." },
       { vi: "Bạn có nhìn thấy con chó không?", de: "Siehst du den Hund?" },
       { vi: "Tôi đi dạo vào thứ Bảy.", de: "Ich gehe am Samstag spazieren. | Am Samstag gehe ich spazieren." }
+    ]
+  },
+  {
+    id: "haeufigkeit", icon: "📆",
+    title: "Wie oft? – Häufigkeit",
+    vi: "Tần suất: immer, oft, manchmal, nie …",
+    theory: `
+      <p><b>Wie oft?</b> = Bao lâu một lần? / Có thường … không? · <i>Was machst du wie oft?</i> = Bạn làm gì, thường xuyên thế nào?</p>
+      <p><b>Trạng từ tần suất</b> (từ nhiều đến ít):</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>immer</th><th>fast immer</th><th>oft</th><th>manchmal</th><th>selten</th><th>fast nie</th><th>nie</th></tr></thead>
+        <tbody>
+          <tr><td>luôn luôn<br><span class="muted">100%</span></td><td>hầu như luôn</td><td>thường</td><td>thỉnh thoảng</td><td>hiếm khi</td><td>hầu như không bao giờ</td><td>không bao giờ<br><span class="muted">0%</span></td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Nói chính xác:</b> số + <b>mal</b> (lần) + khoảng thời gian</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Tiếng Đức</th><th>Nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td>einmal <b>am</b> Tag</td><td>một lần một ngày</td></tr>
+          <tr><td>zweimal <b>pro</b> Woche</td><td>hai lần một tuần</td></tr>
+          <tr><td>dreimal <b>im</b> Monat</td><td>ba lần một tháng</td></tr>
+          <tr><td>viermal <b>im</b> Jahr</td><td>bốn lần một năm</td></tr>
+          <tr><td><b>alle</b> zwei Wochen</td><td>hai tuần một lần</td></tr>
+          <tr><td><b>jeden</b> Tag</td><td>mỗi ngày, hằng ngày</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Cấu trúc câu</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Loại câu</th><th>Cấu trúc</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><b>Câu kể</b> (Aussage)</td><td>S + V + ADV + …</td><td>Ich fahre <b>nie</b> Ski.</td></tr>
+          <tr><td><b>Câu hỏi W</b> (W-Frage)</td><td><b>Wie oft</b> + V + S + …?</td><td><b>Wie oft</b> gehst du ins Kino?</td></tr>
+          <tr><td><b>Câu hỏi Ja/Nein</b></td><td>V + S + ADV + …?</td><td>Gehst du <b>oft</b> ins Kino?</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Trả lời câu hỏi Ja/Nein:</b><br>
+         → <i>Ja, ich gehe (sehr) oft ins Kino.</i><br>
+         → <i>Nein, ich gehe <b>nie</b> / <b>nicht so oft</b> ins Kino.</i> · <i>Nein, ich habe keine Zeit und gehe nicht so oft ins Kino.</i></p>
+      <p><b>Mẹo:</b> trạng từ cũng có thể đứng đầu câu, khi đó động từ vẫn ở <b>vị trí 2</b>: <i><b>Manchmal</b> gehe ich ins Kino.</i> · <i><b>Jeden Tag</b> lerne ich Deutsch.</i></p>
+      <p><b>Đi đâu với gehen:</b> <b>ins</b> (= in das) Kino / Museum / Theater / Restaurant · <b>in die</b> Disko · <b>in den</b> Zoo.</p>`,
+    vocab: [
+      { de: "Wie oft?", vi: "bao lâu một lần? thường xuyên thế nào?", g: "" },
+      { de: "Häufigkeit", vi: "tần suất", g: "die", pl: "Häufigkeiten" },
+      { de: "immer", vi: "luôn luôn", g: "" },
+      { de: "fast immer", vi: "hầu như luôn luôn", g: "" },
+      { de: "oft", vi: "thường, hay", g: "" },
+      { de: "manchmal", vi: "thỉnh thoảng", g: "" },
+      { de: "selten", vi: "hiếm khi", g: "" },
+      { de: "fast nie", vi: "hầu như không bao giờ", g: "" },
+      { de: "nie", vi: "không bao giờ", g: "" },
+      { de: "nicht so oft", vi: "không thường lắm", g: "" },
+      { de: "einmal am Tag", vi: "một lần một ngày", g: "" },
+      { de: "zweimal pro Woche", vi: "hai lần một tuần", g: "" },
+      { de: "dreimal im Monat", vi: "ba lần một tháng", g: "" },
+      { de: "viermal im Jahr", vi: "bốn lần một năm", g: "" },
+      { de: "alle zwei Wochen", vi: "hai tuần một lần", g: "" },
+      { de: "jeden Tag", vi: "mỗi ngày, hằng ngày", g: "" },
+      { de: "Tag", vi: "ngày", g: "der", pl: "Tage" },
+      { de: "Woche", vi: "tuần", g: "die", pl: "Wochen" },
+      { de: "Monat", vi: "tháng", g: "der", pl: "Monate" },
+      { de: "Wochenende", vi: "cuối tuần", g: "das", pl: "Wochenenden" },
+      { de: "zu Hause", vi: "ở nhà", g: "" },
+      { de: "besuchen", vi: "thăm, đến thăm", g: "" },
+      { de: "lernen", vi: "học", g: "" },
+      { de: "Deutsch lernen", vi: "học tiếng Đức", g: "" },
+      { de: "in die Disko gehen", vi: "đi vũ trường", g: "" },
+      { de: "ins Museum gehen", vi: "đi bảo tàng", g: "" },
+      { de: "ins Theater gehen", vi: "đi xem kịch", g: "" },
+      { de: "ins Restaurant gehen", vi: "đi nhà hàng", g: "" },
+      { de: "in den Zoo gehen", vi: "đi sở thú", g: "" },
+      { de: "Karten spielen", vi: "chơi bài", g: "" },
+      { de: "Zeitung lesen", vi: "đọc báo (du liest)", g: "" },
+      { de: "Hausaufgaben machen", vi: "làm bài tập về nhà", g: "" },
+      { de: "Museum", vi: "bảo tàng", g: "das", pl: "Museen" },
+      { de: "Theater", vi: "nhà hát", g: "das", pl: "Theater" },
+      { de: "Restaurant", vi: "nhà hàng", g: "das", pl: "Restaurants" },
+      { de: "Zoo", vi: "sở thú", g: "der", pl: "Zoos" },
+      { de: "Disko", vi: "vũ trường", g: "die", pl: "Diskos" },
+      { de: "Hausaufgabe", vi: "bài tập về nhà", g: "die", pl: "Hausaufgaben" }
+    ],
+    sentences: [
+      { vi: "Tôi không bao giờ trượt tuyết.", de: "Ich fahre nie Ski." },
+      { vi: "Tôi hầu như không bao giờ đi vũ trường.", de: "Ich gehe fast nie in die Disko." },
+      { vi: "Bạn có hay đi xem phim không?", de: "Gehst du oft ins Kino?" },
+      { vi: "Có, tôi rất hay đi xem phim.", de: "Ja, ich gehe sehr oft ins Kino." },
+      { vi: "Không, tôi không hay đi xem phim lắm.", de: "Nein, ich gehe nicht so oft ins Kino." },
+      { vi: "Bạn đi xem phim bao lâu một lần?", de: "Wie oft gehst du ins Kino?" },
+      { vi: "Bạn học tiếng Đức bao lâu một lần?", de: "Wie oft lernst du Deutsch?" },
+      { vi: "Tôi học tiếng Đức mỗi ngày.", de: "Ich lerne jeden Tag Deutsch. | Jeden Tag lerne ich Deutsch." },
+      { vi: "Bạn đạp xe bao lâu một lần?", de: "Wie oft fährst du Fahrrad? | Wie oft fährst du Rad?" },
+      { vi: "Tôi đạp xe hai lần một tuần.", de: "Ich fahre zweimal pro Woche Fahrrad. | Ich fahre zweimal pro Woche Rad." },
+      { vi: "Bạn gặp bạn bè bao lâu một lần?", de: "Wie oft triffst du Freunde?" },
+      { vi: "Tôi gặp bạn bè hai tuần một lần.", de: "Ich treffe alle zwei Wochen Freunde." },
+      { vi: "Bạn có đọc báo mỗi ngày một lần không?", de: "Liest du einmal am Tag Zeitung?" },
+      { vi: "Tôi đi bảo tàng bốn lần một năm.", de: "Ich gehe viermal im Jahr ins Museum." },
+      { vi: "Bạn có đi xem kịch ba lần một tháng không?", de: "Gehst du dreimal im Monat ins Theater?" },
+      { vi: "Bạn có luôn nấu ăn cho gia đình không?", de: "Kochst du immer für deine Familie?" },
+      { vi: "Bạn có chỉ thỉnh thoảng chơi cờ vua không?", de: "Spielst du manchmal Schach?" },
+      { vi: "Cuối tuần tôi không bao giờ đi sở thú.", de: "Am Wochenende gehe ich nie in den Zoo. | Ich gehe am Wochenende nie in den Zoo." },
+      { vi: "Bạn có làm bài tập về nhà mỗi ngày không?", de: "Machst du jeden Tag Hausaufgaben?" },
+      { vi: "Thỉnh thoảng tôi đi nhà hàng.", de: "Manchmal gehe ich ins Restaurant. | Ich gehe manchmal ins Restaurant." },
+      { vi: "Tôi hiếm khi nghe nhạc.", de: "Ich höre selten Musik." },
+      { vi: "Cuối tuần tôi thăm gia đình.", de: "Am Wochenende besuche ich meine Familie. | Ich besuche am Wochenende meine Familie." }
+    ]
+  },
+  {
+    id: "koennen", icon: "💪",
+    title: "Modalverb können",
+    vi: "Động từ khuyết thiếu können (có thể, biết)",
+    theory: `
+      <p><b>können</b> = có thể, biết (làm gì). Đây là một <b>Modalverb</b> (động từ khuyết thiếu).</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th></th><th>können</th></tr></thead>
+        <tbody>
+          <tr><td><b>ich</b></td><td><b class="g-die">kann</b></td></tr>
+          <tr><td><b>du</b></td><td><b class="g-die">kannst</b></td></tr>
+          <tr><td><b>er/sie/es/man</b></td><td><b class="g-die">kann</b></td></tr>
+          <tr><td><b>wir</b></td><td>können</td></tr>
+          <tr><td><b>ihr</b></td><td>könnt</td></tr>
+          <tr><td><b>sie/Sie</b></td><td>können</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Lưu ý:</b> với Modalverb, ngôi <b>ich</b> và <b>er/sie/es</b> chia <b>giống nhau</b> và <b>không có đuôi -t</b>: ich kann, er kann (<s>er kannt</s>). Số ít đổi nguyên âm ö → a.</p>
+      <p><b>Trong câu có Modalverb, động từ chính luôn nằm cuối câu ở dạng nguyên mẫu (Infinitiv)</b> – gọi là <i>am Ende</i>.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Loại câu</th><th>Vị trí 1</th><th>Vị trí 2</th><th>…</th><th>Cuối câu (Infinitiv)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Câu kể</b> (Aussage)</td><td>Sie</td><td><b class="g-die">können</b></td><td>toll Ski</td><td><b class="g-der">fahren</b>.</td></tr>
+          <tr><td><b>Câu hỏi W</b></td><td>Was</td><td><b class="g-die">können</b></td><td>Sie gut</td><td><b class="g-der">machen</b>?</td></tr>
+          <tr><td><b>Câu hỏi Ja/Nein</b></td><td><b class="g-die">Können</b></td><td>Sie</td><td>toll Ski</td><td><b class="g-der">fahren</b>?</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Phủ định:</b> <i>Ich kann <b>nicht</b> Ski fahren.</i> = Tôi không biết trượt tuyết. · So sánh: <i>Ich fahre <b>nicht gern</b> Ski.</i> = Tôi không thích trượt tuyết.</p>
+      <p><b>Nói về sở thích (Hobbys):</b><br>
+         <i>Was sind deine Hobbys?</i> → <i>Meine Hobbys sind … und …</i> / <i>Mein Hobby ist …</i><br>
+         <i>Was machst du in der Freizeit?</i> → <i>Ich … gern. Das macht Spaß.</i> / <i>Ich liebe …</i><br>
+         <i>Fährst du gern Ski/Rad?</i> → <i>Nein, ich kann nicht Ski fahren.</i> / <i>Nein, ich fahre nicht gern Ski.</i><br>
+         <i>Liest du gern …? / Triffst du gern …?</i> → <i>Ich lese gern und treffe Freunde.</i></p>`,
+    vocab: [
+      { de: "Modalverb", vi: "động từ khuyết thiếu", g: "das", pl: "Modalverben" },
+      { de: "können", vi: "có thể, biết (làm gì) (ich kann, du kannst)", g: "" },
+      { de: "Infinitiv", vi: "động từ nguyên mẫu", g: "der", pl: "Infinitive" },
+      { de: "am Ende", vi: "ở cuối", g: "" },
+      { de: "toll", vi: "tuyệt, giỏi", g: "" },
+      { de: "Spaß", vi: "niềm vui, sự vui vẻ", g: "der" },
+      { de: "Das macht Spaß.", vi: "Cái đó vui.", g: "" }
+    ],
+    sentences: [
+      { vi: "Chia: ich + können", de: "ich kann" },
+      { vi: "Chia: du + können", de: "du kannst" },
+      { vi: "Chia: er + können", de: "er kann" },
+      { vi: "Chia: ihr + können", de: "ihr könnt" },
+      { vi: "Chia: wir + können", de: "wir können" },
+      { vi: "Ông/bà trượt tuyết giỏi.", de: "Sie können toll Ski fahren." },
+      { vi: "Ông/bà có trượt tuyết giỏi không?", de: "Können Sie toll Ski fahren?" },
+      { vi: "Ông/bà làm giỏi việc gì?", de: "Was können Sie gut machen?" },
+      { vi: "Bạn có biết bơi không?", de: "Kannst du schwimmen?" },
+      { vi: "Tôi không biết trượt tuyết.", de: "Ich kann nicht Ski fahren." },
+      { vi: "Anh ấy chơi ghi-ta giỏi.", de: "Er kann gut Gitarre spielen." },
+      { vi: "Chúng tôi biết nói tiếng Đức.", de: "Wir können Deutsch sprechen." },
+      { vi: "Sở thích của bạn là gì?", de: "Was sind deine Hobbys?" },
+      { vi: "Sở thích của tôi là đọc sách và nấu ăn.", de: "Meine Hobbys sind Lesen und Kochen." },
+      { vi: "Tôi thích bơi. Cái đó vui lắm.", de: "Ich schwimme gern. Das macht Spaß." },
+      { vi: "Bạn có thích đạp xe không?", de: "Fährst du gern Rad?" },
+      { vi: "Không, tôi không thích trượt tuyết.", de: "Nein, ich fahre nicht gern Ski." },
+      { vi: "Tôi thích đọc sách và gặp bạn bè.", de: "Ich lese gern und treffe Freunde." }
     ]
   }
 ];
@@ -2052,6 +2220,36 @@ const DIALOGS = {
       ["A", "Schläft Peter auch lange?", "Peter cũng ngủ nướng à?"],
       ["B", "Nein, er bäckt am Sonntag Pizza!", "Không, Chủ nhật anh ấy nướng pizza!"]
     ]}
+  ],
+  haeufigkeit: [
+    { t: "Phỏng vấn trong lớp: Wie oft …?", tip: "Hỏi về Kino, Deutsch lernen, Musik hören, Fahrrad fahren, Freunde treffen … và trả lời bằng immer / oft / manchmal / nie hoặc einmal am Tag …", lines: [
+      ["A", "Wie oft gehst du ins Kino?", "Bạn đi xem phim bao lâu một lần?"],
+      ["B", "Ich gehe nicht so oft ins Kino. Vielleicht einmal im Monat. Und du?", "Mình không hay đi lắm. Có lẽ một lần một tháng. Còn bạn?"],
+      ["A", "Ich gehe oft ins Kino, zweimal pro Woche!", "Mình hay đi lắm, hai lần một tuần!"],
+      ["B", "Wie oft lernst du Deutsch?", "Bạn học tiếng Đức bao lâu một lần?"],
+      ["A", "Jeden Tag. Und ich mache jeden Tag Hausaufgaben.", "Mỗi ngày. Và ngày nào mình cũng làm bài tập về nhà."],
+      ["B", "Gehst du am Wochenende in die Disko?", "Cuối tuần bạn có đi vũ trường không?"],
+      ["A", "Nein, ich gehe fast nie in die Disko. Ich besuche am Wochenende meine Familie.", "Không, mình hầu như không bao giờ đi. Cuối tuần mình về thăm gia đình."]
+    ]},
+    { t: "Thu thập câu trả lời „Ja“", tip: "Đi quanh lớp, hỏi câu Ja/Nein (Gehst du oft ins Restaurant? Spielst du manchmal Schach? …) và tìm người trả lời Ja.", lines: [
+      ["A", "Gehst du oft ins Restaurant?", "Bạn có hay đi nhà hàng không?"],
+      ["B", "Nein, ich habe keine Zeit und gehe nicht so oft ins Restaurant.", "Không, mình không có thời gian nên không hay đi nhà hàng."],
+      ["A", "Spielst du manchmal Schach?", "Thỉnh thoảng bạn có chơi cờ vua không?"],
+      ["B", "Ja, ich spiele manchmal Schach.", "Có, thỉnh thoảng mình chơi cờ vua."],
+      ["A", "Super! Unterschreib bitte hier.", "Tuyệt! Ký tên vào đây nhé."]
+    ]}
+  ],
+  koennen: [
+    { t: "Was sind deine Hobbys?", tip: "Thay bằng sở thích thật của bạn. Dùng gern / nicht gern / kann (nicht) … và Das macht Spaß.", lines: [
+      ["A", "Was sind deine Hobbys?", "Sở thích của bạn là gì?"],
+      ["B", "Meine Hobbys sind Lesen und Schwimmen. Das macht Spaß!", "Sở thích của mình là đọc sách và bơi. Vui lắm!"],
+      ["A", "Fährst du gern Ski?", "Bạn có thích trượt tuyết không?"],
+      ["B", "Nein, ich kann nicht Ski fahren. Kannst du Ski fahren?", "Không, mình không biết trượt tuyết. Bạn biết trượt tuyết không?"],
+      ["A", "Ja, ich kann toll Ski fahren! Und ich liebe Musik.", "Có, mình trượt tuyết giỏi lắm! Và mình rất thích âm nhạc."],
+      ["B", "Kannst du Gitarre spielen?", "Bạn có biết chơi ghi-ta không?"],
+      ["A", "Ja, ein bisschen. Was kannst du gut machen?", "Có, một chút. Còn bạn làm giỏi việc gì?"],
+      ["B", "Ich kann gut kochen. Ich koche jeden Tag!", "Mình nấu ăn giỏi. Ngày nào mình cũng nấu!"]
+    ]}
   ]
 };
 
@@ -2343,13 +2541,18 @@ const PICS = {
   "singen": "🎤", "lesen": "📖", "schwimmen": "🏊", "backen": "🧁", "Musik hören": "🎧", "spazieren gehen": "🚶", "malen": "🎨", "tanzen": "💃",
   "Fotos machen": "📸", "fotografieren": "📸", "Tennis spielen": "🎾", "Gitarre spielen": "🎸", "Fußball spielen": "⚽", "Schach spielen": "♟️",
   "Ski fahren": "⛷️", "Rad fahren": "🚴", "einkaufen gehen": "🛍️", "ins Kino gehen": "🍿", "stricken": "🧶",
-  "essen": "🍽️", "schlafen": "😴", "sprechen": "🗣️", "sehen": "👀", "lieben": "❤️"
+  "essen": "🍽️", "schlafen": "😴", "sprechen": "🗣️", "sehen": "👀", "lieben": "❤️",
+  "besuchen": "🏡", "lernen": "📚", "Deutsch lernen": "🇩🇪", "in die Disko gehen": "🪩", "ins Museum gehen": "🏛️", "ins Theater gehen": "🎭",
+  "ins Restaurant gehen": "🍽️", "in den Zoo gehen": "🦁", "Karten spielen": "🃏", "Zeitung lesen": "📰", "Hausaufgaben machen": "📝",
+  "Museum": "🏛️", "Theater": "🎭", "Restaurant": "🍽️", "Zoo": "🦁", "Disko": "🪩", "Hausaufgabe": "📝", "Woche": "🗓️", "Monat": "🗓️", "Tag": "☀️"
 };
 /* Động từ trong bài kiểm tra: thêm động từ mới vào đây. Từ không có mạo từ và không nằm trong danh sách nào sẽ vào nhóm "từ khác" */
 const VERBS = new Set(["buchstabieren", "ankreuzen", "sprechen", "lauten", "kommen", "wohnen", "leben", "heißen", "kochen", "haben", "sein", "arbeiten", "machen", "konjugieren",
   "kosten", "suchen", "kaufen", "nehmen", "brauchen", "wollen", "chillen", "sitzen", "bekommen", "singen", "lesen", "Freunde treffen", "im Internet surfen", "Fotos machen", "fotografieren",
   "schwimmen", "backen", "Musik hören", "spazieren gehen", "malen", "Tennis spielen", "Gitarre spielen", "Fußball spielen", "Schach spielen", "Ski fahren", "Rad fahren", "einkaufen gehen",
-  "ins Kino gehen", "stricken", "tanzen", "beschreiben", "finden", "verkaufen", "lieben", "essen", "schlafen", "treffen", "geben", "sehen", "fahren", "surfen", "hören", "spielen"]);
+  "ins Kino gehen", "stricken", "tanzen", "beschreiben", "finden", "verkaufen", "lieben", "essen", "schlafen", "treffen", "geben", "sehen", "fahren", "surfen", "hören", "spielen",
+  "besuchen", "lernen", "Deutsch lernen", "in die Disko gehen", "ins Museum gehen", "ins Theater gehen", "ins Restaurant gehen", "in den Zoo gehen",
+  "Karten spielen", "Zeitung lesen", "Hausaufgaben machen", "können"]);
 const COUNTRIES_WITH_ARTICLE = new Set(["Schweiz", "Niederlande", "Türkei", "USA", "Irak", "Iran"]);
 const OTHER_WORDS = new Set(["ein bisschen", "Welche?", "Wie viele?"]);
 /* Nghĩa gần giống từ khác nhưng không thay thế được (nein ≠ nicht, sein ≠ lauten) */
@@ -2359,7 +2562,7 @@ const COLORS = { rot: "#d62828", gelb: "#ffd60a", braun: "#7b4a21", lila: "#8e3f
 /* Tính từ được đưa vào bài kiểm tra: thêm tính từ mới vào đây (từ phải có trong vocab của một chủ đề) */
 const ADJECTIVES = new Set([...Object.keys(COLORS), "gut", "schlecht", "leicht", "schwer", "klein", "groß", "lang", "kurz", "billig", "teuer", "günstig", "neu", "alt", "modern", "praktisch", "eckig", "rund",
   "verheiratet", "ledig", "beruflich", "fröhlich", "extrem", "sportlich", "verschieden", "dunkel", "hell",
-  "schön", "hübsch", "hässlich", "originell", "langweilig", "unmodern", "unbequem"]);
+  "schön", "hübsch", "hässlich", "originell", "langweilig", "unmodern", "unbequem", "toll"]);
 const OPPOSITES = {};
 [["gut", "schlecht"], ["leicht", "schwer"], ["klein", "groß"], ["lang", "kurz"], ["billig", "teuer"], ["neu", "alt"], ["eckig", "rund"], ["hell", "dunkel"], ["verheiratet", "ledig"], ["schwarz", "weiß"], ["schön", "hässlich"]]
   .forEach(([x, y]) => { OPPOSITES[x] = y; OPPOSITES[y] = x; });
