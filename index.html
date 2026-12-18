@@ -188,12 +188,19 @@ select { font: inherit; padding: 11px 14px; border-radius: 10px; border: 1px sol
 /* Summary cards */
 .qa h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 14px } .qa h2 .muted { font-weight: 500 }
 .qa .vi { color: var(--muted); font-size: .95rem } .qa p.vi { margin: 14px 0 0 }
-.qa-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 10px 28px; padding: 16px 0; border-top: 1px solid var(--line) }
-.qa-p { display: inline-block; margin-left: 8px; font-size: .76rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 1px 10px; white-space: nowrap }
-.qa-a { display: grid; gap: 10px; align-content: start; padding-left: 14px; border-left: 3px solid var(--accent-soft) }
-.qa-hide .qa-a:not(.shown) { cursor: pointer } .qa-hide .qa-a:not(.shown) > div { filter: blur(7px); user-select: none } .qa-hide .qa-a:not(.shown) .speak { visibility: hidden }
-.qa-q + .qa-q { margin-top: 4px }
-.kurz .konj :is(th, td):is(:nth-child(4), :nth-child(5), :nth-child(6)), .kurz .konj .lang { display: none }
+.qa-row { padding: 14px 0; border-top: 1px solid var(--line) }
+.qa-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; cursor: pointer }
+.qa-open { flex: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--accent); cursor: pointer; display: grid; place-items: center }
+.chev { width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s }
+.qa-row.open .chev, details[open] > summary .chev { transform: translateY(2px) rotate(225deg) }
+.qa-a { display: none; gap: 10px; margin-top: 12px; padding-left: 14px; border-left: 3px solid var(--accent-soft) } .qa-row.open .qa-a { display: grid }
+.qa-sw { display: inline-flex; margin-left: 8px; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; vertical-align: middle }
+.qa-sw button { border: 0; background: none; color: var(--muted); font: inherit; font-size: .8rem; font-weight: 600; padding: 4px 11px; cursor: pointer } .qa-sw button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft) }
+details.qa { padding-top: 0; padding-bottom: 0 }
+details.qa > summary { display: flex; align-items: center; gap: 12px; padding: 18px 0; cursor: pointer; list-style: none } details.qa > summary::-webkit-details-marker { display: none }
+details.qa > summary h2 { margin: 0; flex: 1 } details.qa > summary .n { color: var(--muted); font-size: .9rem; white-space: nowrap } details.qa > summary .chev { flex: none; margin: 0 8px; color: var(--accent) }
+details.qa[open] { padding-bottom: 18px }
+.kurz .konj :is(th, td):is(:nth-child(4), :nth-child(5)), .kurz .konj .lang { display: none }
 .konj td:not(:first-child) { white-space: nowrap } .konj th { letter-spacing: .04em; text-transform: none; font-size: .85rem } .konj td:first-child, .konj th:first-child { position: sticky; left: 0; background: var(--sheet); min-width: 150px }
 @media (max-width: 600px) { .kurz .konj { min-width: 0 } .kurz .konj :is(th, td) { padding-left: 4px; padding-right: 4px; white-space: normal } .kurz .konj :is(th, td):first-child { min-width: 96px } .kurz .konj td:not(:first-child) { font-size: .92rem } }
 /* Flashcards */
@@ -353,16 +360,15 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
         <div class="page-head">
           <span class="eyebrow" lang="de">Fragen & Antworten</span>
           <h1>Hỏi & đáp</h1>
-          <p>Các câu hỏi đã học trong lớp kèm câu trả lời mẫu, chia theo du (thân mật) và Sie (lịch sự). Che câu trả lời, tự nói trước rồi bấm vào để xem.</p>
+          <p>Các câu hỏi đã học trong lớp kèm câu trả lời mẫu, hỏi bằng Sie (lịch sự) hoặc du (thân mật). Bấm vào chủ đề để mở, bấm vào câu hỏi để xem câu trả lời.</p>
         </div>
         <div class="controls">
           <input class="search" id="qSearch" type="search" placeholder="Tìm câu hỏi…" aria-label="Tìm câu hỏi">
-          <div class="seg" id="qPerson" role="group" aria-label="Lọc theo ngôi">
-            <button data-p="" aria-pressed="true">Tất cả</button>
-            <button data-p="du">du</button>
-            <button data-p="Sie">Sie</button>
+          <div class="seg" id="qPerson" role="group" aria-label="Hỏi bằng Sie hay du">
+            <button data-p="Sie" aria-pressed="true">Hỏi Sie</button>
+            <button data-p="du">Hỏi du</button>
           </div>
-          <button class="btn" id="qHide">Che câu trả lời</button>
+          <button class="btn" id="qAll">Mở tất cả</button>
         </div>
         <div id="fragen"></div>
       </section>
@@ -372,7 +378,7 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
         <div class="page-head">
           <span class="eyebrow" lang="de">ich, du, er, sie, es …</span>
           <h1>Chia theo ngôi</h1>
-          <p>Tất cả động từ đã học, chia theo từng ngôi. Dạng đặc biệt cần nhớ được tô màu. Gõ dạng nào cũng tìm được, ví dụ “liest” ra lesen.</p>
+          <p>Tất cả động từ đã học, chia theo từng ngôi. Bấm vào nhóm để mở. Dạng đặc biệt cần nhớ được tô màu. Gõ dạng nào cũng tìm được, ví dụ “liest” ra lesen.</p>
         </div>
         <div class="controls">
           <input class="search" id="kSearch" type="search" placeholder="Tìm động từ…" aria-label="Tìm động từ">
@@ -380,24 +386,17 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
             <button data-full="" aria-pressed="true">ich · du · Sie</button>
             <button data-full="1">Đủ các ngôi</button>
           </div>
-          <div class="seg" id="kGroup" role="group" aria-label="Lọc theo nhóm">
-            <button data-k="" aria-pressed="true">Tất cả</button>
-            <button data-k="sonder">Bất quy tắc</button>
-            <button data-k="modal">Modalverb</button>
-            <button data-k="vokal">Đổi nguyên âm</button>
-            <button data-k="regel">Có quy tắc</button>
-          </div>
         </div>
-        <div class="panel qa"><h2>Quy tắc chung</h2>
+        <details class="panel qa"><summary><h2>Quy tắc chung</h2><span class="chev" aria-hidden="true"></span></summary>
           <div class="tbl-wrap"><table class="konj">
-            <thead><tr><th></th><th>ich</th><th>du</th><th>er/sie/es</th><th>wir</th><th>ihr</th><th><span class="lang">sie/</span>Sie</th></tr></thead>
+            <thead><tr><th></th><th>ich</th><th>du</th><th>er/sie/es</th><th>ihr</th><th><span class="lang">wir/sie/</span>Sie</th></tr></thead>
             <tbody>
-              <tr><td><b>Đuôi động từ</b></td><td>-e</td><td>-st</td><td>-t</td><td>-en</td><td>-t</td><td>-en</td></tr>
-              <tr><td><b>Gốc kết thúc -t, -d</b><div class="muted">arbeiten, finden</div></td><td>-e</td><td>-<b class="g-die">e</b>st</td><td>-<b class="g-die">e</b>t</td><td>-en</td><td>-<b class="g-die">e</b>t</td><td>-en</td></tr>
-              <tr><td><b>Gốc kết thúc -s, -ß, -z</b><div class="muted">heißen, tanzen</div></td><td>-e</td><td><b class="g-die">-t</b></td><td>-t</td><td>-en</td><td>-t</td><td>-en</td></tr>
+              <tr><td><b>Đuôi động từ</b></td><td>-e</td><td>-st</td><td>-t</td><td>-t</td><td>-en</td></tr>
+              <tr><td><b>Gốc kết thúc -t, -d</b><div class="muted">arbeiten, finden</div></td><td>-e</td><td>-<b class="g-die">e</b>st</td><td>-<b class="g-die">e</b>t</td><td>-<b class="g-die">e</b>t</td><td>-en</td></tr>
+              <tr><td><b>Gốc kết thúc -s, -ß, -z</b><div class="muted">heißen, tanzen</div></td><td>-e</td><td><b class="g-die">-t</b></td><td>-t</td><td>-t</td><td>-en</td></tr>
             </tbody></table></div>
           <p class="vi"><b>Của ai?</b> ich → <b>mein / meine</b> · du → <b>dein / deine</b> · Sie → <b>Ihr / Ihre</b>. Dạng có <b>-e</b> dùng cho danh từ die và số nhiều.</p>
-        </div>
+        </details>
         <div id="konj"></div>
       </section>
 
@@ -3067,22 +3066,44 @@ $("#fShuffle").onclick = () => buildDeck(true);
 
 
 /* ---------- Summary cards ---------- */
-const Q = { person: "", hide: false };
+/* Nhóm thu gọn: nhớ nhóm đang mở, khi tìm kiếm thì tự mở hết */
+const openGroups = new Set();
+const groupBox = (key, title, n, body, open) => `<details class="panel qa" data-g="${key}"${open || openGroups.has(key) ? " open" : ""}><summary><h2>${title}</h2><span class="n">${n}</span><span class="chev" aria-hidden="true"></span></summary>${body}</details>`;
+function rememberGroup(e, searching) {
+  const d = e.target.closest("summary")?.parentElement; if (!d || searching) return;
+  d.open ? openGroups.delete(d.dataset.g) : openGroups.add(d.dataset.g);
+}
+const Q = { person: "Sie", all: false };
 function renderFragen() {
   const nq = norm($("#qSearch").value);
   const hit = row => !nq || norm(row.flat(2).join(" ")).includes(nq);
-  const groups = FRAGEN.map(g => ({ ...g, rows: g.rows.filter(hit) })).filter(g => g.rows.length);
-  $("#fragen").className = Q.hide ? "qa-hide" : "";
-  $("#fragen").innerHTML = groups.map(g => `<div class="panel qa"><h2><span aria-hidden="true">${g.icon}</span> ${esc(g.t)} <span class="muted" lang="de">/ ${esc(g.de)}</span></h2>
-    ${g.rows.map(([du, Sie, vi, as]) => `<div class="qa-row">
-      <div>${(Sie ? [["du", du], ["Sie", Sie]].filter(([p]) => !Q.person || p === Q.person) : [["", du]]).map(([p, q]) => `<div class="qa-q"><span class="de" lang="de">${esc(q)}</span>${sayBtn(q)}${p ? `<span class="qa-p">${p}</span>` : ""}</div>`).join("")}<div class="vi">${esc(vi)}</div></div>
-      <div class="qa-a">${as.map(([a, v]) => `<div><span class="qa-t"><span class="de" lang="de">${esc(a)}</span>${sayBtn(a)}</span><div class="vi">${esc(v)}</div></div>`).join("")}</div>
-    </div>`).join("")}</div>`).join("") || `<div class="sheet empty">Không tìm thấy câu hỏi phù hợp.</div>`;
+  const groups = FRAGEN.map((g, i) => ({ ...g, i, rows: g.rows.filter(hit) })).filter(g => g.rows.length);
+  $("#fragen").innerHTML = groups.map(g => groupBox("q" + g.i, `<span aria-hidden="true">${g.icon}</span> ${esc(g.t)} <span class="muted" lang="de">/ ${esc(g.de)}</span>`, g.rows.length + " câu",
+    g.rows.map(([du, Sie, vi, as]) => `<div class="qa-row${Q.all ? " open" : ""}" data-du="${esc(du)}" data-sie="${esc(Sie)}">
+      <div class="qa-head"><div><span class="qa-q">${askHtml(du, Sie, Q.person)}</span><div class="vi">${esc(vi)}</div></div>
+        <button class="qa-open" aria-expanded="${Q.all}" aria-label="Xem câu trả lời"><span class="chev"></span></button></div>
+      <div class="qa-a">${as.map(([a, v]) => `<div><span class="de" lang="de">${esc(a)}</span>${sayBtn(a)}<div class="vi">${esc(v)}</div></div>`).join("")}</div>
+    </div>`).join(""), !!nq || Q.all)).join("") || `<div class="sheet empty">Không tìm thấy câu hỏi phù hợp.</div>`;
 }
-$("#fragen").onclick = e => { const a = e.target.closest(".qa-a"); if (Q.hide && a && !e.target.closest(".speak")) a.classList.toggle("shown"); };
+/* Câu hỏi + nút chọn Sie / du ngay bên cạnh */
+function askHtml(du, Sie, p) {
+  const q = Sie && p === "Sie" ? Sie : du;
+  return `<span class="de" lang="de">${esc(q)}</span>${sayBtn(q)}${Sie ? `<span class="qa-sw" role="group" aria-label="Hỏi bằng Sie hay du">${["Sie", "du"].map(x => `<button data-ask="${x}" aria-pressed="${x === p}">${x}</button>`).join("")}</span>` : ""}`;
+}
+$("#fragen").onclick = e => {
+  rememberGroup(e, $("#qSearch").value.trim());
+  const row = e.target.closest(".qa-row"), sw = e.target.closest("[data-ask]"); if (!row) return;
+  if (sw) {
+    row.querySelector(".qa-q").innerHTML = askHtml(row.dataset.du, row.dataset.sie, sw.dataset.ask);
+    row.querySelector(`[data-ask="${sw.dataset.ask}"]`).focus();
+  } else if (e.target.closest(".qa-head") && !e.target.closest(".speak, .qa-sw")) {
+    row.querySelector(".qa-open").setAttribute("aria-expanded", row.classList.toggle("open"));
+  }
+};
 $("#qSearch").oninput = renderFragen;
-$("#qPerson").onclick = e => { const b = e.target.closest("button"); if (!b) return; Q.person = b.dataset.p; setSeg($("#qPerson"), "p", Q.person); renderFragen(); };
-$("#qHide").onclick = () => { Q.hide = !Q.hide; $("#qHide").textContent = Q.hide ? "Hiện câu trả lời" : "Che câu trả lời"; renderFragen(); };
+$("#qPerson").onclick = e => { const b = e.target.closest("button"); if (!b) return; Q.person = b.dataset.p; setSeg($("#qPerson"), "p", Q.person);
+  $("#fragen").querySelectorAll(".qa-row").forEach(r => r.querySelector(".qa-q").innerHTML = askHtml(r.dataset.du, r.dataset.sie, Q.person)); };
+$("#qAll").onclick = () => { Q.all = !Q.all; $("#qAll").textContent = Q.all ? "Thu gọn tất cả" : "Mở tất cả"; FRAGEN.forEach((g, i) => Q.all ? openGroups.add("q" + i) : openGroups.delete("q" + i)); renderFragen(); };
 
 /* Chia động từ: trả về 6 dạng theo thứ tự ich, du, er/sie/es, wir, ihr, sie/Sie */
 function conjugate([inf, , special]) {
@@ -3092,22 +3113,21 @@ function conjugate([inf, , special]) {
   if (special) { f[1] = special.du; f[2] = special.er; }
   return f;
 }
-let kGroup = "", kFull = "";
+let kFull = "";
 function renderKonj() {
   const nq = norm($("#kSearch").value);
-  const groups = KONJUGATION.filter(g => !kGroup || g.id === kGroup)
-    .map(g => ({ ...g, verbs: g.verbs.filter(v => !nq || norm([v[0], v[1], ...conjugate(v)].join(" ")).includes(nq)) })).filter(g => g.verbs.length);
-  const pron = ["ich", "du", "er", "wir", "ihr", "sie"];
-  $("#konj").innerHTML = groups.map(g => `<div class="panel qa"><h2>${esc(g.t)} <span class="muted" lang="de">/ ${esc(g.de)}</span></h2>
+  const groups = KONJUGATION.map(g => ({ ...g, verbs: g.verbs.filter(v => !nq || norm([v[0], v[1], ...conjugate(v)].join(" ")).includes(nq)) })).filter(g => g.verbs.length);
+  const cols = [0, 1, 2, 4, 5], pron = ["ich", "du", "er", "wir", "ihr", kFull ? "wir" : "Sie"];   /* wir = sie/Sie nên gộp một cột */
+  $("#konj").innerHTML = groups.map(g => groupBox("k" + g.id, `${esc(g.t)} <span class="muted" lang="de">/ ${esc(g.de)}</span>`, g.verbs.length + " từ", `
     <div class="tbl-wrap"><table class="konj">
-      <thead><tr><th>Động từ</th><th>ich</th><th>du</th><th>er/sie/es</th><th>wir</th><th>ihr</th><th><span class="lang">sie/</span>Sie</th></tr></thead>
+      <thead><tr><th>Động từ</th><th>ich</th><th>du</th><th>er/sie/es</th><th>ihr</th><th><span class="lang">wir/sie/</span>Sie</th></tr></thead>
       <tbody>${g.verbs.map(v => { const f = conjugate(v), sp = g.id === "regel" ? [] : Array.isArray(v[2]) ? (v[0] === "sein" ? [0, 1, 2, 3, 4, 5] : [0, 1, 2]) : [1, 2];
-        return `<tr><td><span class="de" lang="de">${esc(v[0])}</span>${sayBtn(f.map((x, i) => pron[i] + " " + x.replace(" …", "")).filter((x, i) => kFull || [0, 1, 5].includes(i)).join(", "))}<div class="muted">${esc(v[1])}</div></td>${f.map((x, i) => `<td lang="de">${sp.includes(i) ? `<b class="g-die">${esc(x)}</b>` : esc(x)}</td>`).join("")}</tr>`; }).join("")}</tbody>
-    </table></div></div>`).join("") || `<div class="sheet empty">Không tìm thấy động từ này.</div>`;
+        return `<tr><td><span class="de" lang="de">${esc(v[0])}</span>${sayBtn((kFull ? cols : [0, 1, 5]).map(i => pron[i] + " " + f[i].replace(" …", "")).join(", "))}<div class="muted">${esc(v[1])}</div></td>${cols.map(i => `<td lang="de">${sp.includes(i) ? `<b class="g-die">${esc(f[i])}</b>` : esc(f[i])}</td>`).join("")}</tr>`; }).join("")}</tbody>
+    </table></div>`, !!nq)).join("") || `<div class="sheet empty">Không tìm thấy động từ này.</div>`;
 }
 $("#kSearch").oninput = renderKonj;
+$("#konj").onclick = e => rememberGroup(e, $("#kSearch").value.trim());
 $("#kFull").onclick = e => { const b = e.target.closest("button"); if (!b) return; kFull = b.dataset.full; setSeg($("#kFull"), "full", kFull); $("#v-konjugation").classList.toggle("kurz", !kFull); renderKonj(); };
-$("#kGroup").onclick = e => { const b = e.target.closest("button"); if (!b) return; kGroup = b.dataset.k; setSeg($("#kGroup"), "k", kGroup); renderKonj(); };
 
 /* ---------- Boot ---------- */
 renderStats(); renderTopics(); renderDetail();
