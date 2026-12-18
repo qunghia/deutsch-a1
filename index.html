@@ -192,7 +192,10 @@ select { font: inherit; padding: 11px 14px; border-radius: 10px; border: 1px sol
 .qa-p { display: inline-block; margin-left: 8px; font-size: .76rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 1px 10px; white-space: nowrap }
 .qa-a { display: grid; gap: 10px; align-content: start; padding-left: 14px; border-left: 3px solid var(--accent-soft) }
 .qa-hide .qa-a:not(.shown) { cursor: pointer } .qa-hide .qa-a:not(.shown) > div { filter: blur(7px); user-select: none } .qa-hide .qa-a:not(.shown) .speak { visibility: hidden }
+.qa-q + .qa-q { margin-top: 4px }
+.kurz .konj :is(th, td):is(:nth-child(4), :nth-child(5), :nth-child(6)), .kurz .konj .lang { display: none }
 .konj td:not(:first-child) { white-space: nowrap } .konj th { letter-spacing: .04em; text-transform: none; font-size: .85rem } .konj td:first-child, .konj th:first-child { position: sticky; left: 0; background: var(--sheet); min-width: 150px }
+@media (max-width: 600px) { .kurz .konj { min-width: 0 } .kurz .konj :is(th, td) { padding-left: 4px; padding-right: 4px; white-space: normal } .kurz .konj :is(th, td):first-child { min-width: 96px } .kurz .konj td:not(:first-child) { font-size: .92rem } }
 /* Flashcards */
 .card-stage { perspective: 1200px; max-width: 560px; margin: 0 auto }
 .card { position: relative; width: 100%; aspect-ratio: 3 / 2; max-width: 100%; transform-style: preserve-3d; transition: transform .45s; border: 0; padding: 0; background: transparent; display: block }
@@ -350,7 +353,7 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
         <div class="page-head">
           <span class="eyebrow" lang="de">Fragen & Antworten</span>
           <h1>Hỏi & đáp</h1>
-          <p>Tất cả câu hỏi đã học kèm câu trả lời mẫu. Che câu trả lời, tự nói trước rồi bấm vào để xem.</p>
+          <p>Các câu hỏi đã học trong lớp kèm câu trả lời mẫu, chia theo du (thân mật) và Sie (lịch sự). Che câu trả lời, tự nói trước rồi bấm vào để xem.</p>
         </div>
         <div class="controls">
           <input class="search" id="qSearch" type="search" placeholder="Tìm câu hỏi…" aria-label="Tìm câu hỏi">
@@ -358,8 +361,6 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
             <button data-p="" aria-pressed="true">Tất cả</button>
             <button data-p="du">du</button>
             <button data-p="Sie">Sie</button>
-            <button data-p="er">er / sie</button>
-            <button data-p="ihr">ihr</button>
           </div>
           <button class="btn" id="qHide">Che câu trả lời</button>
         </div>
@@ -367,7 +368,7 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
       </section>
 
       <!-- Tổng hợp chia động từ -->
-      <section id="v-konjugation" hidden>
+      <section id="v-konjugation" class="kurz" hidden>
         <div class="page-head">
           <span class="eyebrow" lang="de">ich, du, er, sie, es …</span>
           <h1>Chia theo ngôi</h1>
@@ -375,6 +376,10 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
         </div>
         <div class="controls">
           <input class="search" id="kSearch" type="search" placeholder="Tìm động từ…" aria-label="Tìm động từ">
+          <div class="seg" id="kFull" role="group" aria-label="Các ngôi">
+            <button data-full="" aria-pressed="true">ich · du · Sie</button>
+            <button data-full="1">Đủ các ngôi</button>
+          </div>
           <div class="seg" id="kGroup" role="group" aria-label="Lọc theo nhóm">
             <button data-k="" aria-pressed="true">Tất cả</button>
             <button data-k="sonder">Bất quy tắc</button>
@@ -385,7 +390,7 @@ code { font-size: .88em; background: var(--accent-soft); padding: 1px 6px; borde
         </div>
         <div class="panel qa"><h2>Quy tắc chung</h2>
           <div class="tbl-wrap"><table class="konj">
-            <thead><tr><th></th><th>ich</th><th>du</th><th>er/sie/es</th><th>wir</th><th>ihr</th><th>sie/Sie</th></tr></thead>
+            <thead><tr><th></th><th>ich</th><th>du</th><th>er/sie/es</th><th>wir</th><th>ihr</th><th><span class="lang">sie/</span>Sie</th></tr></thead>
             <tbody>
               <tr><td><b>Đuôi động từ</b></td><td>-e</td><td>-st</td><td>-t</td><td>-en</td><td>-t</td><td>-en</td></tr>
               <tr><td><b>Gốc kết thúc -t, -d</b><div class="muted">arbeiten, finden</div></td><td>-e</td><td>-<b class="g-die">e</b>st</td><td>-<b class="g-die">e</b>t</td><td>-en</td><td>-<b class="g-die">e</b>t</td><td>-en</td></tr>
@@ -2316,103 +2321,103 @@ const DIALOGS = {
 
 /* ============================================================
    THẺ TỔNG HỢP — mỗi khi có bài mới thì thêm câu hỏi và động từ mới vào đây
-   FRAGEN: rows: [ngôi, câu hỏi, nghĩa, [[câu trả lời, nghĩa], …]]   ngôi: "du" | "Sie" | "er" (er/sie) | "ihr" | "" (chung)
+   FRAGEN: chỉ lấy câu hỏi có trong tài liệu đã học, chỉ chia du và Sie.
+   rows: [câu hỏi với du, câu hỏi với Sie, nghĩa, [[câu trả lời, nghĩa], …]]   câu không có ngôi: để trống phần Sie
    ============================================================ */
 const FRAGEN = [
   { icon: "👋", t: "Làm quen", de: "Kennenlernen", rows: [
-    ["du", "Wie heißt du?", "Bạn tên là gì?", [["Ich heiße Nghia.", "Tôi tên là Nghia."], ["Mein Name ist Nghia.", "Tên của tôi là Nghia."]]],
-    ["Sie", "Wie heißen Sie?", "Ông/bà tên là gì?", [["Ich heiße Pham.", "Tôi tên là Pham."]]],
-    ["er", "Wie heißt er?", "Anh ấy tên là gì?", [["Er heißt Martin.", "Anh ấy tên là Martin."]]],
-    ["er", "Wer ist das?", "Đó là ai?", [["Das ist Maria.", "Đó là Maria."], ["Das ist mein Bruder.", "Đó là anh/em trai tôi."]]],
-    ["ihr", "Wer seid ihr?", "Các bạn là ai?", [["Wir sind Lan und Huy.", "Chúng tôi là Lan và Huy."]]],
-    ["du", "Woher kommst du?", "Bạn đến từ đâu?", [["Ich komme aus Vietnam.", "Tôi đến từ Việt Nam."]]],
-    ["Sie", "Woher kommen Sie?", "Ông/bà đến từ đâu?", [["Ich komme aus der Schweiz.", "Tôi đến từ Thụy Sĩ."]]],
-    ["er", "Woher kommt er?", "Anh ấy đến từ đâu?", [["Er kommt aus Österreich.", "Anh ấy đến từ Áo."]]],
-    ["du", "Kommst du nicht aus Vietnam?", "Bạn không đến từ Việt Nam à?", [["Doch, ich komme aus Vietnam.", "Có chứ, tôi đến từ Việt Nam."], ["Nein, ich komme nicht aus Vietnam.", "Không, tôi không đến từ Việt Nam."]]],
-    ["du", "Wo wohnst du?", "Bạn sống ở đâu?", [["Ich wohne in Ho-Chi-Minh-Stadt.", "Tôi sống ở Thành phố Hồ Chí Minh."]]],
-    ["er", "Wo wohnt sie?", "Cô ấy sống ở đâu?", [["Sie wohnt in Hanoi.", "Cô ấy sống ở Hà Nội."]]],
-    ["ihr", "Wo wohnt ihr?", "Các bạn sống ở đâu?", [["Wir wohnen in Hanoi.", "Chúng tôi sống ở Hà Nội."]]],
-    ["du", "Wie alt bist du?", "Bạn bao nhiêu tuổi?", [["Ich bin dreißig Jahre alt.", "Tôi 30 tuổi."]]],
-    ["Sie", "Wie alt sind Sie?", "Ông/bà bao nhiêu tuổi?", [["Ich bin fünfzig Jahre alt.", "Tôi 50 tuổi."]]],
-    ["er", "Wie alt ist er?", "Anh ấy bao nhiêu tuổi?", [["Er ist zwölf Jahre alt.", "Anh ấy 12 tuổi."]]],
-    ["du", "Wie ist deine Telefonnummer?", "Số điện thoại của bạn là gì?", [["Meine Telefonnummer ist …", "Số điện thoại của tôi là …"]]],
-    ["Sie", "Wie ist Ihre Telefonnummer?", "Số điện thoại của ông/bà là gì?", [["Meine Telefonnummer ist …", "Số điện thoại của tôi là …"]]]
+    ["Wie heißt du?", "Wie heißen Sie?", "Bạn tên là gì?", [["Ich heiße …", "Tôi tên là …"], ["Mein Name ist Nghia.", "Tên của tôi là Nghia."]]],
+    ["Wer bist du?", "Wer sind Sie?", "Bạn là ai?", [["Ich bin …", "Tôi là …"]]],
+    ["Buchstabiere, bitte.", "Entschuldigung! Buchstabieren Sie, bitte.", "Làm ơn đánh vần.", [["N – G – H – I – A", "(đánh vần từng chữ)"]]],
+    ["Woher kommst du?", "Woher kommen Sie?", "Bạn đến từ đâu?", [["Ich komme aus …", "Tôi đến từ … (nhớ: aus der Schweiz, aus der Türkei, aus den USA, aus den Niederlanden, aus dem Iran)"]]],
+    ["Kommst du aus Österreich?", "Kommen Sie aus Österreich?", "Bạn đến từ Áo à?", [["Ja, ich komme aus Österreich.", "Vâng, tôi đến từ Áo."]]],
+    ["Kommst du nicht aus Deutschland?", "Kommen Sie nicht aus Deutschland?", "Bạn không đến từ Đức à?", [["Doch, ich komme aus Deutschland.", "Có chứ, tôi đến từ Đức."], ["Nein, ich komme nicht aus Deutschland.", "Không, tôi không đến từ Đức."]]],
+    ["Wo wohnst du?", "Wo wohnen Sie?", "Bạn sống ở đâu?", [["Ich wohne in …", "Tôi sống ở …"]]],
+    ["Wohnst du in HCM-Stadt?", "Wohnen Sie in HCM-Stadt?", "Bạn có sống ở TP. Hồ Chí Minh không?", [["Ja, ich wohne in HCM-Stadt.", "Có, tôi sống ở TP. Hồ Chí Minh."], ["Nein, ich wohne nicht in HCM-Stadt.", "Không, tôi không sống ở TP. Hồ Chí Minh."]]],
+    ["Wohnst du nicht in HCM-Stadt?", "Wohnen Sie nicht in HCM-Stadt?", "Bạn không sống ở TP. Hồ Chí Minh à?", [["Doch, ich wohne in HCM-Stadt.", "Có chứ, tôi sống ở TP. Hồ Chí Minh."], ["Nein, ich wohne nicht in HCM-Stadt.", "Không, tôi không sống ở TP. Hồ Chí Minh."]]],
+    ["Wohnst du in Berlin?", "Wohnen Sie in Berlin?", "Bạn có sống ở Berlin không?", [["Ja, ich wohne in Berlin.", "Có, tôi sống ở Berlin."]]],
+    ["Du wohnst nicht in Basel, oder?", "Sie wohnen nicht in Basel, oder?", "Bạn không sống ở Basel, phải không?", [["Doch, ich wohne in Basel.", "Có chứ, tôi sống ở Basel."]]],
+    ["Wie alt bist du?", "Wie alt sind Sie?", "Bạn bao nhiêu tuổi?", [["Ich bin … Jahre alt.", "Tôi … tuổi."], ["Ich weiß es nicht.", "Tôi không biết."]]],
+    ["Wie ist deine Telefonnummer?", "Wie ist Ihre Telefonnummer?", "Số điện thoại của bạn là gì?", [["Meine Telefonnummer ist …", "Số điện thoại của tôi là …"], ["Meine Telefonnummer lautet …", "Số điện thoại của tôi là …"]]]
   ] },
   { icon: "🗣️", t: "Ngôn ngữ", de: "Sprachen", rows: [
-    ["du", "Welche Sprachen sprichst du?", "Bạn nói những ngôn ngữ nào?", [["Ich spreche Vietnamesisch, Englisch und ein bisschen Deutsch.", "Tôi nói tiếng Việt, tiếng Anh và một chút tiếng Đức."]]],
-    ["Sie", "Welche Sprachen sprechen Sie?", "Ông/bà nói những ngôn ngữ nào?", [["Ich spreche Deutsch und Englisch.", "Tôi nói tiếng Đức và tiếng Anh."]]],
-    ["er", "Welche Sprachen spricht er?", "Anh ấy nói những ngôn ngữ nào?", [["Er spricht Japanisch und ein bisschen Englisch.", "Anh ấy nói tiếng Nhật và một chút tiếng Anh."]]],
-    ["du", "Wie viele Sprachen sprichst du?", "Bạn nói được bao nhiêu ngôn ngữ?", [["Ich spreche zwei Sprachen.", "Tôi nói hai ngôn ngữ."]]],
-    ["du", "Sprichst du Deutsch?", "Bạn có nói tiếng Đức không?", [["Ja, ein bisschen.", "Có, một chút."], ["Nein, ich spreche kein Deutsch.", "Không, tôi không nói tiếng Đức."]]],
-    ["er", "Spricht sie Deutsch?", "Cô ấy có nói tiếng Đức không?", [["Ja, sie spricht sehr gut Deutsch.", "Có, cô ấy nói tiếng Đức rất tốt."]]],
-    ["du", "Warum lernst du Deutsch?", "Tại sao bạn học tiếng Đức?", [["Ich möchte in Deutschland arbeiten.", "Tôi muốn làm việc ở Đức."]]]
+    ["Welche Sprachen sprichst du?", "Welche Sprachen sprechen Sie?", "Bạn nói những ngôn ngữ nào?", [["Ich spreche ein bisschen Deutsch.", "Tôi nói một chút tiếng Đức. (hoặc: sehr gut / gut / nicht so gut)"]]],
+    ["Wie viele Sprachen sprichst du?", "Wie viele Sprachen sprechen Sie?", "Bạn nói được bao nhiêu ngôn ngữ?", [["Ich spreche drei Sprachen. Sie sind Vietnamesisch, Englisch und Deutsch.", "Tôi nói ba ngôn ngữ. Đó là tiếng Việt, tiếng Anh và tiếng Đức."]]],
+    ["Sprichst du Deutsch?", "Sprechen Sie Deutsch?", "Bạn có nói tiếng Đức không?", [["Ja, ich spreche Deutsch.", "Có, tôi nói tiếng Đức."], ["Nein, ich spreche Englisch.", "Không, tôi nói tiếng Anh."]]]
   ] },
   { icon: "💼", t: "Nghề nghiệp & gia đình", de: "Beruf & Familie", rows: [
-    ["du", "Was bist du von Beruf?", "Bạn làm nghề gì?", [["Ich bin Ingenieurin.", "Tôi là kỹ sư (nữ)."], ["Ich mache ein Praktikum als Buchhalter.", "Tôi đang thực tập làm kế toán."]]],
-    ["Sie", "Was sind Sie von Beruf?", "Ông/bà làm nghề gì?", [["Ich bin Arzt.", "Tôi là bác sĩ."]]],
-    ["Sie", "Was machen Sie beruflich?", "Ông/bà làm công việc gì?", [["Ich bin Lehrerin.", "Tôi là giáo viên (nữ)."]]],
-    ["er", "Was ist er von Beruf?", "Anh ấy làm nghề gì?", [["Er ist Polizist.", "Anh ấy là cảnh sát."]]],
-    ["du", "Bist du verheiratet?", "Bạn đã kết hôn chưa?", [["Ja, ich bin verheiratet.", "Rồi, tôi đã kết hôn."], ["Nein, ich bin ledig.", "Chưa, tôi còn độc thân."]]],
-    ["Sie", "Sind Sie verheiratet?", "Ông/bà đã kết hôn chưa?", [["Nein, ich bin nicht verheiratet.", "Chưa, tôi chưa kết hôn."]]],
-    ["du", "Hast du Geschwister?", "Bạn có anh chị em không?", [["Ja, ich habe einen Bruder und eine Schwester.", "Có, tôi có một anh/em trai và một chị/em gái."], ["Nein, ich habe keine Geschwister.", "Không, tôi không có anh chị em."]]],
-    ["du", "Hast du Kinder?", "Bạn có con không?", [["Ja, ich habe einen Sohn und eine Tochter.", "Có, tôi có một con trai và một con gái."], ["Nein, ich habe keine Kinder.", "Không, tôi không có con."]]]
+    ["Was bist du von Beruf?", "Was sind Sie von Beruf?", "Bạn làm nghề gì?", [["Ich bin Lehrerin von Beruf.", "Tôi làm nghề giáo viên (nữ)."], ["Ich bin Student an der Uni RMIT.", "Tôi là sinh viên trường đại học RMIT. (Student, Schüler, Hausfrau: không dùng “von Beruf”)"]]],
+    ["Was machst du beruflich?", "Was machen Sie beruflich?", "Bạn làm công việc gì?", [["Ich arbeite als Ingenieur bei …", "Tôi làm kỹ sư ở (công ty) …"], ["Ich habe einen Job als Ingenieur.", "Tôi có việc làm kỹ sư."], ["Ich mache eine Ausbildung als Friseur.", "Tôi đang học nghề cắt tóc."], ["Ich mache ein Praktikum als Ingenieur.", "Tôi đang thực tập làm kỹ sư."]]],
+    ["Bist du Kellner?", "Sind Sie Kellner?", "Bạn là bồi bàn à?", [["Ja, ich bin Kellner.", "Vâng, tôi là bồi bàn."]]],
+    ["Bist du verheiratet?", "Sind Sie verheiratet?", "Bạn đã kết hôn chưa?", [["Ja, ich bin verheiratet.", "Rồi, tôi đã kết hôn."], ["Nein, ich bin ledig.", "Chưa, tôi còn độc thân."]]],
+    ["Hast du Kinder?", "Haben Sie Kinder?", "Bạn có con không?", [["Nein, ich habe keine Kinder.", "Không, tôi không có con."]]],
+    ["Wer ist das?", "", "Đó là ai?", [["Das ist meine Mutter.", "Đây là mẹ tôi."]]],
+    ["Ist das deine Frau?", "Ist das Ihre Frau?", "Đó có phải vợ bạn không?", [["Ja, das ist meine Frau.", "Phải, đây là vợ tôi."]]],
+    ["Susanne ist nicht deine Schwester, oder?", "Susanne ist nicht Ihre Schwester, oder?", "Susanne không phải chị/em gái bạn, phải không?", [["Doch, Susanne ist meine Schwester.", "Có chứ, Susanne là chị/em gái tôi."]]]
   ] },
-  { icon: "🎒", t: "Đồ vật & mua sắm", de: "Gegenstände & Einkaufen", rows: [
-    ["", "Was ist das?", "Đây là cái gì?", [["Das ist ein Heft.", "Đây là một quyển vở."]]],
-    ["", "Was sind das?", "Đây là những cái gì?", [["Das sind Schlüssel.", "Đây là những cái chìa khóa."]]],
-    ["", "Ist das ein Stuhl?", "Đây có phải một cái ghế không?", [["Ja, das ist ein Stuhl.", "Phải, đây là một cái ghế."], ["Nein, das ist kein Stuhl. Das ist ein Hocker.", "Không, đây không phải ghế. Đây là ghế đẩu."]]],
-    ["du", "Ist das dein Schreibtisch?", "Đây có phải bàn làm việc của bạn không?", [["Ja, das ist mein Schreibtisch.", "Phải, đây là bàn làm việc của tôi."]]],
-    ["", "Wo ist der Schlüssel?", "Chìa khóa ở đâu?", [["Er ist hier.", "Nó ở đây."]]],
-    ["du", "Hast du zu Hause einen Computer?", "Ở nhà bạn có máy tính không?", [["Ja, ich habe einen Computer.", "Có, tôi có một cái máy tính."], ["Nein, ich habe keinen Computer.", "Không, tôi không có máy tính."]]],
-    ["er", "Was braucht er?", "Anh ấy cần gì?", [["Er braucht einen Stift.", "Anh ấy cần một cây bút."]]],
-    ["Sie", "Brauchen Sie Hilfe?", "Ông/bà cần giúp gì không?", [["Ja, bitte. Ich suche eine Tasche.", "Vâng. Tôi đang tìm một cái túi."]]],
-    ["Sie", "Was suchen Sie?", "Ông/bà tìm gì?", [["Ich suche einen Kugelschreiber.", "Tôi tìm một cây bút bi."]]],
-    ["", "Wie viel kostet die Tasche?", "Cái túi giá bao nhiêu?", [["Die Tasche kostet neunzehn Euro.", "Cái túi giá 19 euro."]]],
-    ["", "Bar oder mit Karte?", "Tiền mặt hay thẻ?", [["Bar, bitte.", "Tiền mặt ạ."], ["Mit Karte, bitte.", "Thẻ ạ."]]]
+  { icon: "🎒", t: "Đồ vật", de: "Gegenstände", rows: [
+    ["Was ist das?", "", "Đây là cái gì?", [["Das ist ein Bleistift.", "Đây là một cây bút chì."], ["Das ist eine Brille.", "Đây là một cái kính."]]],
+    ["Was sind das?", "", "Đây là những cái gì?", [["Das sind Taschen.", "Đây là những cái túi."]]],
+    ["Ist das ein Kuli?", "", "Đây có phải bút bi không?", [["Nein, das ist kein Kuli, das ist ein Bleistift.", "Không, đây không phải bút bi, đây là bút chì."]]],
+    ["Ist das ein Buch?", "", "Đây có phải quyển sách không?", [["Nein, das ist kein Buch, das ist ein Heft.", "Không, đây không phải sách, đây là quyển vở."]]],
+    ["Ist das eine Tasche?", "", "Đây có phải cái túi không?", [["Nein, das ist keine Tasche. Das ist ein Rucksack.", "Không, đây không phải túi. Đây là ba lô."]]],
+    ["Ist das ein Schrank?", "", "Đây có phải cái tủ không?", [["Ja, das ist ein Schrank. Der Schrank ist schon 45 Jahre alt.", "Phải, đây là cái tủ. Cái tủ đã 45 năm tuổi rồi."]]],
+    ["Ist das eine Kette?", "", "Đây có phải dây chuyền không?", [["Ja, das ist eine Kette. Die Kette ist sehr modern, oder?", "Phải, đây là dây chuyền. Nó rất hiện đại, phải không?"]]],
+    ["Ist das ein Telefon?", "", "Đây có phải điện thoại bàn không?", [["Nein, das ist kein Telefon. Das ist ein Handy. Das Handy ist teuer.", "Không, đây không phải điện thoại bàn. Đây là điện thoại di động. Nó đắt."]]],
+    ["Ist das eine Landkarte?", "", "Đây có phải bản đồ không?", [["Nein, das ist keine Landkarte. Das ist ein Buch.", "Không, đây không phải bản đồ. Đây là quyển sách."]]],
+    ["Sind das CD-Player?", "", "Đây có phải những máy nghe CD không?", [["Nein, das sind keine CD-Player. Das sind Computer.", "Không, đây không phải máy nghe CD. Đây là máy tính."]]],
+    ["Hast du zu Hause einen / eine / ein …?", "Haben Sie zu Hause einen / eine / ein …?", "Ở nhà bạn có … không?", [["Ja, ich habe einen / eine / ein …", "Có, tôi có một … (hoặc zwei, drei … + số nhiều)"], ["Nein, ich habe keinen / keine / kein …", "Không, tôi không có …"]]],
+    ["Wie findest du den Laptop?", "Wie finden Sie den Laptop?", "Bạn thấy cái laptop thế nào?", [["Ich finde den Laptop schön.", "Tôi thấy cái laptop đẹp. (hoặc: praktisch, hübsch, originell, unmodern, langweilig, hässlich)"]]]
   ] },
-  { icon: "🎨", t: "Ý kiến & tính chất", de: "Meinung & Eigenschaften", rows: [
-    ["du", "Wie findest du den Laptop?", "Bạn thấy cái laptop thế nào?", [["Ich finde den Laptop praktisch.", "Tôi thấy cái laptop tiện dụng."]]],
-    ["Sie", "Wie finden Sie die Tasche?", "Ông/bà thấy cái túi thế nào?", [["Ich finde die Tasche hübsch.", "Tôi thấy cái túi xinh."]]],
-    ["er", "Wie findet sie das Buch?", "Cô ấy thấy quyển sách thế nào?", [["Sie findet das Buch langweilig.", "Cô ấy thấy quyển sách nhàm chán."]]],
-    ["du", "Was ist deine Lieblingsfarbe?", "Màu yêu thích của bạn là gì?", [["Meine Lieblingsfarbe ist Blau.", "Màu yêu thích của tôi là xanh dương."]]],
-    ["du", "Welche Farbe hat deine Tasche?", "Túi của bạn màu gì?", [["Meine Tasche ist schwarz.", "Túi của tôi màu đen."]]],
-    ["", "Ist der Tisch aus Holz?", "Cái bàn làm bằng gỗ à?", [["Ja, der Tisch ist aus Holz.", "Phải, cái bàn làm bằng gỗ."]]]
+  { icon: "🛍️", t: "Mua sắm", de: "Einkaufen", rows: [
+    ["Brauchst du Hilfe?", "Brauchen Sie Hilfe?", "Bạn cần giúp gì không?", [["Ja, bitte. Ich suche einen / eine / ein …", "Vâng. Tôi tìm một …"]]],
+    ["Wie viel kostet …?", "", "… giá bao nhiêu?", [["Es kostet …", "Nó giá …"]]],
+    ["Was kostet …?", "", "… giá bao nhiêu?", [["Es kostet …", "Nó giá … (đáp lại: Das ist günstig. / Das ist zu teuer.)"]]],
+    ["Bar oder mit Karte?", "", "Tiền mặt hay thẻ?", [["Bar, bitte.", "Tiền mặt ạ."], ["Mit Karte, bitte.", "Thẻ ạ."]]]
+  ] },
+  { icon: "🏫", t: "Trong lớp học", de: "Im Kurs", rows: [
+    ["Entschuldigung, wie heißt das auf Deutsch?", "", "Xin lỗi, cái này tiếng Đức gọi là gì?", [["Das ist ein / eine …", "Đây là một …"]]],
+    ["Wie bitte? Noch einmal, bitte.", "", "Gì cơ? Làm ơn nói lại lần nữa.", [["Das ist ein / eine …", "Đây là một …"]]],
+    ["Wie schreibt man …?", "", "Từ … viết thế nào?", [["A – B – C …", "(đánh vần từng chữ)"]]]
   ] },
   { icon: "🎸", t: "Lúc rảnh & sở thích", de: "Freizeit & Hobbys", rows: [
-    ["du", "Was machst du in der Freizeit?", "Lúc rảnh bạn làm gì?", [["In der Freizeit lese ich gern.", "Lúc rảnh tôi thích đọc sách."], ["Ich treffe Freunde.", "Tôi gặp bạn bè."]]],
-    ["Sie", "Was machen Sie in der Freizeit?", "Lúc rảnh ông/bà làm gì?", [["Ich gehe gern spazieren.", "Tôi thích đi dạo."]]],
-    ["er", "Was macht er in der Freizeit?", "Lúc rảnh anh ấy làm gì?", [["Er fährt gern Rad.", "Anh ấy thích đạp xe."], ["Er spielt Fußball.", "Anh ấy đá bóng."]]],
-    ["er", "Was macht sie in der Freizeit?", "Lúc rảnh cô ấy làm gì?", [["Sie liest gern und trifft Freunde.", "Cô ấy thích đọc sách và gặp bạn bè."]]],
-    ["ihr", "Was macht ihr in der Freizeit?", "Lúc rảnh các bạn làm gì?", [["Wir gehen gern ins Kino.", "Chúng tôi thích đi xem phim."]]],
-    ["du", "Was sind deine Hobbys?", "Sở thích của bạn là gì?", [["Meine Hobbys sind Lesen und Kochen.", "Sở thích của tôi là đọc sách và nấu ăn."], ["Mein Hobby ist Schwimmen. Das macht Spaß.", "Sở thích của tôi là bơi. Vui lắm."]]],
-    ["du", "Tanzt du gern?", "Bạn có thích nhảy không?", [["Ja, ich tanze gern.", "Có, tôi thích nhảy."], ["Nein, ich tanze nicht gern.", "Không, tôi không thích nhảy."]]],
-    ["du", "Fährst du gern Ski?", "Bạn có thích trượt tuyết không?", [["Nein, ich fahre nicht gern Ski.", "Không, tôi không thích trượt tuyết."], ["Nein, ich kann nicht Ski fahren.", "Không, tôi không biết trượt tuyết."]]],
-    ["er", "Liest er gern?", "Anh ấy có thích đọc sách không?", [["Nein, er liest nicht gern.", "Không, anh ấy không thích đọc sách."]]],
-    ["du", "Was machst du am Samstag?", "Thứ Bảy bạn làm gì?", [["Am Samstag treffe ich Freunde.", "Thứ Bảy tôi gặp bạn bè."]]],
-    ["du", "Willst du ins Kino gehen?", "Bạn muốn đi xem phim không?", [["Ja, gern!", "Có, rất sẵn lòng!"], ["Nein, ich habe keine Zeit.", "Không, tôi không có thời gian."]]]
+    ["Was sind deine Hobbys?", "Was sind Ihre Hobbys?", "Sở thích của bạn là gì?", [["Meine Hobbys sind … und …", "Sở thích của tôi là … và …"], ["Mein Hobby ist …", "Sở thích của tôi là …"]]],
+    ["Was machst du in der Freizeit?", "Was machen Sie in der Freizeit?", "Lúc rảnh bạn làm gì?", [["Ich … gern. Das macht Spaß.", "Tôi thích … Vui lắm. (ví dụ: Ich lese gern.)"], ["Ich liebe …", "Tôi rất thích …"]]],
+    ["Fährst du gern Ski?", "Fahren Sie gern Ski?", "Bạn có thích trượt tuyết không?", [["Nein, ich kann nicht Ski fahren.", "Không, tôi không biết trượt tuyết."], ["Nein, ich fahre nicht gern Ski.", "Không, tôi không thích trượt tuyết."]]],
+    ["Fährst du gern Rad?", "Fahren Sie gern Rad?", "Bạn có thích đạp xe không?", [["Nein, ich kann nicht Rad fahren.", "Không, tôi không biết đi xe đạp."], ["Nein, ich fahre nicht gern Rad.", "Không, tôi không thích đạp xe."]]],
+    ["Liest du gern?", "Lesen Sie gern?", "Bạn có thích đọc sách không?", [["Ich lese gern und treffe Freunde.", "Tôi thích đọc sách và gặp bạn bè."]]],
+    ["Triffst du gern Freunde?", "Treffen Sie gern Freunde?", "Bạn có thích gặp bạn bè không?", [["Ich lese gern und treffe Freunde.", "Tôi thích đọc sách và gặp bạn bè."]]]
   ] },
-  { icon: "📆", t: "Bao lâu một lần", de: "Wie oft?", rows: [
-    ["du", "Wie oft gehst du ins Kino?", "Bạn đi xem phim bao lâu một lần?", [["Ich gehe einmal im Monat ins Kino.", "Tôi đi xem phim một lần một tháng."], ["Ich gehe nie ins Kino.", "Tôi không bao giờ đi xem phim."]]],
-    ["du", "Wie oft lernst du Deutsch?", "Bạn học tiếng Đức bao lâu một lần?", [["Ich lerne jeden Tag Deutsch.", "Tôi học tiếng Đức mỗi ngày."]]],
-    ["du", "Wie oft triffst du Freunde?", "Bạn gặp bạn bè bao lâu một lần?", [["Ich treffe alle zwei Wochen Freunde.", "Tôi gặp bạn bè hai tuần một lần."]]],
-    ["er", "Wie oft fährt er Fahrrad?", "Anh ấy đạp xe bao lâu một lần?", [["Er fährt zweimal pro Woche Fahrrad.", "Anh ấy đạp xe hai lần một tuần."]]],
-    ["du", "Gehst du oft ins Kino?", "Bạn có hay đi xem phim không?", [["Ja, ich gehe oft ins Kino.", "Có, tôi hay đi xem phim."], ["Nein, ich gehe nicht so oft ins Kino.", "Không, tôi không hay đi xem phim lắm."]]],
-    ["du", "Machst du jeden Tag Hausaufgaben?", "Bạn có làm bài tập về nhà mỗi ngày không?", [["Ja, ich mache jeden Tag Hausaufgaben.", "Có, ngày nào tôi cũng làm bài tập về nhà."]]]
+  { icon: "📆", t: "Bao lâu một lần?", de: "Wie oft?", rows: [
+    ["Wie oft gehst du ins Kino?", "Wie oft gehen Sie ins Kino?", "Bạn đi xem phim bao lâu một lần?", [["Ich gehe nicht so oft ins Kino.", "Tôi không hay đi xem phim lắm."]]],
+    ["Wie oft lernst du Deutsch?", "Wie oft lernen Sie Deutsch?", "Bạn học tiếng Đức bao lâu một lần?", [["Ich lerne jeden Tag Deutsch.", "Tôi học tiếng Đức mỗi ngày."]]],
+    ["Wie oft hörst du Musik?", "Wie oft hören Sie Musik?", "Bạn nghe nhạc bao lâu một lần?", [["Ich höre oft Musik.", "Tôi hay nghe nhạc."]]],
+    ["Wie oft kochst du für deine Familie?", "Wie oft kochen Sie für Ihre Familie?", "Bạn nấu ăn cho gia đình bao lâu một lần?", [["Ich koche einmal am Tag für meine Familie.", "Tôi nấu ăn cho gia đình một lần một ngày."]]],
+    ["Wie oft spielst du Gitarre?", "Wie oft spielen Sie Gitarre?", "Bạn chơi ghi-ta bao lâu một lần?", [["Ich spiele nie Gitarre.", "Tôi không bao giờ chơi ghi-ta."]]],
+    ["Wie oft gehst du spazieren?", "Wie oft gehen Sie spazieren?", "Bạn đi dạo bao lâu một lần?", [["Ich gehe zweimal pro Woche spazieren.", "Tôi đi dạo hai lần một tuần."]]],
+    ["Wie oft liest du Bücher?", "Wie oft lesen Sie Bücher?", "Bạn đọc sách bao lâu một lần?", [["Ich lese manchmal Bücher.", "Thỉnh thoảng tôi đọc sách."]]],
+    ["Wie oft fährst du Fahrrad?", "Wie oft fahren Sie Fahrrad?", "Bạn đạp xe bao lâu một lần?", [["Ich fahre selten Fahrrad.", "Tôi hiếm khi đạp xe."]]],
+    ["Wie oft gehst du ins Museum?", "Wie oft gehen Sie ins Museum?", "Bạn đi bảo tàng bao lâu một lần?", [["Ich gehe viermal im Jahr ins Museum.", "Tôi đi bảo tàng bốn lần một năm."]]],
+    ["Wie oft gehst du in die Disko?", "Wie oft gehen Sie in die Disko?", "Bạn đi vũ trường bao lâu một lần?", [["Ich gehe fast nie in die Disko.", "Tôi hầu như không bao giờ đi vũ trường."]]],
+    ["Wie oft triffst du Freunde?", "Wie oft treffen Sie Freunde?", "Bạn gặp bạn bè bao lâu một lần?", [["Ich treffe alle zwei Wochen Freunde.", "Tôi gặp bạn bè hai tuần một lần."]]],
+    ["Wie oft spielst du Fußball?", "Wie oft spielen Sie Fußball?", "Bạn đá bóng bao lâu một lần?", [["Ich spiele dreimal im Monat Fußball.", "Tôi đá bóng ba lần một tháng."]]]
   ] },
-  { icon: "💪", t: "Biết làm gì", de: "können", rows: [
-    ["du", "Kannst du schwimmen?", "Bạn có biết bơi không?", [["Ja, ich kann gut schwimmen.", "Có, tôi bơi giỏi."], ["Nein, ich kann nicht schwimmen.", "Không, tôi không biết bơi."]]],
-    ["Sie", "Was können Sie gut machen?", "Ông/bà làm giỏi việc gì?", [["Ich kann gut kochen.", "Tôi nấu ăn giỏi."]]],
-    ["Sie", "Können Sie toll Ski fahren?", "Ông/bà có trượt tuyết giỏi không?", [["Ja, ich kann toll Ski fahren.", "Có, tôi trượt tuyết giỏi."]]],
-    ["er", "Kann er Gitarre spielen?", "Anh ấy có biết chơi ghi-ta không?", [["Ja, er kann gut Gitarre spielen.", "Có, anh ấy chơi ghi-ta giỏi."]]],
-    ["ihr", "Könnt ihr Deutsch sprechen?", "Các bạn có biết nói tiếng Đức không?", [["Ja, wir können ein bisschen Deutsch sprechen.", "Có, chúng tôi biết nói một chút tiếng Đức."]]]
+  { icon: "✅", t: "Có hay không?", de: "Ja/Nein-Fragen: oft, nie, manchmal …", rows: [
+    ["Gehst du oft ins Kino?", "Gehen Sie oft ins Kino?", "Bạn có hay đi xem phim không?", [["Ja, ich gehe sehr oft ins Kino.", "Có, tôi rất hay đi xem phim."], ["Nein, ich habe keine Zeit und gehe nicht so oft ins Kino.", "Không, tôi không có thời gian nên không hay đi xem phim."]]],
+    ["Gehst du am Wochenende nie in den Zoo?", "Gehen Sie am Wochenende nie in den Zoo?", "Cuối tuần bạn không bao giờ đi sở thú à?", [["Doch, ich gehe manchmal in den Zoo.", "Có chứ, thỉnh thoảng tôi đi sở thú."], ["Nein, ich gehe am Wochenende nie in den Zoo.", "Không, cuối tuần tôi không bao giờ đi sở thú."]]],
+    ["Gehst du nur manchmal mit deinen Freunden essen?", "Gehen Sie nur manchmal mit Ihren Freunden essen?", "Bạn chỉ thỉnh thoảng đi ăn với bạn bè thôi à?", [["Ja, ich gehe nur manchmal mit meinen Freunden essen.", "Vâng, tôi chỉ thỉnh thoảng đi ăn với bạn bè."]]],
+    ["Spielst du manchmal Schach?", "Spielen Sie manchmal Schach?", "Thỉnh thoảng bạn có chơi cờ vua không?", [["Ja, ich spiele manchmal Schach.", "Có, thỉnh thoảng tôi chơi cờ vua."], ["Nein, ich spiele nie Schach.", "Không, tôi không bao giờ chơi cờ vua."]]],
+    ["Gehst du fast nie am Wochenende in den Zoo?", "Gehen Sie fast nie am Wochenende in den Zoo?", "Cuối tuần bạn hầu như không bao giờ đi sở thú à?", [["Ja, ich gehe fast nie in den Zoo.", "Vâng, tôi hầu như không bao giờ đi sở thú."]]],
+    ["Kochst du immer für deine Familie?", "Kochen Sie immer für Ihre Familie?", "Bạn có luôn nấu ăn cho gia đình không?", [["Ja, ich koche immer für meine Familie.", "Có, tôi luôn nấu ăn cho gia đình."]]],
+    ["Gehst du jeden Tag spazieren?", "Gehen Sie jeden Tag spazieren?", "Bạn có đi dạo mỗi ngày không?", [["Ja, ich gehe jeden Tag spazieren.", "Có, ngày nào tôi cũng đi dạo."]]],
+    ["Liest du einmal am Tag Zeitung?", "Lesen Sie einmal am Tag Zeitung?", "Bạn có đọc báo mỗi ngày một lần không?", [["Nein, ich lese selten Zeitung.", "Không, tôi hiếm khi đọc báo."]]],
+    ["Gehst du dreimal im Monat ins Theater?", "Gehen Sie dreimal im Monat ins Theater?", "Bạn có đi xem kịch ba lần một tháng không?", [["Nein, ich gehe nie ins Theater.", "Không, tôi không bao giờ đi xem kịch."]]],
+    ["Gehst du oft ins Restaurant?", "Gehen Sie oft ins Restaurant?", "Bạn có hay đi nhà hàng không?", [["Nein, ich gehe nicht so oft ins Restaurant.", "Không, tôi không hay đi nhà hàng lắm."]]],
+    ["Machst du jeden Tag Hausaufgaben?", "Machen Sie jeden Tag Hausaufgaben?", "Bạn có làm bài tập về nhà mỗi ngày không?", [["Ja, ich mache jeden Tag Hausaufgaben.", "Có, ngày nào tôi cũng làm bài tập về nhà."]]]
   ] },
-  { icon: "🏫", t: "Trong lớp & văn phòng", de: "Im Kurs & im Büro", rows: [
-    ["", "Wie heißt das auf Deutsch?", "Cái này tiếng Đức gọi là gì?", [["Das ist ein Taschenrechner.", "Đây là một cái máy tính bỏ túi."]]],
-    ["", "Wie schreibt man das?", "Từ đó viết thế nào?", [["T – I – S – C – H.", "(đánh vần từng chữ)"]]],
-    ["", "Wie bitte?", "Gì cơ? (khi nghe không rõ)", [["Noch einmal: Minh.", "Nhắc lại: Minh."]]],
-    ["", "Was ist die Hauptstadt von Österreich?", "Thủ đô của Áo là gì?", [["Die Hauptstadt von Österreich ist Wien.", "Thủ đô của Áo là Viên."]]],
-    ["", "Wie viel ist drei plus vier?", "Ba cộng bốn là bao nhiêu?", [["Drei plus vier ist sieben.", "Ba cộng bốn là bảy."]]],
-    ["", "Wo ist die Rechnung?", "Hóa đơn ở đâu?", [["Die Rechnung ist hier.", "Hóa đơn ở đây."]]]
+  { icon: "💪", t: "Biết làm gì?", de: "können", rows: [
+    ["Kannst du toll Ski fahren?", "Können Sie toll Ski fahren?", "Bạn có trượt tuyết giỏi không?", [["Ja, ich kann toll Ski fahren.", "Có, tôi trượt tuyết giỏi."], ["Nein, ich kann nicht Ski fahren.", "Không, tôi không biết trượt tuyết."]]],
+    ["Was kannst du gut machen?", "Was können Sie gut machen?", "Bạn làm giỏi việc gì?", [["Ich kann gut kochen.", "Tôi nấu ăn giỏi."]]]
   ] }
 ];
 
@@ -3063,15 +3068,14 @@ $("#fShuffle").onclick = () => buildDeck(true);
 
 /* ---------- Summary cards ---------- */
 const Q = { person: "", hide: false };
-const PERSONS = { du: "du", Sie: "Sie", er: "er / sie", ihr: "ihr" };
 function renderFragen() {
   const nq = norm($("#qSearch").value);
-  const hit = ([p, de, vi, as]) => (!Q.person || p === Q.person) && (!nq || norm([de, vi, ...as.flat()].join(" ")).includes(nq));
+  const hit = row => !nq || norm(row.flat(2).join(" ")).includes(nq);
   const groups = FRAGEN.map(g => ({ ...g, rows: g.rows.filter(hit) })).filter(g => g.rows.length);
   $("#fragen").className = Q.hide ? "qa-hide" : "";
   $("#fragen").innerHTML = groups.map(g => `<div class="panel qa"><h2><span aria-hidden="true">${g.icon}</span> ${esc(g.t)} <span class="muted" lang="de">/ ${esc(g.de)}</span></h2>
-    ${g.rows.map(([p, de, vi, as]) => `<div class="qa-row">
-      <div><span class="de" lang="de">${esc(de)}</span>${sayBtn(de)}${p ? `<span class="qa-p">${PERSONS[p]}</span>` : ""}<div class="vi">${esc(vi)}</div></div>
+    ${g.rows.map(([du, Sie, vi, as]) => `<div class="qa-row">
+      <div>${(Sie ? [["du", du], ["Sie", Sie]].filter(([p]) => !Q.person || p === Q.person) : [["", du]]).map(([p, q]) => `<div class="qa-q"><span class="de" lang="de">${esc(q)}</span>${sayBtn(q)}${p ? `<span class="qa-p">${p}</span>` : ""}</div>`).join("")}<div class="vi">${esc(vi)}</div></div>
       <div class="qa-a">${as.map(([a, v]) => `<div><span class="qa-t"><span class="de" lang="de">${esc(a)}</span>${sayBtn(a)}</span><div class="vi">${esc(v)}</div></div>`).join("")}</div>
     </div>`).join("")}</div>`).join("") || `<div class="sheet empty">Không tìm thấy câu hỏi phù hợp.</div>`;
 }
@@ -3088,7 +3092,7 @@ function conjugate([inf, , special]) {
   if (special) { f[1] = special.du; f[2] = special.er; }
   return f;
 }
-let kGroup = "";
+let kGroup = "", kFull = "";
 function renderKonj() {
   const nq = norm($("#kSearch").value);
   const groups = KONJUGATION.filter(g => !kGroup || g.id === kGroup)
@@ -3096,12 +3100,13 @@ function renderKonj() {
   const pron = ["ich", "du", "er", "wir", "ihr", "sie"];
   $("#konj").innerHTML = groups.map(g => `<div class="panel qa"><h2>${esc(g.t)} <span class="muted" lang="de">/ ${esc(g.de)}</span></h2>
     <div class="tbl-wrap"><table class="konj">
-      <thead><tr><th>Động từ</th><th>ich</th><th>du</th><th>er/sie/es</th><th>wir</th><th>ihr</th><th>sie/Sie</th></tr></thead>
+      <thead><tr><th>Động từ</th><th>ich</th><th>du</th><th>er/sie/es</th><th>wir</th><th>ihr</th><th><span class="lang">sie/</span>Sie</th></tr></thead>
       <tbody>${g.verbs.map(v => { const f = conjugate(v), sp = g.id === "regel" ? [] : Array.isArray(v[2]) ? (v[0] === "sein" ? [0, 1, 2, 3, 4, 5] : [0, 1, 2]) : [1, 2];
-        return `<tr><td><span class="de" lang="de">${esc(v[0])}</span>${sayBtn(f.map((x, i) => pron[i] + " " + x.replace(" …", "")).join(", "))}<div class="muted">${esc(v[1])}</div></td>${f.map((x, i) => `<td lang="de">${sp.includes(i) ? `<b class="g-die">${esc(x)}</b>` : esc(x)}</td>`).join("")}</tr>`; }).join("")}</tbody>
+        return `<tr><td><span class="de" lang="de">${esc(v[0])}</span>${sayBtn(f.map((x, i) => pron[i] + " " + x.replace(" …", "")).filter((x, i) => kFull || [0, 1, 5].includes(i)).join(", "))}<div class="muted">${esc(v[1])}</div></td>${f.map((x, i) => `<td lang="de">${sp.includes(i) ? `<b class="g-die">${esc(x)}</b>` : esc(x)}</td>`).join("")}</tr>`; }).join("")}</tbody>
     </table></div></div>`).join("") || `<div class="sheet empty">Không tìm thấy động từ này.</div>`;
 }
 $("#kSearch").oninput = renderKonj;
+$("#kFull").onclick = e => { const b = e.target.closest("button"); if (!b) return; kFull = b.dataset.full; setSeg($("#kFull"), "full", kFull); $("#v-konjugation").classList.toggle("kurz", !kFull); renderKonj(); };
 $("#kGroup").onclick = e => { const b = e.target.closest("button"); if (!b) return; kGroup = b.dataset.k; setSeg($("#kGroup"), "k", kGroup); renderKonj(); };
 
 /* ---------- Boot ---------- */
