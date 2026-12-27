@@ -1816,7 +1816,7 @@ const LESSONS = [
       { de: "Theater", vi: "nhà hát", g: "das", pl: "Theater" },
       { de: "Restaurant", vi: "nhà hàng", g: "das", pl: "Restaurants" },
       { de: "Zoo", vi: "sở thú", g: "der", pl: "Zoos" },
-      { de: "Disko", vi: "vũ trường", g: "die", pl: "Diskos" },
+      { de: "Disko", alt: "Disco", vi: "vũ trường", g: "die", pl: "Diskos" },
       { de: "Hausaufgabe", vi: "bài tập về nhà", g: "die", pl: "Hausaufgaben" }
     ],
     sentences: [
@@ -1903,6 +1903,55 @@ const LESSONS = [
       { vi: "Bạn có thích đạp xe không?", de: "Fährst du gern Rad?" },
       { vi: "Không, tôi không thích trượt tuyết.", de: "Nein, ich fahre nicht gern Ski." },
       { vi: "Tôi thích đọc sách và gặp bạn bè.", de: "Ich lese gern und treffe Freunde." }
+    ]
+  },
+  {
+    id: "stadt", icon: "🏙️",
+    title: "In der Stadt",
+    vi: "Trong thành phố: các địa điểm vui chơi, ăn uống",
+    theory: `
+      <p><b>In der Stadt</b> = trong thành phố. Trong bài tập, chữ cái trước dấu phẩy là mạo từ viết tắt: <b class="g-der">r = der</b> · <b class="g-die">e = die</b> · <b class="g-das">s = das</b>. Ví dụ: <i>s, Kino</i> = <i>das Kino</i>.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Mạo từ</th><th>Địa điểm</th><th>Đi đến đó: gehen + …</th></tr></thead>
+        <tbody>
+          <tr><td><b class="g-der">der</b></td><td>Zoo · Park</td><td><b>in den</b> Zoo / Park</td></tr>
+          <tr><td><b class="g-die">die</b></td><td>Ausstellung · Disco · Kneipe · Bar</td><td><b>in die</b> Ausstellung / Disco / Kneipe / Bar</td></tr>
+          <tr><td><b class="g-das">das</b></td><td>Kino · Theater · Museum · Café · Schwimmbad · Konzert · Restaurant</td><td><b>ins</b> (= in das) Kino / Theater / Museum / Café / Schwimmbad / Konzert / Restaurant</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Mẹo:</b> nói đi đến đâu thì dùng <b>Akkusativ</b>, nên chỉ có <b class="g-der">der</b> đổi thành <b class="g-der">den</b>: <i>der Park → Ich gehe <b>in den</b> Park.</i></p>
+      <p><b>Dễ nhầm:</b><br>
+         <b>Café</b> = quán cà phê, bánh ngọt · <b>Kneipe</b> = quán bia, quán rượu bình dân · <b>Bar</b> = quán bar, cocktail · <b>Restaurant</b> = nhà hàng ăn uống.<br>
+         <b>Museum</b> = bảo tàng (tòa nhà) · <b>Ausstellung</b> = cuộc triển lãm (thường ở trong bảo tàng).<br>
+         <b>Disco</b> và <b>Disko</b> là một từ, viết cách nào cũng đúng.</p>
+      <p><b>Số nhiều đặc biệt:</b> das Museum → die Mus<b>een</b> · das Schwimmbad → die Schwimmb<b>ä</b>d<b>er</b> · das Theater → die Theater (không đổi).</p>
+      <p><b>Đáp án bài „Ergänzen Sie“ (hình 1–8):</b> 1. die Ausstellung · 2. das Café · 3. das Restaurant · 4. die Kneipe · 5. die Disco · 6. die Bar · 7. das Museum · 8. das Kino</p>`,
+    vocab: [
+      { de: "Kino", vi: "rạp chiếu phim", g: "das", pl: "Kinos" },
+      { de: "Theater", vi: "nhà hát", g: "das", pl: "Theater" },
+      { de: "Museum", vi: "bảo tàng", g: "das", pl: "Museen" },
+      { de: "Café", vi: "quán cà phê", g: "das", pl: "Cafés" },
+      { de: "Ausstellung", vi: "cuộc triển lãm", g: "die", pl: "Ausstellungen" },
+      { de: "Disko", alt: "Disco", vi: "vũ trường", g: "die", pl: "Diskos" },
+      { de: "Schwimmbad", vi: "hồ bơi, bể bơi", g: "das", pl: "Schwimmbäder" },
+      { de: "Zoo", vi: "sở thú", g: "der", pl: "Zoos" },
+      { de: "Konzert", vi: "buổi hòa nhạc", g: "das", pl: "Konzerte" },
+      { de: "Kneipe", vi: "quán bia, quán rượu (bình dân)", g: "die", pl: "Kneipen" },
+      { de: "Restaurant", vi: "nhà hàng", g: "das", pl: "Restaurants" },
+      { de: "Bar", vi: "quán bar", g: "die", pl: "Bars" },
+      { de: "Park", vi: "công viên", g: "der", pl: "Parks" },
+      { de: "in der Stadt", vi: "trong thành phố", g: "" }
+    ],
+    sentences: [
+      { vi: "Tôi đi quán cà phê.", de: "Ich gehe ins Café." },
+      { vi: "Tôi thích đi công viên.", de: "Ich gehe gern in den Park." },
+      { vi: "Chúng tôi đi hồ bơi hai lần một tuần.", de: "Wir gehen zweimal pro Woche ins Schwimmbad." },
+      { vi: "Thỉnh thoảng tôi đi xem hòa nhạc.", de: "Manchmal gehe ich ins Konzert. | Ich gehe manchmal ins Konzert." },
+      { vi: "Cô ấy đi xem triển lãm.", de: "Sie geht in die Ausstellung." },
+      { vi: "Anh ấy thường đi quán bia (bình dân).", de: "Er geht oft in die Kneipe." },
+      { vi: "Tôi không bao giờ đi quán bar.", de: "Ich gehe nie in die Bar." },
+      { vi: "Cuối tuần chúng tôi đi sở thú.", de: "Am Wochenende gehen wir in den Zoo. | Wir gehen am Wochenende in den Zoo." },
+      { vi: "Tôi thấy bảo tàng này (das Museum) đẹp.", de: "Ich finde das Museum schön." },
+      { vi: "Tôi muốn đi nhà hát.", de: "Ich will ins Theater gehen." }
     ]
   }
 ];
@@ -2315,6 +2364,17 @@ const DIALOGS = {
       ["A", "Ja, ein bisschen. Was kannst du gut machen?", "Có, một chút. Còn bạn làm giỏi việc gì?"],
       ["B", "Ich kann gut kochen. Ich koche jeden Tag!", "Mình nấu ăn giỏi. Ngày nào mình cũng nấu!"]
     ]}
+  ],
+  stadt: [
+    { t: "Đi đâu trong thành phố?", tip: "Thay bằng địa điểm khác: ins Café, ins Konzert, in die Bar, in den Zoo … Nhớ: der → in den, die → in die, das → ins.", lines: [
+      ["A", "Was machst du am Wochenende?", "Cuối tuần bạn làm gì?"],
+      ["B", "Ich gehe in den Park. Und du?", "Mình đi công viên. Còn bạn?"],
+      ["A", "Ich gehe ins Schwimmbad. Ich schwimme gern.", "Mình đi hồ bơi. Mình thích bơi."],
+      ["B", "Gehst du oft ins Museum?", "Bạn có hay đi bảo tàng không?"],
+      ["A", "Nein, nicht so oft. Ich gehe gern ins Konzert.", "Không, không hay lắm. Mình thích đi xem hòa nhạc."],
+      ["B", "Super! Gehen wir am Samstag ins Konzert?", "Tuyệt! Thứ Bảy mình đi xem hòa nhạc nhé?"],
+      ["A", "Ja, gern!", "Ừ, đi chứ!"]
+    ]}
   ]
 };
 
@@ -2485,7 +2545,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-say]
 const sayBtn = t => `<button class="speak" data-say="${esc(t)}" aria-label="Nghe phát âm: ${esc(t)}">▶ nghe</button>`;
 
 function norm(s) {
-  return s.toLowerCase().replace(/[’']/g, "'").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+  return s.toLowerCase().replace(/[’']/g, "'").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/é/g, "e")
     .replace(/[.,!?;:"„“«»]/g, " ").replace(/\s+/g, " ").trim();
 }
 
@@ -2801,7 +2861,7 @@ const PICS = {
   "essen": "🍽️", "schlafen": "😴", "sprechen": "🗣️", "sehen": "👀", "lieben": "❤️",
   "besuchen": "🏡", "lernen": "📚", "Deutsch lernen": "🇩🇪", "in die Disko gehen": "🪩", "ins Museum gehen": "🏛️", "ins Theater gehen": "🎭",
   "ins Restaurant gehen": "🍽️", "in den Zoo gehen": "🦁", "Karten spielen": "🃏", "Zeitung lesen": "📰", "Hausaufgaben machen": "📝",
-  "Museum": "🏛️", "Theater": "🎭", "Restaurant": "🍽️", "Zoo": "🦁", "Disko": "🪩", "Hausaufgabe": "📝", "Woche": "🗓️", "Monat": "🗓️", "Tag": "☀️"
+  "Museum": "🏛️", "Theater": "🎭", "Restaurant": "🍽️", "Zoo": "🦁", "Disko": "🪩", "Kino": "🎬", "Café": "☕", "Schwimmbad": "🏊", "Konzert": "🎶", "Kneipe": "🍺", "Bar": "🍸", "Park": "🌳", "Hausaufgabe": "📝", "Woche": "🗓️", "Monat": "🗓️", "Tag": "☀️"
 };
 /* Động từ trong bài kiểm tra: thêm động từ mới vào đây. Từ không có mạo từ và không nằm trong danh sách nào sẽ vào nhóm "từ khác" */
 const VERBS = new Set(["buchstabieren", "ankreuzen", "sprechen", "lauten", "kommen", "wohnen", "leben", "heißen", "kochen", "haben", "sein", "arbeiten", "machen", "konjugieren",
@@ -2831,7 +2891,7 @@ const testWords = l => l.vocab.flatMap(v => {
   /* Bankangestellter: có mạo từ xác định thì thành der Bankangestellte */
   if (v.femNoArt) return jobPair(v, v.fem, v.fem).map(n => n.sex === "nam" ? { ...n, note: `der ${v.fem}, nhưng ein ${v.de}` } : n);
   if (v.fem) return jobPair(v, v.de, v.fem);
-  if (v.g) return [{ de: v.de, g: v.g, pl: v.pl, vi: v.vi, sex: "", kind: "noun", cat: COUNTRIES_WITH_ARTICLE.has(v.de) ? "name" : "" }];
+  if (v.g) return [{ de: v.de, g: v.g, pl: v.pl, vi: v.vi, sex: "", kind: "noun", ...(v.alt && { alt: v.alt }), cat: COUNTRIES_WITH_ARTICLE.has(v.de) ? "name" : "" }];
   const kind = ADJECTIVES.has(v.de) ? "adj" : VERBS.has(v.de) ? "verb" : OTHER_WORDS.has(v.de) ? "other"
     : l.id === "zahlen" ? "num" : l.id === "laender" || l.id === "sprachen" ? "name" : "other";
   return [{ de: v.de, g: "", vi: v.vi, sex: "", kind, pron: kind === "other" && l.id === "verben", ...(v.de === "einhundert" && { alt: "hundert" }) }];
