@@ -2153,6 +2153,114 @@ const LESSONS = [
       { vi: "12:54 (informell, dùng kurz)", de: "Es ist kurz vor eins." },
       { vi: "19:43 (formell)", de: "Es ist neunzehn Uhr dreiundvierzig." }
     ]
+  },
+  {
+    id: "temporal", icon: "⏰",
+    title: "Temporale Präpositionen",
+    vi: "Giới từ chỉ thời gian: um, am, in der",
+    theory: `
+      <p><b>Temporale Präpositionen</b> = giới từ chỉ thời gian. Dùng để trả lời câu hỏi <i>Wann?</i> (Khi nào?).</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Giới từ</th><th>Đi với</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><b>um</b></td><td>Uhr – giờ</td><td>um 5.30 Uhr · um 9 Uhr</td></tr>
+          <tr><td><b>am</b> (= an dem)</td><td>Tageszeiten – buổi</td><td>am Morgen · am Mittag · am Abend</td></tr>
+          <tr><td><b>in der</b></td><td>riêng Nacht</td><td>in der Nacht</td></tr>
+          <tr><td><b>am</b></td><td>Wochentage – thứ</td><td>am Montag · am Dienstag</td></tr>
+          <tr><td><b>/</b> (không có giới từ)</td><td>heute + buổi</td><td>heute Morgen · heute Mittag · heute Abend</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Trật tự từ: Zeit trước, Ort sau</b> (thời gian đứng trước nơi chốn):<br>
+         <i>Ich gehe <b class="g-der">um 9 Uhr</b> <b class="g-die">ins Kino</b>.</i> = Tôi đi xem phim lúc 9 giờ.</p>
+      <p><b>Nếu có immer, oft, manchmal …</b> thì từ đó đứng <b>ngay sau động từ</b>, rồi mới tới thời gian:</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Chủ ngữ</th><th>Động từ</th><th>immer / oft …</th><th>Zeit</th><th>Ort</th></tr></thead>
+        <tbody>
+          <tr><td>Ich</td><td>gehe</td><td><b>oft</b></td><td>am Samstag</td><td>ins Kino.</td></tr>
+          <tr><td>Wir</td><td>gehen</td><td><b>immer</b></td><td>um 8 Uhr</td><td>ins Café.</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Đưa thời gian lên đầu câu</b> cũng được, khi đó động từ vẫn ở vị trí 2: <i><b>Um 9 Uhr</b> gehe ich ins Kino.</i></p>`,
+    vocab: [
+      { de: "Präposition", vi: "giới từ", g: "die", pl: "Präpositionen" },
+      { de: "um", vi: "vào lúc (+ giờ)", g: "" },
+      { de: "am", vi: "vào (+ thứ, buổi)", g: "" },
+      { de: "heute", vi: "hôm nay", g: "" },
+      { de: "heute Morgen", vi: "sáng nay", g: "" },
+      { de: "heute Mittag", vi: "trưa nay", g: "" },
+      { de: "heute Abend", vi: "tối nay", g: "" },
+      { de: "Ort", vi: "nơi chốn, địa điểm", g: "der", pl: "Orte" }
+    ],
+    sentences: [
+      { vi: "lúc 5:30 (viết bằng chữ, formell)", de: "um fünf Uhr dreißig" },
+      { vi: "vào buổi trưa", de: "am Mittag" },
+      { vi: "tối nay", de: "heute Abend" },
+      { vi: "vào thứ Ba", de: "am Dienstag" },
+      { vi: "Tôi đi xem phim lúc chín giờ.", de: "Ich gehe um neun Uhr ins Kino. | Um neun Uhr gehe ich ins Kino. | Ich gehe um 9 Uhr ins Kino. | Um 9 Uhr gehe ich ins Kino." },
+      { vi: "Tối nay chúng tôi đi nhà hàng.", de: "Heute Abend gehen wir ins Restaurant. | Wir gehen heute Abend ins Restaurant." },
+      { vi: "Tôi thường đi xem phim vào thứ Bảy.", de: "Ich gehe oft am Samstag ins Kino. | Ich gehe am Samstag oft ins Kino. | Am Samstag gehe ich oft ins Kino." },
+      { vi: "Cô ấy luôn đi công viên vào buổi sáng sớm.", de: "Sie geht immer am Morgen in den Park. | Sie geht am Morgen immer in den Park. | Am Morgen geht sie immer in den Park." },
+      { vi: "Sáng nay tôi học tiếng Đức.", de: "Heute Morgen lerne ich Deutsch. | Ich lerne heute Morgen Deutsch." }
+    ]
+  },
+  {
+    id: "essen", icon: "🍽️",
+    title: "Essen & Trinken",
+    vi: "Đồ ăn, đồ uống",
+    theory: `
+      <p><b>Ich habe Hunger.</b> = Tôi đói. · <b>Ich habe Durst.</b> = Tôi khát.<br>
+         Tiếng Đức nói "<b>có</b> cơn đói / cơn khát" nên dùng <b>haben</b>, không mạo từ. Phủ định: <i>Ich habe <b>keinen</b> Hunger.</i></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Mạo từ</th><th>Đồ ăn</th><th>Đồ uống</th></tr></thead>
+        <tbody>
+          <tr><td><b class="g-der">der</b></td><td>Apfel · Fisch · Käse · Schinken · Kuchen · Salat · Reis</td><td>Tee · Wein · Kaffee</td></tr>
+          <tr><td><b class="g-die">die</b></td><td>Kartoffel · Suppe · Orange · Tomate · Schokolade</td><td>Milch</td></tr>
+          <tr><td><b class="g-das">das</b></td><td>Rindfleisch · Schweinefleisch · Hähnchen · Brot</td><td>Bier</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Mẹo nhớ mạo từ:</b> từ ghép với <b>-fleisch</b> (thịt) luôn là <b class="g-das">das</b>; đuôi <b>-chen</b> luôn là <b class="g-das">das</b> (das Hähn<b>chen</b>). Đồ uống có cồn thường là <b class="g-der">der</b> (der Wein), nhưng <b class="g-das">das</b> Bier.</p>
+      <p><b>Số nhiều:</b> der Apfel → die <b>Ä</b>pfel · die Kartoffel → die Kartoffel<b>n</b> · die Orange → die Orange<b>n</b> · die Tomate → die Tomate<b>n</b> · das Brot → die Brot<b>e</b> · der Salat → die Salat<b>e</b> · das Hähnchen → die Hähnchen (không đổi).<br>
+         Reis, Milch, Rindfleisch, Schweinefleisch … thường chỉ dùng <b>số ít</b>.</p>
+      <p><b>Frohe Weihnachten!</b> = Chúc mừng Giáng sinh!</p>`,
+    vocab: [
+      { de: "Essen", vi: "đồ ăn, bữa ăn", g: "das" },
+      { de: "Apfel", vi: "quả táo", g: "der", pl: "Äpfel" },
+      { de: "Kartoffel", vi: "củ khoai tây", g: "die", pl: "Kartoffeln" },
+      { de: "Rindfleisch", vi: "thịt bò", g: "das" },
+      { de: "Schweinefleisch", vi: "thịt heo, thịt lợn", g: "das" },
+      { de: "Hähnchen", vi: "thịt gà, gà (món ăn)", g: "das", pl: "Hähnchen" },
+      { de: "Fisch", vi: "cá", g: "der", pl: "Fische" },
+      { de: "Käse", vi: "phô mai", g: "der" },
+      { de: "Schinken", vi: "giăm bông", g: "der", pl: "Schinken" },
+      { de: "Kuchen", vi: "bánh ngọt", g: "der", pl: "Kuchen" },
+      { de: "Suppe", vi: "súp, canh", g: "die", pl: "Suppen" },
+      { de: "Orange", vi: "quả cam", g: "die", pl: "Orangen" },
+      { de: "Tomate", vi: "quả cà chua", g: "die", pl: "Tomaten" },
+      { de: "Schokolade", vi: "sô-cô-la", g: "die", pl: "Schokoladen" },
+      { de: "Brot", vi: "bánh mì", g: "das", pl: "Brote" },
+      { de: "Salat", vi: "rau trộn, xà lách", g: "der", pl: "Salate" },
+      { de: "Reis", vi: "cơm, gạo", g: "der" },
+      { de: "Tee", vi: "trà", g: "der", pl: "Tees" },
+      { de: "Bier", vi: "bia", g: "das", pl: "Biere" },
+      { de: "Milch", vi: "sữa", g: "die" },
+      { de: "Wein", vi: "rượu vang", g: "der", pl: "Weine" },
+      { de: "Hunger", vi: "cơn đói", g: "der" },
+      { de: "Durst", vi: "cơn khát", g: "der" },
+      { de: "Hunger haben", vi: "đói (ich habe Hunger)", g: "" },
+      { de: "Durst haben", vi: "khát (ich habe Durst)", g: "" },
+      { de: "Frohe Weihnachten!", vi: "Chúc mừng Giáng sinh!", g: "" }
+    ],
+    sentences: [
+      { vi: "Tôi đói.", de: "Ich habe Hunger." },
+      { vi: "Tôi khát.", de: "Ich habe Durst." },
+      { vi: "Bạn có đói không?", de: "Hast du Hunger?" },
+      { vi: "Tôi không khát.", de: "Ich habe keinen Durst." },
+      { vi: "Tôi thích ăn cá.", de: "Ich esse gern Fisch." },
+      { vi: "Anh ấy không thích ăn thịt heo.", de: "Er isst nicht gern Schweinefleisch." },
+      { vi: "Bạn có thích ăn sô-cô-la không?", de: "Isst du gern Schokolade?" },
+      { vi: "Tôi mua một quả táo.", de: "Ich kaufe einen Apfel." },
+      { vi: "Chúng tôi cần khoai tây và cà chua.", de: "Wir brauchen Kartoffeln und Tomaten. | Wir brauchen Tomaten und Kartoffeln." },
+      { vi: "Tôi lấy một phần súp.", de: "Ich nehme eine Suppe." },
+      { vi: "Tôi thấy bánh ngọt này (der Kuchen) ngon/tốt.", de: "Ich finde den Kuchen gut." },
+      { vi: "Chúc mừng Giáng sinh!", de: "Frohe Weihnachten!" }
+    ]
   }
 ];
 
@@ -2605,6 +2713,28 @@ const DIALOGS = {
       ["B", "Nein, sieben Uhr dreißig.", "Không, bảy giờ ba mươi."],
       ["A", "Ah, halb acht! Danke!", "À, bảy giờ rưỡi! Cảm ơn!"],
       ["B", "Bitteschön!", "Không có gì!"]
+    ]}
+  ],
+  temporal: [
+    { t: "Wann gehst du …?", tip: "Đổi giờ, thứ và địa điểm. Nhớ: um + giờ, am + thứ / buổi, thời gian trước nơi chốn.", lines: [
+      ["A", "Was machst du heute Abend?", "Tối nay bạn làm gì?"],
+      ["B", "Ich gehe um 8 Uhr ins Kino. Hast du Zeit?", "Mình đi xem phim lúc 8 giờ. Bạn có thời gian không?"],
+      ["A", "Nein, leider nicht. Ich lerne am Abend immer Deutsch.", "Không, tiếc quá. Buổi tối mình luôn học tiếng Đức."],
+      ["B", "Und am Samstag?", "Còn thứ Bảy thì sao?"],
+      ["A", "Am Samstag habe ich Zeit!", "Thứ Bảy mình có thời gian!"],
+      ["B", "Super! Gehen wir um 10 Uhr in den Park?", "Tuyệt! 10 giờ mình đi công viên nhé?"],
+      ["A", "Ja, gern. Bis bald!", "Ừ, đi chứ. Hẹn sớm gặp lại!"]
+    ]}
+  ],
+  essen: [
+    { t: "Ich habe Hunger!", tip: "Thay bằng món bạn thích. Dùng: Ich esse gern … / Ich esse nicht gern …", lines: [
+      ["A", "Ich habe Hunger!", "Mình đói!"],
+      ["B", "Ich auch. Gehen wir ins Restaurant?", "Mình cũng vậy. Mình đi nhà hàng nhé?"],
+      ["A", "Super Idee! Isst du gern Fisch?", "Ý hay đó! Bạn có thích ăn cá không?"],
+      ["B", "Nein, ich esse nicht gern Fisch. Ich nehme Hähnchen und Reis. Und du?", "Không, mình không thích cá. Mình lấy thịt gà và cơm. Còn bạn?"],
+      ["A", "Ich nehme Rindfleisch und Kartoffeln. Und ich habe Durst!", "Mình lấy thịt bò và khoai tây. Mình khát nữa!"],
+      ["B", "Ich nehme einen Tee.", "Mình lấy một ly trà."],
+      ["A", "Und ich nehme ein Bier.", "Còn mình lấy một ly bia."]
     ]}
   ]
 };
@@ -3101,7 +3231,9 @@ const PICS = {
   "essen": "🍽️", "schlafen": "😴", "sprechen": "🗣️", "sehen": "👀", "lieben": "❤️",
   "besuchen": "🏡", "lernen": "📚", "Deutsch lernen": "🇩🇪", "in die Disko gehen": "🪩", "ins Museum gehen": "🏛️", "ins Theater gehen": "🎭",
   "ins Restaurant gehen": "🍽️", "in den Zoo gehen": "🦁", "Karten spielen": "🃏", "Zeitung lesen": "📰", "Hausaufgaben machen": "📝",
-  "Museum": "🏛️", "Theater": "🎭", "Restaurant": "🍽️", "Zoo": "🦁", "Disko": "🪩", "Kino": "🎬", "Café": "🍰", "Kaffee": "☕", "Nacht": "🌙", "Radio": "📻", "Bahnhof": "🚉", "Schwimmbad": "🏊", "Konzert": "🎶", "Kneipe": "🍺", "Bar": "🍸", "Park": "🌳", "Hausaufgabe": "📝", "Woche": "🗓️", "Monat": "🗓️", "Tag": "☀️"
+  "Museum": "🏛️", "Theater": "🎭", "Restaurant": "🍽️", "Zoo": "🦁", "Disko": "🪩", "Kino": "🎬", "Café": "🥐", "Kaffee": "☕", "Nacht": "🌙", "Radio": "📻", "Bahnhof": "🚉",
+  "Kartoffel": "🥔", "Rindfleisch": "🥩", "Schweinefleisch": "🐖", "Hähnchen": "🍗", "Fisch": "🐟", "Käse": "🧀", "Schinken": "🥓", "Kuchen": "🍰", "Suppe": "🍲", "Orange": "🍊", "Tomate": "🍅",
+  "Schokolade": "🍫", "Brot": "🍞", "Salat": "🥗", "Reis": "🍚", "Tee": "🍵", "Bier": "🍺", "Milch": "🥛", "Wein": "🍷", "Schwimmbad": "🏊", "Konzert": "🎶", "Kneipe": "🍻", "Bar": "🍸", "Park": "🌳", "Hausaufgabe": "📝", "Woche": "🗓️", "Monat": "🗓️", "Tag": "☀️"
 };
 /* Động từ trong bài kiểm tra: thêm động từ mới vào đây. Từ không có mạo từ và không nằm trong danh sách nào sẽ vào nhóm "từ khác" */
 const VERBS = new Set(["buchstabieren", "ankreuzen", "sprechen", "lauten", "kommen", "wohnen", "leben", "heißen", "kochen", "haben", "sein", "arbeiten", "machen", "konjugieren",
@@ -3109,7 +3241,7 @@ const VERBS = new Set(["buchstabieren", "ankreuzen", "sprechen", "lauten", "komm
   "schwimmen", "backen", "Musik hören", "spazieren gehen", "malen", "Tennis spielen", "Gitarre spielen", "Fußball spielen", "Schach spielen", "Ski fahren", "Rad fahren", "einkaufen gehen",
   "ins Kino gehen", "stricken", "tanzen", "beschreiben", "finden", "verkaufen", "lieben", "essen", "schlafen", "treffen", "geben", "sehen", "fahren", "surfen", "hören", "spielen",
   "besuchen", "lernen", "Deutsch lernen", "in die Disko gehen", "ins Museum gehen", "ins Theater gehen", "ins Restaurant gehen", "in den Zoo gehen",
-  "Karten spielen", "Zeitung lesen", "Hausaufgaben machen", "können", "Zeit haben", "in die Stadt gehen"]);
+  "Karten spielen", "Zeitung lesen", "Hausaufgaben machen", "können", "Zeit haben", "in die Stadt gehen", "Hunger haben", "Durst haben"]);
 const COUNTRIES_WITH_ARTICLE = new Set(["Schweiz", "Niederlande", "Türkei", "USA", "Irak", "Iran"]);
 const OTHER_WORDS = new Set(["ein bisschen", "Welche?", "Wie viele?"]);
 /* Nghĩa gần giống từ khác nhưng không thay thế được (nein ≠ nicht, sein ≠ lauten) */
