@@ -1953,6 +1953,206 @@ const LESSONS = [
       { vi: "Tôi thấy bảo tàng này (das Museum) đẹp.", de: "Ich finde das Museum schön." },
       { vi: "Tôi muốn đi nhà hát.", de: "Ich will ins Theater gehen." }
     ]
+  },
+  {
+    id: "verabredung", icon: "🤝",
+    title: "Wohin gehst du? – Verabredung",
+    vi: "Rủ nhau đi chơi: Đi đâu? Có thời gian không?",
+    theory: `
+      <p><b>Wohin gehst du?</b> = Bạn đi đâu? Trả lời: <i>Ich gehe <b>in</b> + mạo từ + địa điểm</i>.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Giống</th><th>Ich gehe …</th><th>Địa điểm</th></tr></thead>
+        <tbody>
+          <tr><td><b class="g-das">das</b> (s)</td><td><b>in das = ins</b> …</td><td>Kino · Theater · Restaurant · Museum · Konzert · Café</td></tr>
+          <tr><td><b class="g-die">die</b> (f)</td><td><b>in die</b> …</td><td>Stadt · Disco · Kneipe · Oper</td></tr>
+          <tr><td><b class="g-der">der</b> (m)</td><td><b>in den</b> …</td><td>Zoo · Park</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Hast du Zeit?</b> = Bạn có thời gian không?<br>
+         → <i>Ja, ich habe Zeit.</i> · <i>Nein, ich habe <b>keine</b> Zeit.</i><br>
+         → <i>Nein, ich habe <b>leider</b> keine Zeit.</i> – thêm <b>leider</b> (thật tiếc) thì <b>lịch sự hơn</b>.</p>
+      <p><b>Đồng ý lời rủ:</b> <i>Super Idee! Wann denn?</i> = Ý hay đó! Khi nào vậy? (<i>denn</i> làm câu hỏi tự nhiên, thân thiện hơn.)</p>
+      <p><b>Café ≠ Kaffee:</b> <b class="g-das">das</b> Caf<b>é</b> = quán cà phê (nhấn âm <b>cuối</b>) · <b class="g-der">der</b> K<b>a</b>ffee = cà phê để uống (nhấn âm <b>đầu</b>).</p>
+      <p><b>sehen</b> (nhìn, gặp): ich sehe · du s<b>ie</b>hst · er/sie/es s<b>ie</b>ht · ihr seht · wir/sie/Sie sehen.</p>
+      <p><b>Hẹn gặp lại:</b> <i>Wir sehen uns <b>bald</b>.</i> = <i>Wir treffen uns bald.</i> = Chúng ta sẽ sớm gặp nhau. (<i>bald</i> = sớm, sắp; <i>uns</i> ở đây = nhau) · <i>Bis bald!</i> = Hẹn sớm gặp lại!</p>`,
+    vocab: [
+      { de: "Wohin?", vi: "đi đâu?", g: "" },
+      { de: "Oper", vi: "nhà hát opera", g: "die", pl: "Opern" },
+      { de: "in die Stadt gehen", vi: "đi vào trung tâm thành phố", g: "" },
+      { de: "Zeit haben", vi: "có thời gian", g: "" },
+      { de: "leider", vi: "thật tiếc, đáng tiếc", g: "" },
+      { de: "Kaffee", vi: "cà phê (đồ uống)", g: "der" },
+      { de: "Idee", vi: "ý tưởng", g: "die", pl: "Ideen" },
+      { de: "Super Idee!", vi: "Ý hay đó!", g: "" },
+      { de: "Wann denn?", vi: "Khi nào vậy?", g: "" },
+      { de: "begeistert", vi: "hào hứng, phấn khích", g: "" },
+      { de: "bald", vi: "sớm, sắp (trong tương lai gần)", g: "" },
+      { de: "Bis bald!", vi: "Hẹn sớm gặp lại!", g: "" },
+      { de: "Wir sehen uns bald.", vi: "Chúng ta sẽ sớm gặp nhau.", g: "" }
+    ],
+    sentences: [
+      { vi: "Bạn đi đâu?", de: "Wohin gehst du?" },
+      { vi: "Tôi đi vào trung tâm thành phố.", de: "Ich gehe in die Stadt." },
+      { vi: "Tôi đi xem opera.", de: "Ich gehe in die Oper." },
+      { vi: "Tôi đi quán cà phê.", de: "Ich gehe ins Café." },
+      { vi: "Tôi đi công viên.", de: "Ich gehe in den Park." },
+      { vi: "Bạn có thời gian không?", de: "Hast du Zeit?" },
+      { vi: "Có, tôi có thời gian.", de: "Ja, ich habe Zeit." },
+      { vi: "Không, tiếc là tôi không có thời gian.", de: "Nein, ich habe leider keine Zeit. | Nein, leider habe ich keine Zeit." },
+      { vi: "Ý hay đó! Khi nào vậy?", de: "Super Idee! Wann denn?" },
+      { vi: "Chúng ta sẽ sớm gặp nhau.", de: "Wir sehen uns bald. | Wir treffen uns bald." },
+      { vi: "Tôi rất hào hứng.", de: "Ich bin begeistert." }
+    ]
+  },
+  {
+    id: "wochentage", icon: "🗓️",
+    title: "Wochentage & Tageszeiten",
+    vi: "Các thứ trong tuần, các buổi trong ngày",
+    theory: `
+      <p><b>Wochentage</b> (các thứ trong tuần) đều là <b class="g-der">der</b>, đi với <b>am</b>: <i><b>am</b> Montag</i> = vào thứ Hai.</p>
+      <p>Montag · Dienstag · Mittwoch · Donnerstag · Freitag · Samstag · Sonntag<br>
+         <b>Phát âm:</b> M<b>o</b>ntag là ô dài; D<b>o</b>nnerstag và S<b>o</b>nntag là o ngắn. Chỉ có <b>Mittwoch</b> không có đuôi -tag.</p>
+      <p><b>Tageszeiten</b> (các buổi trong ngày):</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Buổi</th><th>Nghĩa</th><th>Vào buổi …</th></tr></thead>
+        <tbody>
+          <tr><td><b class="g-der">der</b> Morgen</td><td>sáng sớm</td><td><b>am</b> Morgen</td></tr>
+          <tr><td><b class="g-der">der</b> Vormittag</td><td>buổi sáng (khoảng 8 giờ đến trưa)</td><td><b>am</b> Vormittag</td></tr>
+          <tr><td><b class="g-der">der</b> Mittag</td><td>buổi trưa (khoảng 12 giờ)</td><td><b>am</b> Mittag</td></tr>
+          <tr><td><b class="g-der">der</b> Nachmittag</td><td>buổi chiều</td><td><b>am</b> Nachmittag</td></tr>
+          <tr><td><b class="g-der">der</b> Abend</td><td>buổi tối</td><td><b>am</b> Abend</td></tr>
+          <tr><td><b class="g-die">die</b> Nacht</td><td>ban đêm</td><td><b class="g-die">in der</b> Nacht (không dùng am!)</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Ghép thứ + buổi:</b> <b>am + Wochentag + Tageszeit</b>, viết liền một từ: <i>am <b>Dienstagabend</b></i> = vào tối thứ Ba.<br>
+         Riêng ban đêm nói tách ra: <i>am Montag <b>in der Nacht</b></i> = vào đêm thứ Hai.</p>
+      <p><b>z. B.</b> = <i>zum Beispiel</i> = ví dụ.</p>`,
+    vocab: [
+      { de: "Wochentag", vi: "ngày trong tuần, thứ", g: "der", pl: "Wochentage" },
+      { de: "Montag", vi: "thứ Hai", g: "der", pl: "Montage" },
+      { de: "Dienstag", vi: "thứ Ba", g: "der", pl: "Dienstage" },
+      { de: "Mittwoch", vi: "thứ Tư", g: "der", pl: "Mittwoche" },
+      { de: "Donnerstag", vi: "thứ Năm", g: "der", pl: "Donnerstage" },
+      { de: "Freitag", vi: "thứ Sáu", g: "der", pl: "Freitage" },
+      { de: "Samstag", vi: "thứ Bảy", g: "der", pl: "Samstage" },
+      { de: "Sonntag", vi: "Chủ nhật", g: "der", pl: "Sonntage" },
+      { de: "Tageszeit", vi: "buổi trong ngày", g: "die", pl: "Tageszeiten" },
+      { de: "Morgen", vi: "sáng sớm", g: "der", pl: "Morgen" },
+      { de: "Vormittag", vi: "buổi sáng (khoảng 8 giờ đến trưa)", g: "der", pl: "Vormittage" },
+      { de: "Mittag", vi: "buổi trưa", g: "der", pl: "Mittage" },
+      { de: "Nachmittag", vi: "buổi chiều", g: "der", pl: "Nachmittage" },
+      { de: "Abend", vi: "buổi tối", g: "der", pl: "Abende" },
+      { de: "Nacht", vi: "ban đêm", g: "die", pl: "Nächte" },
+      { de: "in der Nacht", vi: "vào ban đêm", g: "" },
+      { de: "zum Beispiel", vi: "ví dụ (viết tắt: z. B.)", g: "" }
+    ],
+    sentences: [
+      { vi: "vào thứ Hai", de: "am Montag" },
+      { vi: "vào thứ Tư", de: "am Mittwoch" },
+      { vi: "vào buổi chiều", de: "am Nachmittag" },
+      { vi: "vào ban đêm", de: "in der Nacht" },
+      { vi: "vào tối thứ Ba", de: "am Dienstagabend" },
+      { vi: "vào chiều thứ Sáu", de: "am Freitagnachmittag" },
+      { vi: "vào đêm thứ Hai", de: "am Montag in der Nacht" },
+      { vi: "Tối thứ Bảy tôi đi xem phim.", de: "Am Samstagabend gehe ich ins Kino. | Ich gehe am Samstagabend ins Kino." },
+      { vi: "Chủ nhật chúng tôi đi công viên.", de: "Am Sonntag gehen wir in den Park. | Wir gehen am Sonntag in den Park." },
+      { vi: "Buổi tối tôi học tiếng Đức.", de: "Am Abend lerne ich Deutsch. | Ich lerne am Abend Deutsch." },
+      { vi: "Thứ Năm bạn có thời gian không?", de: "Hast du am Donnerstag Zeit?" }
+    ]
+  },
+  {
+    id: "uhrzeit", icon: "🕗",
+    title: "Die Uhrzeit",
+    vi: "Giờ giấc: Mấy giờ rồi?",
+    theory: `
+      <p><b>Hỏi giờ:</b> <i>Wie spät ist es?</i> = <i>Wie viel Uhr ist es?</i> = Mấy giờ rồi? Lịch sự: <i>Entschuldigung, wie spät ist es, bitte?</i><br>
+         <b>Trả lời:</b> <i><b>Es ist</b> … (Uhr …).</i></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th></th><th>formell (chính thức)</th><th>informell (hằng ngày)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Dùng khi</b></td><td>Zeitung, Fernsehen, Radio, Bahnhof …</td><td>im Alltag: nói chuyện thường ngày</td></tr>
+          <tr><td><b>Số giờ</b></td><td>0 → 24</td><td>0 → 12</td></tr>
+          <tr><td><b>Công thức</b></td><td>giờ + <b>Uhr</b> + phút</td><td>phút + <b>nach / vor</b> + giờ · <b>halb</b> + giờ <b>kế tiếp</b></td></tr>
+          <tr><td>8.00 / 20.00</td><td>acht Uhr / zwanzig Uhr</td><td>acht Uhr / acht Uhr</td></tr>
+          <tr><td>7.05</td><td>sieben Uhr fünf</td><td><b>kurz nach</b> sieben (hơn 7 giờ một chút)</td></tr>
+          <tr><td>7.15</td><td>sieben Uhr fünfzehn</td><td><b>Viertel nach</b> sieben</td></tr>
+          <tr><td>7.20</td><td>sieben Uhr zwanzig</td><td>zwanzig <b>nach</b> sieben = zehn <b>vor halb</b> acht</td></tr>
+          <tr><td>7.25</td><td>sieben Uhr fünfundzwanzig</td><td>fünf <b>vor halb</b> acht</td></tr>
+          <tr><td>7.30</td><td>sieben Uhr dreißig</td><td><b>halb acht</b></td></tr>
+          <tr><td>7.35</td><td>sieben Uhr fünfunddreißig</td><td>fünf <b>nach halb</b> acht</td></tr>
+          <tr><td>7.40</td><td>sieben Uhr vierzig</td><td>zehn <b>nach halb</b> acht</td></tr>
+          <tr><td>7.45</td><td>sieben Uhr fünfundvierzig</td><td><b>Viertel vor</b> acht</td></tr>
+          <tr><td>7.55</td><td>sieben Uhr fünfundfünfzig</td><td><b>kurz vor</b> acht (gần 8 giờ)</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Bẫy hay sai – halb:</b> <i>halb acht</i> = <b>7</b> giờ rưỡi, không phải 8 giờ rưỡi. Người Đức tính "nửa đường <b>tới</b> 8 giờ".</p>
+      <p><b>1 giờ:</b> <i>Es ist <b>ein</b> Uhr.</i> (có Uhr: bỏ s) nhưng <i>Es ist <b>eins</b>.</i> (không có Uhr: giữ s) · <i>halb eins, Viertel nach eins</i>.</p>
+      <p><b>kurz nach / kurz vor:</b> dùng khi nói chuyện, cho phút 1–9 và 51–59: 12.07 → <i>kurz nach zwölf</i> · 12.54 → <i>kurz vor eins</i>.</p>
+      <p><b>gegen 8 Uhr</b> = khoảng 8 giờ (trước hoặc sau một chút).</p>
+      <p><b>Đáp án Aufgabe 1</b> (Es ist …):</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Giờ</th><th>formell</th><th>informell</th></tr></thead>
+        <tbody>
+          <tr><td>5.15</td><td>fünf Uhr fünfzehn</td><td>Viertel nach fünf</td></tr>
+          <tr><td>6.30</td><td>sechs Uhr dreißig</td><td>halb sieben</td></tr>
+          <tr><td>7.20</td><td>sieben Uhr zwanzig</td><td>zwanzig nach sieben</td></tr>
+          <tr><td>8.25</td><td>acht Uhr fünfundzwanzig</td><td>fünf vor halb neun</td></tr>
+          <tr><td>9.30</td><td>neun Uhr dreißig</td><td>halb zehn</td></tr>
+          <tr><td>10.10</td><td>zehn Uhr zehn</td><td>zehn nach zehn</td></tr>
+          <tr><td>11.05</td><td>elf Uhr fünf</td><td>fünf nach elf</td></tr>
+          <tr><td>12.08</td><td>zwölf Uhr acht</td><td>kurz nach zwölf</td></tr>
+          <tr><td>13.15</td><td>dreizehn Uhr fünfzehn</td><td>Viertel nach eins</td></tr>
+          <tr><td>14.18</td><td>vierzehn Uhr achtzehn</td><td>zwei Uhr achtzehn</td></tr>
+          <tr><td>15.35</td><td>fünfzehn Uhr fünfunddreißig</td><td>fünf nach halb vier</td></tr>
+          <tr><td>16.00</td><td>sechzehn Uhr</td><td>vier Uhr</td></tr>
+          <tr><td>17.55</td><td>siebzehn Uhr fünfundfünfzig</td><td>fünf vor sechs</td></tr>
+          <tr><td>18.16</td><td>achtzehn Uhr sechzehn</td><td>sechs Uhr sechzehn</td></tr>
+          <tr><td>19.43</td><td><b>neunzehn</b> Uhr dreiundvierzig</td><td>sieben Uhr dreiundvierzig</td></tr>
+          <tr><td>20.50</td><td>zwanzig Uhr fünfzig</td><td>zehn vor neun</td></tr>
+          <tr><td>21.12</td><td>einundzwanzig Uhr zwölf</td><td>neun Uhr zwölf</td></tr>
+          <tr><td>22.38</td><td>zweiundzwanzig Uhr achtunddreißig</td><td>zehn Uhr achtunddreißig</td></tr>
+          <tr><td>23.48</td><td>dreiundzwanzig Uhr achtundvierzig</td><td>elf Uhr achtundvierzig</td></tr>
+          <tr><td>1.10</td><td>ein Uhr zehn</td><td>zehn nach eins</td></tr>
+        </tbody></table></div>`,
+    vocab: [
+      { de: "Uhr", vi: "đồng hồ; giờ (8 Uhr = 8 giờ)", g: "die", pl: "Uhren" },
+      { de: "Uhrzeit", vi: "giờ giấc, thời điểm", g: "die", pl: "Uhrzeiten" },
+      { de: "spät", vi: "muộn, trễ", g: "" },
+      { de: "Wie spät ist es?", vi: "Mấy giờ rồi?", g: "" },
+      { de: "Viertel", vi: "một phần tư, 15 phút", g: "das", pl: "Viertel" },
+      { de: "halb", vi: "một nửa (halb acht = 7 giờ rưỡi)", g: "" },
+      { de: "nach", vi: "hơn, sau (giờ)", g: "" },
+      { de: "vor", vi: "kém, trước (giờ)", g: "" },
+      { de: "kurz nach", vi: "hơn một chút", g: "" },
+      { de: "kurz vor", vi: "gần, kém một chút", g: "" },
+      { de: "gegen", vi: "khoảng (giờ)", g: "" },
+      { de: "formell", vi: "trang trọng, chính thức", g: "" },
+      { de: "informell", vi: "thân mật, thông thường", g: "" },
+      { de: "Alltag", vi: "cuộc sống hằng ngày", g: "der" },
+      { de: "Fernsehen", vi: "truyền hình", g: "das" },
+      { de: "Radio", vi: "đài, radio", g: "das", pl: "Radios" },
+      { de: "Bahnhof", vi: "nhà ga", g: "der", pl: "Bahnhöfe" }
+    ],
+    sentences: [
+      { vi: "Mấy giờ rồi?", de: "Wie spät ist es? | Wie viel Uhr ist es?" },
+      { vi: "Xin lỗi, mấy giờ rồi ạ?", de: "Entschuldigung, wie spät ist es, bitte? | Entschuldigung, wie viel Uhr ist es? | Entschuldigung, wie spät ist es? | Entschuldigung, wie viel Uhr ist es, bitte?" },
+      { vi: "1:00 (có Uhr)", de: "Es ist ein Uhr." },
+      { vi: "1:00 (không có Uhr)", de: "Es ist eins." },
+      { vi: "20:00 (formell)", de: "Es ist zwanzig Uhr." },
+      { vi: "2:15 (formell)", de: "Es ist zwei Uhr fünfzehn." },
+      { vi: "2:15 (informell)", de: "Es ist Viertel nach zwei." },
+      { vi: "2:45 (formell)", de: "Es ist zwei Uhr fünfundvierzig." },
+      { vi: "2:45 (informell)", de: "Es ist Viertel vor drei." },
+      { vi: "10:30 (formell)", de: "Es ist zehn Uhr dreißig." },
+      { vi: "10:30 (informell)", de: "Es ist halb elf." },
+      { vi: "12:30 (informell)", de: "Es ist halb eins." },
+      { vi: "11:10 (informell)", de: "Es ist zehn nach elf." },
+      { vi: "4:50 (informell)", de: "Es ist zehn vor fünf." },
+      { vi: "8:25 (informell)", de: "Es ist fünf vor halb neun." },
+      { vi: "8:35 (informell)", de: "Es ist fünf nach halb neun." },
+      { vi: "4:20 (informell)", de: "Es ist zehn vor halb fünf. | Es ist zwanzig nach vier." },
+      { vi: "4:40 (informell)", de: "Es ist zehn nach halb fünf. | Es ist zwanzig vor fünf." },
+      { vi: "12:07 (informell, dùng kurz)", de: "Es ist kurz nach zwölf." },
+      { vi: "12:54 (informell, dùng kurz)", de: "Es ist kurz vor eins." },
+      { vi: "19:43 (formell)", de: "Es ist neunzehn Uhr dreiundvierzig." }
+    ]
   }
 ];
 
@@ -2375,6 +2575,37 @@ const DIALOGS = {
       ["B", "Super! Gehen wir am Samstag ins Konzert?", "Tuyệt! Thứ Bảy mình đi xem hòa nhạc nhé?"],
       ["A", "Ja, gern!", "Ừ, đi chứ!"]
     ]}
+  ],
+  verabredung: [
+    { t: "Rủ bạn đi chơi", tip: "Thay ins Konzert bằng in den Zoo, in die Oper … Thử cả câu từ chối: Nein, ich habe leider keine Zeit.", lines: [
+      ["A", "Hallo Minh! Wohin gehst du?", "Chào Minh! Bạn đi đâu đấy?"],
+      ["B", "Ich gehe in die Stadt. Und du?", "Mình vào trung tâm thành phố. Còn bạn?"],
+      ["A", "Ich gehe ins Café. Hast du Zeit?", "Mình đi quán cà phê. Bạn có thời gian không?"],
+      ["B", "Nein, ich habe leider keine Zeit.", "Không, tiếc là mình không có thời gian."],
+      ["A", "Gehen wir am Samstag ins Konzert?", "Thứ Bảy mình đi xem hòa nhạc nhé?"],
+      ["B", "Super Idee! Wann denn?", "Ý hay đó! Khi nào vậy?"],
+      ["A", "Am Samstagabend.", "Tối thứ Bảy."],
+      ["B", "Ja, gern! Bis bald!", "Được chứ! Hẹn sớm gặp lại!"]
+    ]}
+  ],
+  wochentage: [
+    { t: "Hẹn ngày", tip: "Đổi thứ và buổi: am Dienstagabend, am Freitagnachmittag …", lines: [
+      ["A", "Hast du am Montag Zeit?", "Thứ Hai bạn có thời gian không?"],
+      ["B", "Nein, am Montag habe ich leider keine Zeit. Am Dienstag?", "Không, tiếc là thứ Hai mình bận. Thứ Ba nhé?"],
+      ["A", "Ja, am Dienstagabend habe ich Zeit.", "Được, tối thứ Ba mình có thời gian."],
+      ["B", "Super! Gehen wir ins Kino?", "Tuyệt! Mình đi xem phim nhé?"],
+      ["A", "Ja, gern. Wir sehen uns bald!", "Ừ, đi chứ. Sớm gặp nhau nhé!"]
+    ]}
+  ],
+  uhrzeit: [
+    { t: "Hỏi giờ", tip: "Nhìn đồng hồ thật rồi trả lời theo cả hai cách: formell và informell.", lines: [
+      ["A", "Entschuldigung, wie spät ist es, bitte?", "Xin lỗi, mấy giờ rồi ạ?"],
+      ["B", "Es ist halb acht.", "Bảy giờ rưỡi."],
+      ["A", "Wie bitte? Acht Uhr dreißig?", "Gì cơ ạ? Tám giờ ba mươi?"],
+      ["B", "Nein, sieben Uhr dreißig.", "Không, bảy giờ ba mươi."],
+      ["A", "Ah, halb acht! Danke!", "À, bảy giờ rưỡi! Cảm ơn!"],
+      ["B", "Bitteschön!", "Không có gì!"]
+    ]}
   ]
 };
 
@@ -2477,6 +2708,15 @@ const FRAGEN = [
   { icon: "💪", t: "Biết làm gì?", de: "können", rows: [
     ["Kannst du toll Ski fahren?", "Können Sie toll Ski fahren?", "Bạn có trượt tuyết giỏi không?", [["Ja, ich kann toll Ski fahren.", "Có, tôi trượt tuyết giỏi."], ["Nein, ich kann nicht Ski fahren.", "Không, tôi không biết trượt tuyết."]]],
     ["Was kannst du gut machen?", "Was können Sie gut machen?", "Bạn làm giỏi việc gì?", [["Ich kann gut kochen.", "Tôi nấu ăn giỏi."]]]
+  ] },
+  { icon: "🤝", t: "Rủ nhau đi chơi", de: "Verabredung", rows: [
+    ["Wohin gehst du?", "Wohin gehen Sie?", "Bạn đi đâu?", [["Ich gehe ins Kino.", "Tôi đi xem phim. (das: ins Theater, Restaurant, Museum, Konzert, Café)"], ["Ich gehe in die Stadt.", "Tôi vào trung tâm thành phố. (die: in die Disco, Kneipe, Oper)"], ["Ich gehe in den Park.", "Tôi đi công viên. (der: in den Zoo)"]]],
+    ["Hast du Zeit?", "Haben Sie Zeit?", "Bạn có thời gian không?", [["Ja, ich habe Zeit.", "Có, tôi có thời gian."], ["Nein, ich habe leider keine Zeit.", "Không, tiếc là tôi không có thời gian. (có leider thì lịch sự hơn)"]]],
+    ["Wann denn?", "", "Khi nào vậy?", [["Am Dienstagabend.", "Vào tối thứ Ba."], ["Am Montag in der Nacht.", "Vào đêm thứ Hai."]]]
+  ] },
+  { icon: "🕗", t: "Giờ giấc", de: "Uhrzeit", rows: [
+    ["Wie spät ist es?", "", "Mấy giờ rồi?", [["Es ist zehn Uhr dreißig.", "Bây giờ là 10 giờ 30. (formell)"], ["Es ist halb elf.", "Bây giờ là 10 giờ rưỡi. (informell)"]]],
+    ["Entschuldigung, wie viel Uhr ist es?", "", "Xin lỗi, mấy giờ rồi?", [["Es ist sieben Uhr fünfzehn.", "Bây giờ là 7 giờ 15. (formell)"], ["Es ist Viertel nach sieben.", "Bây giờ là 7 giờ 15. (informell)"]]]
   ] }
 ];
 
@@ -2861,7 +3101,7 @@ const PICS = {
   "essen": "🍽️", "schlafen": "😴", "sprechen": "🗣️", "sehen": "👀", "lieben": "❤️",
   "besuchen": "🏡", "lernen": "📚", "Deutsch lernen": "🇩🇪", "in die Disko gehen": "🪩", "ins Museum gehen": "🏛️", "ins Theater gehen": "🎭",
   "ins Restaurant gehen": "🍽️", "in den Zoo gehen": "🦁", "Karten spielen": "🃏", "Zeitung lesen": "📰", "Hausaufgaben machen": "📝",
-  "Museum": "🏛️", "Theater": "🎭", "Restaurant": "🍽️", "Zoo": "🦁", "Disko": "🪩", "Kino": "🎬", "Café": "☕", "Schwimmbad": "🏊", "Konzert": "🎶", "Kneipe": "🍺", "Bar": "🍸", "Park": "🌳", "Hausaufgabe": "📝", "Woche": "🗓️", "Monat": "🗓️", "Tag": "☀️"
+  "Museum": "🏛️", "Theater": "🎭", "Restaurant": "🍽️", "Zoo": "🦁", "Disko": "🪩", "Kino": "🎬", "Café": "🍰", "Kaffee": "☕", "Nacht": "🌙", "Radio": "📻", "Bahnhof": "🚉", "Schwimmbad": "🏊", "Konzert": "🎶", "Kneipe": "🍺", "Bar": "🍸", "Park": "🌳", "Hausaufgabe": "📝", "Woche": "🗓️", "Monat": "🗓️", "Tag": "☀️"
 };
 /* Động từ trong bài kiểm tra: thêm động từ mới vào đây. Từ không có mạo từ và không nằm trong danh sách nào sẽ vào nhóm "từ khác" */
 const VERBS = new Set(["buchstabieren", "ankreuzen", "sprechen", "lauten", "kommen", "wohnen", "leben", "heißen", "kochen", "haben", "sein", "arbeiten", "machen", "konjugieren",
@@ -2869,7 +3109,7 @@ const VERBS = new Set(["buchstabieren", "ankreuzen", "sprechen", "lauten", "komm
   "schwimmen", "backen", "Musik hören", "spazieren gehen", "malen", "Tennis spielen", "Gitarre spielen", "Fußball spielen", "Schach spielen", "Ski fahren", "Rad fahren", "einkaufen gehen",
   "ins Kino gehen", "stricken", "tanzen", "beschreiben", "finden", "verkaufen", "lieben", "essen", "schlafen", "treffen", "geben", "sehen", "fahren", "surfen", "hören", "spielen",
   "besuchen", "lernen", "Deutsch lernen", "in die Disko gehen", "ins Museum gehen", "ins Theater gehen", "ins Restaurant gehen", "in den Zoo gehen",
-  "Karten spielen", "Zeitung lesen", "Hausaufgaben machen", "können"]);
+  "Karten spielen", "Zeitung lesen", "Hausaufgaben machen", "können", "Zeit haben", "in die Stadt gehen"]);
 const COUNTRIES_WITH_ARTICLE = new Set(["Schweiz", "Niederlande", "Türkei", "USA", "Irak", "Iran"]);
 const OTHER_WORDS = new Set(["ein bisschen", "Welche?", "Wie viele?"]);
 /* Nghĩa gần giống từ khác nhưng không thay thế được (nein ≠ nicht, sein ≠ lauten) */
@@ -2879,9 +3119,9 @@ const COLORS = { rot: "#d62828", gelb: "#ffd60a", braun: "#7b4a21", lila: "#8e3f
 /* Tính từ được đưa vào bài kiểm tra: thêm tính từ mới vào đây (từ phải có trong vocab của một chủ đề) */
 const ADJECTIVES = new Set([...Object.keys(COLORS), "gut", "schlecht", "leicht", "schwer", "klein", "groß", "lang", "kurz", "billig", "teuer", "günstig", "neu", "alt", "modern", "praktisch", "eckig", "rund",
   "verheiratet", "ledig", "beruflich", "fröhlich", "extrem", "sportlich", "verschieden", "dunkel", "hell",
-  "schön", "hübsch", "hässlich", "originell", "langweilig", "unmodern", "unbequem", "toll"]);
+  "schön", "hübsch", "hässlich", "originell", "langweilig", "unmodern", "unbequem", "toll", "begeistert", "spät", "formell", "informell"]);
 const OPPOSITES = {};
-[["gut", "schlecht"], ["leicht", "schwer"], ["klein", "groß"], ["lang", "kurz"], ["billig", "teuer"], ["neu", "alt"], ["eckig", "rund"], ["hell", "dunkel"], ["verheiratet", "ledig"], ["schwarz", "weiß"], ["schön", "hässlich"]]
+[["gut", "schlecht"], ["leicht", "schwer"], ["klein", "groß"], ["lang", "kurz"], ["billig", "teuer"], ["neu", "alt"], ["eckig", "rund"], ["hell", "dunkel"], ["verheiratet", "ledig"], ["schwarz", "weiß"], ["schön", "hässlich"], ["formell", "informell"]]
   .forEach(([x, y]) => { OPPOSITES[x] = y; OPPOSITES[y] = x; });
 /* Nghề nghiệp tách thành 2 câu hỏi (nam / nữ), hai câu luôn đi liền nhau; job là khoá chung của một cặp */
 const jobPair = (v, m, f) => [{ de: m, g: "der", pl: v.pl, vi: v.vi, sex: "nam", job: m, kind: "job" }, { de: f, g: "die", vi: v.vi, sex: "nữ", job: m, kind: "job", ...(f === "Friseurin" && { alt: "Friseuse", note: "cũng có thể nói die Friseuse" }) }];
