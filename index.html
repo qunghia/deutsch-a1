@@ -2202,6 +2202,134 @@ const LESSONS = [
     ]
   },
   {
+    id: "tekamolo", icon: "🧩",
+    title: "TeKaMoLo & Inversion",
+    vi: "Trật tự trạng từ trong câu, đảo ngữ",
+    theory: `
+      <p>Khi câu có nhiều trạng từ (Adverbien), xếp theo thứ tự <b>Te – Ka – Mo – Lo</b>. Dễ nhớ: <b>thời gian ở đầu, nơi chốn ở cuối</b>.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Viết tắt</th><th>Loại</th><th>Trả lời câu hỏi</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><b>Te</b></td><td>Temporal – thời gian</td><td>Wann?</td><td>am Montag · heute Abend · jeden Tag</td></tr>
+          <tr><td><b>Ka</b></td><td>Kausal – lý do</td><td>Warum?</td><td>wegen der Arbeit (vì công việc)</td></tr>
+          <tr><td><b>Mo</b></td><td>Modal – cách thức, với ai</td><td>Wie? Mit wem?</td><td>mit Jakob · mit Sara</td></tr>
+          <tr><td><b>Lo</b></td><td>Lokal – nơi chốn</td><td>Wo? Wohin?</td><td>im Café · ins Restaurant</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Cấu trúc:</b> Subjekt + Verb + <b>Te + Ka + Mo + Lo</b> + Objekt. Không cần đủ cả bốn, có phần nào thì xếp phần đó.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Subjekt</th><th>Verb</th><th>Te</th><th>Mo</th><th>Lo</th><th>Objekt</th></tr></thead>
+        <tbody>
+          <tr><td>Er</td><td><b>spielt</b></td><td>jeden Tag</td><td>mit Sara</td><td>im Café</td><td>Schach.</td></tr>
+          <tr><td>Ich</td><td><b>gehe</b></td><td>am Montag</td><td>mit Jakob</td><td>ins Restaurant.</td><td></td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Inversion (đảo ngữ):</b> đẩy <b>một trạng từ bất kỳ</b> lên đầu câu để <b>nhấn mạnh</b>. Trong câu kể (Aussage), động từ <b>luôn luôn ở vị trí 2</b>, nên chủ ngữ phải ra <b>sau động từ</b>. Phần còn lại vẫn theo Te – Ka – Mo – Lo.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Vị trí 1</th><th>Vị trí 2</th><th>Tiếp theo</th></tr></thead>
+        <tbody>
+          <tr><td>Ich</td><td><b>gehe</b></td><td>am Montag mit Jakob ins Restaurant.</td></tr>
+          <tr><td><b>Am Montag</b></td><td><b>gehe</b></td><td>ich mit Jakob ins Restaurant.</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Dễ sai:</b> <s>Am Montag ich gehe …</s> → Am Montag <b>gehe ich</b> …</p>
+      <p><b>Câu hỏi Ja/Nein:</b> động từ đứng đầu, sau chủ ngữ vẫn theo TeKaMoLo: <i>Gehen wir <b>um 8 Uhr</b> <b>mit Tamara</b> <b>ins Theater</b>?</i></p>
+      <p><b>mit + Dativ:</b> die Frau → mit sein<b>er</b> Frau · die Freundin → mit mein<b>er</b> Freundin. Tạm thời cứ học thuộc cả cụm.</p>`,
+    vocab: [
+      { de: "Subjekt", vi: "chủ ngữ", g: "das", pl: "Subjekte" },
+      { de: "Objekt", vi: "tân ngữ", g: "das", pl: "Objekte" },
+      { de: "Adverb", vi: "trạng từ", g: "das", pl: "Adverbien" },
+      { de: "Inversion", vi: "đảo ngữ", g: "die", pl: "Inversionen" },
+      { de: "temporal", vi: "chỉ thời gian (Wann?)", g: "" },
+      { de: "kausal", vi: "chỉ lý do (Warum?)", g: "" },
+      { de: "modal", vi: "chỉ cách thức (Wie?)", g: "" },
+      { de: "lokal", vi: "chỉ nơi chốn (Wo?)", g: "" },
+      { de: "mit", vi: "với, cùng với", g: "" },
+      { de: "mit meiner Freundin", vi: "với bạn gái của tôi", g: "" },
+      { de: "mit seiner Frau", vi: "với vợ của anh ấy", g: "" }
+    ],
+    sentences: [
+      { vi: "Anh ấy chơi cờ vua với Sara ở quán cà phê mỗi ngày. (bắt đầu bằng Er)", de: "Er spielt jeden Tag mit Sara im Café Schach." },
+      { vi: "Tôi đi nhà hàng với Jakob vào thứ Hai. (bắt đầu bằng Ich)", de: "Ich gehe am Montag mit Jakob ins Restaurant." },
+      { vi: "Thứ Hai tôi đi nhà hàng với Jakob. (đảo ngữ)", de: "Am Montag gehe ich mit Jakob ins Restaurant." },
+      { vi: "Tối nay anh ấy đi nhà hàng với vợ. (đảo ngữ)", de: "Heute Abend geht er mit seiner Frau ins Restaurant." },
+      { vi: "Tối nay tôi đi xem phim với Martin. (đảo ngữ)", de: "Heute Abend gehe ich mit Martin ins Kino." },
+      { vi: "7 giờ mình đi hồ bơi nhé?", de: "Gehen wir um 7 Uhr ins Schwimmbad? | Gehen wir um sieben Uhr ins Schwimmbad?" },
+      { vi: "Tôi không có thời gian.", de: "Ich habe keine Zeit." },
+      { vi: "Tôi đi xem hòa nhạc với bạn gái tối nay. (bắt đầu bằng Ich)", de: "Ich gehe heute Abend mit meiner Freundin ins Konzert." },
+      { vi: "8 giờ mình đi nhà hát với Tamara nhé?", de: "Gehen wir um 8 Uhr mit Tamara ins Theater? | Gehen wir um acht Uhr mit Tamara ins Theater?" }
+    ]
+  },
+  {
+    id: "redemittel", icon: "💬",
+    title: "Redemittel – sich verabreden",
+    vi: "Mẫu câu hẹn hò: rủ, đồng ý, từ chối, lưỡng lự",
+    theory: `
+      <p><b>Etwas vorschlagen</b> (rủ, đề nghị):</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Mẫu câu</th><th>Nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td><b>Gehen wir</b> heute Abend ins Kino?</td><td>Tối nay mình đi xem phim nhé?</td></tr>
+          <tr><td><b>Vielleicht können wir</b> mal wieder in die Kneipe gehen.</td><td>Hay là mình lại đi quán bia một bữa.</td></tr>
+          <tr><td><b>(Hast du) Lust auf</b> Schwimmbad?</td><td>Có hứng đi hồ bơi không?</td></tr>
+          <tr><td><b>Hast du Lust,</b> ins Schwimmbad <b>zu gehen</b>?</td><td>Bạn có hứng đi hồ bơi không?</td></tr>
+          <tr><td><b>Können wir uns</b> am Samstag <b>treffen</b>?</td><td>Thứ Bảy mình gặp nhau được không? (uns = nhau)</td></tr>
+          <tr><td>Wir gehen heute Abend ins Konzert. <b>Kommst du mit?</b></td><td>Tối nay tụi mình đi xem hòa nhạc. Bạn đi cùng không?</td></tr>
+          <tr><td>Wir gehen heute Nachmittag ins Museum. <b>Kommst du auch?</b></td><td>Chiều nay tụi mình đi bảo tàng. Bạn cũng đi chứ?</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Trả lời:</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Ja 🙂</th><th>Nein 🙁</th><th>Zögern 😐 (lưỡng lự)</th></tr></thead>
+        <tbody>
+          <tr><td>Ja, klar.</td><td>(Leider) habe ich keine Zeit.</td><td>Das weiß ich noch nicht.</td></tr>
+          <tr><td>Ja, gern.</td><td>Nöö, keine Lust.</td><td>Vielleicht.</td></tr>
+          <tr><td>Ja, natürlich. Wann denn?</td><td>Ich kann nicht gehen. Ich gehe …</td><td></td></tr>
+          <tr><td>Ja, gute Idee. / Ja, tolle Idee.</td><td>Tut mir leid, ich habe keine Lust.</td><td></td></tr>
+          <tr><td>Ja, super.</td><td></td><td></td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Lưu ý:</b> <i>klar</i> và <i>natürlich</i> đều nghĩa là "tất nhiên". Từ chối nên thêm <b>leider</b> cho lịch sự; <i>Nöö</i> chỉ nói với bạn bè thân. <i>Leider</i> đứng đầu câu thì đảo ngữ: <i>Leider <b>habe ich</b> keine Zeit.</i></p>
+      <p><b>wissen</b> = biết (một thông tin). Động từ bất quy tắc, <b>ich</b> và <b>er/sie/es</b> giống nhau:</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ich</th><th>du</th><th>er/sie/es</th><th>ihr</th><th>wir/sie/Sie</th></tr></thead>
+        <tbody>
+          <tr><td><b class="g-die">weiß</b></td><td><b class="g-die">weißt</b></td><td><b class="g-die">weiß</b></td><td>wisst</td><td>wissen</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Chính tả:</b> <i>ihr wisst</i> viết với <b>ss</b> (<i>wißt</i> là cách viết cũ, nay không dùng nữa).</p>`,
+    vocab: [
+      { de: "sich verabreden", vi: "hẹn gặp nhau", g: "" },
+      { de: "vorschlagen", vi: "đề nghị, gợi ý (du schlägst vor)", g: "" },
+      { de: "zögern", vi: "lưỡng lự, do dự", g: "" },
+      { de: "wissen", vi: "biết (một thông tin) (ich weiß)", g: "" },
+      { de: "mitkommen", vi: "đi cùng (du kommst mit)", g: "" },
+      { de: "Lust", vi: "hứng thú, sự muốn làm gì", g: "die" },
+      { de: "Lust haben", vi: "có hứng, muốn làm gì", g: "" },
+      { de: "Keine Lust.", vi: "Không có hứng.", g: "" },
+      { de: "vielleicht", vi: "có lẽ, có thể là", g: "" },
+      { de: "natürlich", vi: "tất nhiên", g: "" },
+      { de: "klar", vi: "tất nhiên, rõ ràng", g: "" },
+      { de: "Gute Idee!", vi: "Ý kiến hay!", g: "" },
+      { de: "Tolle Idee!", vi: "Ý kiến tuyệt vời!", g: "" },
+      { de: "Tut mir leid.", vi: "Tôi rất tiếc. / Xin lỗi.", g: "" },
+      { de: "noch nicht", vi: "vẫn chưa", g: "" },
+      { de: "Das weiß ich noch nicht.", vi: "Cái đó tôi chưa biết.", g: "" },
+      { de: "zu spät", vi: "quá muộn", g: "" },
+      { de: "Bis dann!", vi: "Hẹn gặp lại (lúc đó) nhé!", g: "" }
+    ],
+    sentences: [
+      { vi: "Tối nay mình đi xem phim nhé?", de: "Gehen wir heute Abend ins Kino?" },
+      { vi: "Bạn có hứng đi xem phim không? (Lust auf)", de: "Hast du Lust auf Kino?" },
+      { vi: "Thứ Bảy mình gặp nhau được không?", de: "Können wir uns am Samstag treffen?" },
+      { vi: "Tối nay chúng tôi đi xem hòa nhạc. Bạn đi cùng không?", de: "Wir gehen heute Abend ins Konzert. Kommst du mit? | Heute Abend gehen wir ins Konzert. Kommst du mit?" },
+      { vi: "Tất nhiên rồi. Khi nào vậy?", de: "Ja, natürlich. Wann denn? | Ja, klar. Wann denn?" },
+      { vi: "Tiếc là tôi không có thời gian. (bắt đầu bằng Leider)", de: "Leider habe ich keine Zeit." },
+      { vi: "Tôi rất tiếc, tôi không có hứng.", de: "Tut mir leid, ich habe keine Lust." },
+      { vi: "Cái đó tôi chưa biết.", de: "Das weiß ich noch nicht." },
+      { vi: "9 giờ thì muộn quá.", de: "9 Uhr ist zu spät. | Neun Uhr ist zu spät." },
+      { vi: "Nhưng buổi chiều tôi có thời gian. (bắt đầu bằng Aber)", de: "Aber am Nachmittag habe ich Zeit." },
+      { vi: "Tốt! Vậy mình gặp nhau lúc 5 giờ.", de: "Gut! Dann treffen wir uns um 5. | Gut! Dann treffen wir uns um fünf. | Gut! Dann treffen wir uns um 5 Uhr. | Gut! Dann treffen wir uns um fünf Uhr." },
+      { vi: "Chia: ich + wissen", de: "ich weiß" },
+      { vi: "Chia: du + wissen", de: "du weißt" },
+      { vi: "Chia: ihr + wissen", de: "ihr wisst" }
+    ]
+  },
+  {
     id: "essen", icon: "🍽️",
     title: "Essen & Trinken",
     vi: "Đồ ăn, đồ uống",
@@ -2212,12 +2340,39 @@ const LESSONS = [
         <thead><tr><th>Mạo từ</th><th>Đồ ăn</th><th>Đồ uống</th></tr></thead>
         <tbody>
           <tr><td><b class="g-der">der</b></td><td>Apfel · Fisch · Käse · Schinken · Kuchen · Salat · Reis</td><td>Tee · Wein · Kaffee</td></tr>
-          <tr><td><b class="g-die">die</b></td><td>Kartoffel · Suppe · Orange · Tomate · Schokolade</td><td>Milch</td></tr>
-          <tr><td><b class="g-das">das</b></td><td>Rindfleisch · Schweinefleisch · Hähnchen · Brot</td><td>Bier</td></tr>
+          <tr><td><b class="g-die">die</b></td><td>Kartoffel · Suppe · Orange · Tomate · Schokolade · Butter · Pizza</td><td>Milch</td></tr>
+          <tr><td><b class="g-das">das</b></td><td>Rindfleisch · Schweinefleisch · Hähnchen · Brot · Ei · Schnitzel</td><td>Bier</td></tr>
         </tbody></table></div>
       <p style="margin-top:10px"><b>Mẹo nhớ mạo từ:</b> từ ghép với <b>-fleisch</b> (thịt) luôn là <b class="g-das">das</b>; đuôi <b>-chen</b> luôn là <b class="g-das">das</b> (das Hähn<b>chen</b>). Đồ uống có cồn thường là <b class="g-der">der</b> (der Wein), nhưng <b class="g-das">das</b> Bier.</p>
-      <p><b>Số nhiều:</b> der Apfel → die <b>Ä</b>pfel · die Kartoffel → die Kartoffel<b>n</b> · die Orange → die Orange<b>n</b> · die Tomate → die Tomate<b>n</b> · das Brot → die Brot<b>e</b> · der Salat → die Salat<b>e</b> · das Hähnchen → die Hähnchen (không đổi).<br>
-         Reis, Milch, Rindfleisch, Schweinefleisch … thường chỉ dùng <b>số ít</b>.</p>
+      <p><b>Số nhiều:</b> der Apfel → die <b>Ä</b>pfel · die Kartoffel → die Kartoffel<b>n</b> · die Orange → die Orange<b>n</b> · die Tomate → die Tomate<b>n</b> · das Brot → die Brot<b>e</b> · der Salat → die Salat<b>e</b> · das Hähnchen → die Hähnchen, der Kuchen → die Kuchen (không đổi) · das Ei → die Ei<b>er</b> · die Pizza → die Pizza<b>s</b> hoặc Pizz<b>en</b>.<br>
+         Reis, Milch, Butter, Rindfleisch, Schweinefleisch … thường chỉ dùng <b>số ít</b>.</p>
+      <p><b>essen, trinken, mögen, möchten</b> đều đi với <b>Akkusativ</b>:</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th></th><th>essen (ăn)</th><th>trinken (uống)</th><th>mögen (thích)</th><th>möchten (muốn)</th></tr></thead>
+        <tbody>
+          <tr><td><b>ich</b></td><td>esse</td><td>trinke</td><td><b class="g-die">mag</b></td><td>möchte</td></tr>
+          <tr><td><b>du</b></td><td><b class="g-die">isst</b></td><td>trinkst</td><td><b class="g-die">magst</b></td><td>möchtest</td></tr>
+          <tr><td><b>er/sie/es</b></td><td><b class="g-die">isst</b></td><td>trinkt</td><td><b class="g-die">mag</b></td><td>möchte</td></tr>
+          <tr><td><b>ihr</b></td><td>esst</td><td>trinkt</td><td>mögt</td><td>möchtet</td></tr>
+          <tr><td><b>wir/sie/Sie</b></td><td>essen</td><td>trinken</td><td>mögen</td><td>möchten</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>Nói về món mình thích:</b><br>
+         <i>Was isst du gern? / Was essen Sie gern?</i> → <i>Ich esse <b>gern</b> Salat.</i><br>
+         <i>Was trinkst du gern? / Was trinken Sie gern?</i> → <i>Ich trinke <b>gern</b> Kaffee.</i> (<s>Ich trinken</s>)<br>
+         <b>mögen + danh từ</b> cùng nghĩa: <i>Ich <b>mag</b> Salat.</i> = <i>Ich esse gern Salat.</i></p>
+      <p><b>mögen ≠ möchten:</b> <i>Ich <b>mag</b> Kaffee.</i> = Tôi thích cà phê (nói chung). · <i>Ich <b>möchte</b> einen Kaffee.</i> = Tôi muốn một ly cà phê (bây giờ, lịch sự).</p>
+      <p><b>Was haben Sie im Kühlschrank?</b> = Trong tủ lạnh có gì? Dùng với immer · oft · manchmal · selten · nie:<br>
+         <i>Ich habe <b>immer</b> Tomaten und Orangen im Kühlschrank.</i> · <i>Bier habe ich <b>nur selten</b> im Kühlschrank.</i> (đưa <i>Bier</i> lên đầu để nhấn mạnh, động từ vẫn ở vị trí 2)</p>
+      <p><b>Trong bữa ăn – câu nào đáp câu nào?</b></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Câu nói</th><th>Đáp lại</th></tr></thead>
+        <tbody>
+          <tr><td>1. Mögen Sie Wiener Schnitzel?</td><td>Ja, ich liebe Schnitzel.</td></tr>
+          <tr><td>2. Guten Appetit!</td><td><b>Danke, gleichfalls!</b> <span class="muted">(không nói Bitte, gleichfalls)</span></td></tr>
+          <tr><td>3. Möchtest du noch etwas Kartoffelsalat?</td><td>Nein, danke. Aber <b>er</b> schmeckt sehr gut. <span class="muted">(er = der Kartoffelsalat)</span></td></tr>
+          <tr><td>4. Möchtest du einen Kaffee?</td><td>Oh ja, bitte!</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:10px"><b>ein Stück</b> = một miếng, một cái: <i>ein Stück Kuchen</i> = một miếng bánh (không cần "von").</p>
       <p><b>Frohe Weihnachten!</b> = Chúc mừng Giáng sinh!</p>`,
     vocab: [
       { de: "Essen", vi: "đồ ăn, bữa ăn", g: "das" },
@@ -2245,7 +2400,23 @@ const LESSONS = [
       { de: "Durst", vi: "cơn khát", g: "der" },
       { de: "Hunger haben", vi: "đói (ich habe Hunger)", g: "" },
       { de: "Durst haben", vi: "khát (ich habe Durst)", g: "" },
-      { de: "Frohe Weihnachten!", vi: "Chúc mừng Giáng sinh!", g: "" }
+      { de: "Frohe Weihnachten!", vi: "Chúc mừng Giáng sinh!", g: "" },
+      { de: "Butter", vi: "bơ", g: "die" },
+      { de: "Pizza", vi: "bánh pizza", g: "die", pl: "Pizzas / Pizzen" },
+      { de: "Ei", vi: "quả trứng", g: "das", pl: "Eier" },
+      { de: "Schnitzel", vi: "thịt tẩm bột chiên", g: "das", pl: "Schnitzel" },
+      { de: "Kartoffelsalat", vi: "salad khoai tây", g: "der", pl: "Kartoffelsalate" },
+      { de: "Kaffee", vi: "cà phê (đồ uống)", g: "der" },
+      { de: "Kühlschrank", vi: "tủ lạnh", g: "der", pl: "Kühlschränke" },
+      { de: "Stück", vi: "miếng, cái, phần", g: "das", pl: "Stücke" },
+      { de: "trinken", vi: "uống", g: "" },
+      { de: "mögen", vi: "thích (ich mag, du magst)", g: "" },
+      { de: "möchten", vi: "muốn có, muốn dùng (lịch sự) (ich möchte)", g: "" },
+      { de: "frühstücken", vi: "ăn sáng", g: "" },
+      { de: "schmecken", vi: "có vị, ngon", g: "" },
+      { de: "noch etwas", vi: "thêm một chút nữa", g: "" },
+      { de: "Guten Appetit!", vi: "Chúc ngon miệng!", g: "" },
+      { de: "Danke, gleichfalls!", vi: "Cảm ơn, bạn cũng vậy nhé!", g: "" }
     ],
     sentences: [
       { vi: "Tôi đói.", de: "Ich habe Hunger." },
@@ -2259,7 +2430,19 @@ const LESSONS = [
       { vi: "Chúng tôi cần khoai tây và cà chua.", de: "Wir brauchen Kartoffeln und Tomaten. | Wir brauchen Tomaten und Kartoffeln." },
       { vi: "Tôi lấy một phần súp.", de: "Ich nehme eine Suppe." },
       { vi: "Tôi thấy bánh ngọt này (der Kuchen) ngon/tốt.", de: "Ich finde den Kuchen gut." },
-      { vi: "Chúc mừng Giáng sinh!", de: "Frohe Weihnachten!" }
+      { vi: "Chúc mừng Giáng sinh!", de: "Frohe Weihnachten!" },
+      { vi: "Bạn thích ăn gì?", de: "Was isst du gern?" },
+      { vi: "Ông/bà thích uống gì?", de: "Was trinken Sie gern?" },
+      { vi: "Tôi thích uống cà phê. (dùng gern)", de: "Ich trinke gern Kaffee." },
+      { vi: "Tôi thích pizza. (dùng mögen)", de: "Ich mag Pizza." },
+      { vi: "Ông/bà luôn có gì trong tủ lạnh?", de: "Was haben Sie immer im Kühlschrank?" },
+      { vi: "Tôi luôn có trứng và sữa trong tủ lạnh.", de: "Ich habe immer Eier und Milch im Kühlschrank. | Ich habe immer Milch und Eier im Kühlschrank." },
+      { vi: "Bia thì tôi chỉ hiếm khi có trong tủ lạnh. (bắt đầu bằng Bier)", de: "Bier habe ich nur selten im Kühlschrank." },
+      { vi: "Bạn muốn dùng một ly cà phê không?", de: "Möchtest du einen Kaffee?" },
+      { vi: "Không, cảm ơn. Nhưng nó (der Kartoffelsalat) rất ngon.", de: "Nein, danke. Aber er schmeckt sehr gut." },
+      { vi: "Tôi muốn một miếng bánh ngọt.", de: "Ich möchte ein Stück Kuchen." },
+      { vi: "Chia: ich + mögen", de: "ich mag" },
+      { vi: "Chia: ihr + mögen", de: "ihr mögt" }
     ]
   }
 ];
@@ -2726,7 +2909,46 @@ const DIALOGS = {
       ["A", "Ja, gern. Bis bald!", "Ừ, đi chứ. Hẹn sớm gặp lại!"]
     ]}
   ],
+  tekamolo: [
+    { t: "Heute Abend …", tip: "Đổi người và địa điểm, giữ đúng thứ tự: thời gian – với ai – đi đâu.", lines: [
+      ["A", "Was machst du heute Abend?", "Tối nay bạn làm gì?"],
+      ["B", "Heute Abend gehe ich mit Martin ins Kino. Und du?", "Tối nay mình đi xem phim với Martin. Còn bạn?"],
+      ["A", "Ich gehe heute Abend mit meiner Freundin ins Konzert.", "Tối nay mình đi xem hòa nhạc với bạn gái."],
+      ["B", "Super! Gehen wir am Montag um 8 Uhr mit Tamara ins Theater?", "Tuyệt! Thứ Hai lúc 8 giờ mình đi nhà hát với Tamara nhé?"],
+      ["A", "Am Montag habe ich leider keine Zeit. Am Dienstag?", "Tiếc là thứ Hai mình không có thời gian. Thứ Ba nhé?"],
+      ["B", "Ja, gern!", "Ừ, đi chứ!"]
+    ]}
+  ],
+  redemittel: [
+    { t: "Hast du am Sonntag Zeit?", tip: "Đổi thứ, giờ và địa điểm. Thử thay câu trả lời: Ja, klar. / Vielleicht. / Tut mir leid, ich habe keine Lust.", lines: [
+      ["A", "Hast du am Sonntag Zeit?", "Chủ nhật bạn có thời gian không?"],
+      ["B", "Ich weiß noch nicht.", "Mình chưa biết."],
+      ["A", "Lust auf Schwimmbad?", "Có hứng đi hồ bơi không?"],
+      ["B", "Nöö. Keine Lust.", "Thôi. Không có hứng."],
+      ["A", "Gehen wir in die Disco?", "Mình đi vũ trường nhé?"],
+      ["B", "Ja. Gute Idee. Wann denn?", "Ừ. Ý hay đó. Khi nào vậy?"],
+      ["A", "Am Abend um 9.", "Buổi tối lúc 9 giờ."],
+      ["B", "Leider habe ich am Abend keine Zeit. Aber am Nachmittag habe ich Zeit. Gehen wir um 5 Uhr?", "Tiếc là buổi tối mình không có thời gian. Nhưng buổi chiều thì có. 5 giờ mình đi nhé?"],
+      ["A", "Gut! Dann treffen wir uns um 5.", "Tốt! Vậy mình gặp nhau lúc 5 giờ."],
+      ["B", "Gut! Dann bis Sonntag.", "Tốt! Vậy hẹn Chủ nhật nhé."],
+      ["A", "Bis dann.", "Hẹn gặp lại."]
+    ]}
+  ],
   essen: [
+    { t: "Was essen und trinken Sie gern?", tip: "Hỏi bạn học bằng Sie, rồi đổi sang du: Was isst du gern? Thay món ăn và immer / oft / selten / nie.", lines: [
+      ["A", "Was essen Sie gern und was trinken Sie gern?", "Ông/bà thích ăn gì và thích uống gì?"],
+      ["B", "Ich esse gern Salat. Ich trinke gern Kaffee. Und Sie?", "Tôi thích ăn salad. Tôi thích uống cà phê. Còn ông/bà?"],
+      ["A", "Ich mag Pizza und ich trinke gern Tee. Was haben Sie immer im Kühlschrank?", "Tôi thích pizza và thích uống trà. Ông/bà luôn có gì trong tủ lạnh?"],
+      ["B", "Ich habe immer Eier und Milch im Kühlschrank. Bier habe ich nur selten im Kühlschrank.", "Tôi luôn có trứng và sữa trong tủ lạnh. Bia thì chỉ hiếm khi có."]
+    ]},
+    { t: "Guten Appetit!", tip: "Đáp lại Guten Appetit! bằng Danke, gleichfalls! Khen món: er / sie / es schmeckt sehr gut.", lines: [
+      ["A", "Guten Appetit!", "Chúc ngon miệng!"],
+      ["B", "Danke, gleichfalls!", "Cảm ơn, bạn cũng vậy nhé!"],
+      ["A", "Möchtest du noch etwas Kartoffelsalat?", "Bạn muốn thêm chút salad khoai tây không?"],
+      ["B", "Nein, danke. Aber er schmeckt sehr gut.", "Không, cảm ơn. Nhưng nó rất ngon."],
+      ["A", "Möchtest du einen Kaffee?", "Bạn muốn một ly cà phê không?"],
+      ["B", "Oh ja, bitte!", "Ồ có, cho mình nhé!"]
+    ]},
     { t: "Ich habe Hunger!", tip: "Thay bằng món bạn thích. Dùng: Ich esse gern … / Ich esse nicht gern …", lines: [
       ["A", "Ich habe Hunger!", "Mình đói!"],
       ["B", "Ich auch. Gehen wir ins Restaurant?", "Mình cũng vậy. Mình đi nhà hàng nhé?"],
@@ -2842,7 +3064,27 @@ const FRAGEN = [
   { icon: "🤝", t: "Rủ nhau đi chơi", de: "Verabredung", rows: [
     ["Wohin gehst du?", "Wohin gehen Sie?", "Bạn đi đâu?", [["Ich gehe ins Kino.", "Tôi đi xem phim. (das: ins Theater, Restaurant, Museum, Konzert, Café)"], ["Ich gehe in die Stadt.", "Tôi vào trung tâm thành phố. (die: in die Disco, Kneipe, Oper)"], ["Ich gehe in den Park.", "Tôi đi công viên. (der: in den Zoo)"]]],
     ["Hast du Zeit?", "Haben Sie Zeit?", "Bạn có thời gian không?", [["Ja, ich habe Zeit.", "Có, tôi có thời gian."], ["Nein, ich habe leider keine Zeit.", "Không, tiếc là tôi không có thời gian. (có leider thì lịch sự hơn)"]]],
-    ["Wann denn?", "", "Khi nào vậy?", [["Am Dienstagabend.", "Vào tối thứ Ba."], ["Am Montag in der Nacht.", "Vào đêm thứ Hai."]]]
+    ["Wann denn?", "", "Khi nào vậy?", [["Am Dienstagabend.", "Vào tối thứ Ba."], ["Am Montag in der Nacht.", "Vào đêm thứ Hai."], ["Am Abend um 9.", "Buổi tối lúc 9 giờ."]]],
+    ["Hast du am Sonntag Zeit?", "Haben Sie am Sonntag Zeit?", "Chủ nhật bạn có thời gian không?", [["Ja.", "Có."], ["Ich weiß noch nicht.", "Tôi chưa biết."]]],
+    ["Was machst du am Sonntag?", "Was machen Sie am Sonntag?", "Chủ nhật bạn làm gì?", [["Ich weiß noch nicht.", "Tôi chưa biết."]]],
+    ["Hast du Lust auf Kino?", "Haben Sie Lust auf Kino?", "Bạn có hứng đi xem phim không?", [["Ja, gute Idee.", "Có, ý hay đó."], ["Nein, keine Lust.", "Không, tôi không có hứng."]]],
+    ["Hast du Lust, ins Schwimmbad zu gehen?", "Haben Sie Lust, ins Schwimmbad zu gehen?", "Bạn có hứng đi hồ bơi không? (nói ngắn: Lust auf Schwimmbad?)", [["Ja, gern.", "Có, sẵn lòng."], ["Nöö. Keine Lust.", "Thôi. Không có hứng. (chỉ nói với bạn bè)"]]],
+    ["Gehen wir heute Abend ins Kino?", "", "Tối nay mình đi xem phim nhé?", [["Ja, klar.", "Ừ, tất nhiên."], ["Leider habe ich keine Zeit.", "Tiếc là tôi không có thời gian."], ["Das weiß ich noch nicht.", "Cái đó tôi chưa biết."]]],
+    ["Gehen wir in die Disco?", "", "Mình đi vũ trường nhé?", [["Ja. Gute Idee. Wann denn?", "Ừ. Ý hay đó. Khi nào vậy?"]]],
+    ["Gehen wir um 7 Uhr ins Schwimmbad?", "", "7 giờ mình đi hồ bơi nhé?", [["Ja, super.", "Ừ, tuyệt."], ["Ich habe keine Zeit. Ich gehe heute Abend mit meiner Freundin ins Konzert.", "Tôi không có thời gian. Tối nay tôi đi xem hòa nhạc với bạn gái."]]],
+    ["Gehen wir um 8 Uhr mit Tamara ins Theater?", "", "8 giờ mình đi nhà hát với Tamara nhé?", [["Ja, tolle Idee.", "Ừ, ý tuyệt vời."], ["Vielleicht.", "Có lẽ."]]],
+    ["Können wir uns am Samstag treffen?", "", "Thứ Bảy mình gặp nhau được không?", [["Ja, natürlich. Wann denn?", "Ừ, tất nhiên. Khi nào vậy?"], ["Tut mir leid, ich habe keine Lust.", "Tôi rất tiếc, tôi không có hứng."]]],
+    ["Wir gehen heute Abend ins Konzert. Kommst du mit?", "Wir gehen heute Abend ins Konzert. Kommen Sie mit?", "Tối nay chúng tôi đi xem hòa nhạc. Bạn đi cùng không?", [["Ja, gern.", "Có, sẵn lòng."], ["Vielleicht.", "Có lẽ."]]],
+    ["Wir gehen heute Nachmittag ins Museum. Kommst du auch?", "Wir gehen heute Nachmittag ins Museum. Kommen Sie auch?", "Chiều nay chúng tôi đi bảo tàng. Bạn cũng đi chứ?", [["Ja, super.", "Có, tuyệt."], ["Leider habe ich keine Zeit.", "Tiếc là tôi không có thời gian."]]]
+  ] },
+  { icon: "🍽️", t: "Ăn uống", de: "Essen & Trinken", rows: [
+    ["Was isst du gern?", "Was essen Sie gern?", "Bạn thích ăn gì?", [["Ich esse gern Salat.", "Tôi thích ăn salad."]]],
+    ["Was trinkst du gern?", "Was trinken Sie gern?", "Bạn thích uống gì?", [["Ich trinke gern Kaffee.", "Tôi thích uống cà phê."]]],
+    ["Was hast du immer im Kühlschrank?", "Was haben Sie immer im Kühlschrank?", "Bạn luôn có gì trong tủ lạnh? (thay immer bằng oft, manchmal, selten, nie)", [["Ich habe immer Tomaten und Orangen im Kühlschrank.", "Tôi luôn có cà chua và cam trong tủ lạnh."], ["Bier habe ich nur selten im Kühlschrank.", "Bia thì tôi chỉ hiếm khi có trong tủ lạnh."]]],
+    ["Magst du Wiener Schnitzel?", "Mögen Sie Wiener Schnitzel?", "Bạn có thích món Schnitzel kiểu Viên không?", [["Ja, ich liebe Schnitzel.", "Có, tôi rất thích Schnitzel."]]],
+    ["Guten Appetit!", "", "Chúc ngon miệng!", [["Danke, gleichfalls!", "Cảm ơn, bạn cũng vậy nhé!"]]],
+    ["Möchtest du noch etwas Kartoffelsalat?", "Möchten Sie noch etwas Kartoffelsalat?", "Bạn muốn thêm chút salad khoai tây không?", [["Nein, danke. Aber er schmeckt sehr gut.", "Không, cảm ơn. Nhưng nó rất ngon."]]],
+    ["Möchtest du einen Kaffee?", "Möchten Sie einen Kaffee?", "Bạn muốn một ly cà phê không?", [["Oh ja, bitte!", "Ồ có, làm ơn!"]]]
   ] },
   { icon: "🕗", t: "Giờ giấc", de: "Uhrzeit", rows: [
     ["Wie spät ist es?", "", "Mấy giờ rồi?", [["Es ist zehn Uhr dreißig.", "Bây giờ là 10 giờ 30. (formell)"], ["Es ist halb elf.", "Bây giờ là 10 giờ rưỡi. (informell)"]]],
@@ -2855,11 +3097,14 @@ const FRAGEN = [
 const KONJUGATION = [
   { id: "sonder", t: "Bất quy tắc", de: "Unregelmäßig", verbs: [
     ["sein", "là, thì", ["bin", "bist", "ist", "sind", "seid", "sind"]],
-    ["haben", "có", { du: "hast", er: "hat" }]
+    ["haben", "có", { du: "hast", er: "hat" }],
+    ["wissen", "biết (một thông tin)", ["weiß", "weißt", "weiß", "wissen", "wisst", "wissen"]]
   ] },
   { id: "modal", t: "Động từ khuyết thiếu", de: "Modalverben", verbs: [
     ["können", "có thể, biết (làm gì)", ["kann", "kannst", "kann", "können", "könnt", "können"]],
-    ["wollen", "muốn", ["will", "willst", "will", "wollen", "wollt", "wollen"]]
+    ["wollen", "muốn", ["will", "willst", "will", "wollen", "wollt", "wollen"]],
+    ["mögen", "thích", ["mag", "magst", "mag", "mögen", "mögt", "mögen"]],
+    ["möchten", "muốn (lịch sự)", ["möchte", "möchtest", "möchte", "möchten", "möchtet", "möchten"]]
   ] },
   { id: "vokal", t: "Đổi nguyên âm ở du, er/sie/es", de: "Vokalwechsel", verbs: [
     ["essen", "ăn", { du: "isst", er: "isst" }],
@@ -2871,15 +3116,19 @@ const KONJUGATION = [
     ["sehen", "nhìn, xem", { du: "siehst", er: "sieht" }],
     ["backen", "nướng bánh", { du: "bäckst", er: "bäckt" }],
     ["fahren", "đi (bằng xe), lái xe", { du: "fährst", er: "fährt" }],
-    ["schlafen", "ngủ", { du: "schläfst", er: "schläft" }]
+    ["schlafen", "ngủ", { du: "schläfst", er: "schläft" }],
+    ["vorschlagen", "đề nghị, gợi ý", ["schlage … vor", "schlägst … vor", "schlägt … vor", "schlagen … vor", "schlagt … vor", "schlagen … vor"]]
   ] },
   { id: "regel", t: "Có quy tắc", de: "Regelmäßig", verbs: [
     ["ankreuzen", "đánh dấu ✗", ["kreuze … an", "kreuzt … an", "kreuzt … an", "kreuzen … an", "kreuzt … an", "kreuzen … an"]],
     ["arbeiten", "làm việc"], ["bekommen", "nhận được"], ["beschreiben", "mô tả"], ["besuchen", "thăm"], ["brauchen", "cần"], ["buchstabieren", "đánh vần"],
-    ["chillen", "thư giãn"], ["finden", "thấy (cho là); tìm thấy"], ["fotografieren", "chụp ảnh"], ["gehen", "đi"], ["heißen", "tên là"], ["hören", "nghe"],
+    ["chillen", "thư giãn"], ["finden", "thấy (cho là); tìm thấy"], ["fotografieren", "chụp ảnh"], ["frühstücken", "ăn sáng"], ["gehen", "đi"], ["heißen", "tên là"], ["hören", "nghe"],
     ["kaufen", "mua"], ["kochen", "nấu ăn"], ["kommen", "đến"], ["konjugieren", "chia động từ"], ["kosten", "có giá"], ["lauten", "là (số, tên)"], ["leben", "sống"],
-    ["lernen", "học"], ["lieben", "yêu"], ["machen", "làm"], ["malen", "vẽ"], ["schreiben", "viết"], ["schwimmen", "bơi"], ["singen", "hát"], ["sitzen", "ngồi"],
-    ["spielen", "chơi"], ["stricken", "đan len"], ["suchen", "tìm"], ["surfen", "lướt (mạng, sóng)"], ["tanzen", "nhảy"], ["verkaufen", "bán"], ["wohnen", "sống, ở"]
+    ["lernen", "học"], ["lieben", "yêu"], ["machen", "làm"], ["malen", "vẽ"],
+    ["mitkommen", "đi cùng", ["komme … mit", "kommst … mit", "kommt … mit", "kommen … mit", "kommt … mit", "kommen … mit"]],
+    ["schmecken", "có vị, ngon"], ["schreiben", "viết"], ["schwimmen", "bơi"], ["singen", "hát"], ["sitzen", "ngồi"],
+    ["spielen", "chơi"], ["stricken", "đan len"], ["suchen", "tìm"], ["surfen", "lướt (mạng, sóng)"], ["tanzen", "nhảy"], ["trinken", "uống"], ["verabreden", "hẹn (sich verabreden: ich verabrede mich)"],
+    ["verkaufen", "bán"], ["wohnen", "sống, ở"], ["zögern", "lưỡng lự, do dự", ["zögere", "zögerst", "zögert", "zögern", "zögert", "zögern"]]
   ] }
 ];
 
@@ -3233,7 +3482,7 @@ const PICS = {
   "ins Restaurant gehen": "🍽️", "in den Zoo gehen": "🦁", "Karten spielen": "🃏", "Zeitung lesen": "📰", "Hausaufgaben machen": "📝",
   "Museum": "🏛️", "Theater": "🎭", "Restaurant": "🍽️", "Zoo": "🦁", "Disko": "🪩", "Kino": "🎬", "Café": "🥐", "Kaffee": "☕", "Nacht": "🌙", "Radio": "📻", "Bahnhof": "🚉",
   "Kartoffel": "🥔", "Rindfleisch": "🥩", "Schweinefleisch": "🐖", "Hähnchen": "🍗", "Fisch": "🐟", "Käse": "🧀", "Schinken": "🥓", "Kuchen": "🍰", "Suppe": "🍲", "Orange": "🍊", "Tomate": "🍅",
-  "Schokolade": "🍫", "Brot": "🍞", "Salat": "🥗", "Reis": "🍚", "Tee": "🍵", "Bier": "🍺", "Milch": "🥛", "Wein": "🍷", "Schwimmbad": "🏊", "Konzert": "🎶", "Kneipe": "🍻", "Bar": "🍸", "Park": "🌳", "Hausaufgabe": "📝", "Woche": "🗓️", "Monat": "🗓️", "Tag": "☀️"
+  "Schokolade": "🍫", "Brot": "🍞", "Salat": "🥗", "Reis": "🍚", "Tee": "🍵", "Bier": "🍺", "Milch": "🥛", "Wein": "🍷", "Butter": "🧈", "Pizza": "🍕", "Ei": "🥚", "frühstücken": "🍳", "Schwimmbad": "🏊", "Konzert": "🎶", "Kneipe": "🍻", "Bar": "🍸", "Park": "🌳", "Hausaufgabe": "📝", "Woche": "🗓️", "Monat": "🗓️", "Tag": "☀️"
 };
 /* Động từ trong bài kiểm tra: thêm động từ mới vào đây. Từ không có mạo từ và không nằm trong danh sách nào sẽ vào nhóm "từ khác" */
 const VERBS = new Set(["buchstabieren", "ankreuzen", "sprechen", "lauten", "kommen", "wohnen", "leben", "heißen", "kochen", "haben", "sein", "arbeiten", "machen", "konjugieren",
@@ -3241,7 +3490,8 @@ const VERBS = new Set(["buchstabieren", "ankreuzen", "sprechen", "lauten", "komm
   "schwimmen", "backen", "Musik hören", "spazieren gehen", "malen", "Tennis spielen", "Gitarre spielen", "Fußball spielen", "Schach spielen", "Ski fahren", "Rad fahren", "einkaufen gehen",
   "ins Kino gehen", "stricken", "tanzen", "beschreiben", "finden", "verkaufen", "lieben", "essen", "schlafen", "treffen", "geben", "sehen", "fahren", "surfen", "hören", "spielen",
   "besuchen", "lernen", "Deutsch lernen", "in die Disko gehen", "ins Museum gehen", "ins Theater gehen", "ins Restaurant gehen", "in den Zoo gehen",
-  "Karten spielen", "Zeitung lesen", "Hausaufgaben machen", "können", "Zeit haben", "in die Stadt gehen", "Hunger haben", "Durst haben"]);
+  "Karten spielen", "Zeitung lesen", "Hausaufgaben machen", "können", "Zeit haben", "in die Stadt gehen", "Hunger haben", "Durst haben",
+  "trinken", "mögen", "möchten", "frühstücken", "schmecken", "wissen", "mitkommen", "vorschlagen", "zögern", "sich verabreden", "Lust haben"]);
 const COUNTRIES_WITH_ARTICLE = new Set(["Schweiz", "Niederlande", "Türkei", "USA", "Irak", "Iran"]);
 const OTHER_WORDS = new Set(["ein bisschen", "Welche?", "Wie viele?"]);
 /* Nghĩa gần giống từ khác nhưng không thay thế được (nein ≠ nicht, sein ≠ lauten) */
